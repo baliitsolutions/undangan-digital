@@ -84,6 +84,14 @@ button.x{background:transparent;color:#a33;min-height:36px;padding:4px 10px}
       </div>
     </fieldset>
     <fieldset>
+      <legend>Tampilan saat link dibagikan</legend>
+      <div class="g">
+        <label>Judul di WhatsApp<input data-k="judulBagikan" placeholder="Pernikahan Raka &amp; Ayu"></label>
+        <label>Foto sampul untuk thumbnail<input data-k="sampul" type="url" placeholder="https://... (foto berdua, mendatar)"></label>
+      </div>
+      <p class="hint">Thumbnail tampil penuh untuk undangan per pesanan (link pendek). Link isi sendiri memakai gambar tema umum.</p>
+    </fieldset>
+    <fieldset>
       <legend>Kata-kata</legend>
       <div class="g">
         <label>Kalimat pembuka<input data-k="pembuka"></label>
@@ -137,16 +145,23 @@ button.x{background:transparent;color:#a33;min-height:36px;padding:4px 10px}
       <p class="link" id="link"></p>
       <div class="bar"><button type="button" id="copyLink">Salin link</button><a class="btn" id="openLink" target="_blank" rel="noopener" href="#">Buka</a></div>
       <label style="margin-top:16px">Nama tamu, satu per baris<textarea id="names" placeholder="Bapak Made Sukarta&#10;Mas Tri IT&#10;Keluarga Ibu Ratna"></textarea></label>
-      <label style="margin-top:12px">Pesan WhatsApp<textarea id="waText">Kepada Yth. {nama}
+      <label style="margin-top:12px">Pesan WhatsApp<textarea id="waText">Kepada Yth.
+Bapak/Ibu/Saudara/i
+*{nama}*
 
-Dengan hormat, kami mengundang Anda ke pernikahan kami. Detail acara ada di tautan berikut:
+Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami.
+
+Informasi lengkap acara dapat dilihat melalui tautan berikut:
 {link}
 
-Merupakan kehormatan bagi kami apabila Anda berkenan hadir. Terima kasih.</textarea></label>
+Mohon maaf undangan ini hanya kami sampaikan melalui pesan. Terima kasih atas perhatiannya.
+
+Hormat kami,
+{mempelai}</textarea></label>
       <ul class="guests" id="guests"></ul>
       <div class="bar"><button type="button" id="copyAll">Salin semua link tamu</button></div>
       <details style="margin-top:16px"><summary>Untuk admin: data pesanan (JSON)</summary>
-        <p class="hint">Simpan sebagai file <code>data/nama-pasangan.json</code> di repositori, lalu link undangannya menjadi <code>index.html?u=nama-pasangan</code>. Link ini lebih pendek dan datanya bisa diubah kapan saja.</p>
+        <p class="hint">Simpan sebagai file <code>data/nama-pasangan.json</code> di repositori, lalu jalankan <code>node tools/terbitkan.js</code>. Link undangannya menjadi <code>/nama-pasangan/?to=Nama</code>: pendek, dengan thumbnail WhatsApp, dan datanya bisa diubah kapan saja.</p>
         <div class="bar"><button type="button" id="copyJson">Salin JSON</button><button type="button" id="dlJson">Unduh JSON</button></div>
       </details>
       <p class="msg" id="msg" role="status"></p>
@@ -212,7 +227,7 @@ function update() {
 function guests() {
   const names = $('names').value.split('\n').map(s => s.trim()).filter(Boolean);
   $('guests').innerHTML = names.map((n, i) => { const l = link + '&to=' + encodeURIComponent(n);
-    const wa = 'https://wa.me/?text=' + encodeURIComponent($('waText').value.replace(/\{nama\}/g, n).replace(/\{link\}/g, l));
+    const wa = 'https://wa.me/?text=' + encodeURIComponent($('waText').value.replace(/\{nama\}/g, n).replace(/\{link\}/g, l).replace(/\{mempelai\}/g, (D.pria?.panggilan || '') + ' & ' + (D.wanita?.panggilan || '')));
     return `<li><span>${esc(n)}</span><button type="button" data-g="${i}">Salin</button><a href="${esc(wa)}" target="_blank" rel="noopener">Kirim via WhatsApp</a></li>`; }).join('');
 }
 const say = m => { $('msg').textContent = m; };
