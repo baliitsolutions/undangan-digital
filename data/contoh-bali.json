@@ -1,0 +1,32 @@
+{
+  "tema": "bali",
+  "catatan": "Semua nama, tanggal, alamat dan rekening di halaman ini adalah data contoh.",
+  "pria": { "panggilan": "Raka", "nama": "I Made Raka Pratama, S.Kom.", "anak": "Putra kedua dari", "ortu": "Bapak I Wayan Sudarma & Ibu Ni Ketut Ayu Lestari", "foto": "" },
+  "wanita": { "panggilan": "Ayu", "nama": "Ni Luh Ayu Saraswati, S.E.", "anak": "Putri pertama dari", "ortu": "Bapak Nyoman Wirawan & Ibu Made Sri Utami", "foto": "" },
+  "pembuka": "Om Swastyastu. Dengan penuh syukur kami akan menikah",
+  "kutipan": { "teks": "Dua jiwa yang dipertemukan bukan untuk saling melengkapi kekurangan semata, melainkan untuk tumbuh bersama dalam kasih, setia, dan doa yang sama.", "sumber": "Kutipan pembuka, dapat diganti sloka atau kata-kata pilihan mempelai" },
+  "salam": "Atas asung kertha wara nugraha Ida Sang Hyang Widhi Wasa, kami bermaksud menyelenggarakan upacara Manusa Yadnya pawiwahan putra-putri kami:",
+  "zona": "WITA",
+  "acara": [
+    { "judul": "Upacara pawiwahan", "tanggal": "2027-02-14", "mulai": "08:00", "selesai": "10:00", "tempat": "Kediaman mempelai pria", "alamat": "Jl. Kenanga No. 8, Denpasar" },
+    { "judul": "Resepsi", "tanggal": "2027-02-14", "mulai": "11:00", "selesai": "14:00", "tempat": "Taman Sari Ballroom", "alamat": "Jl. Raya Sesetan No. 120, Denpasar" }
+  ],
+  "lokasi": { "nama": "Taman Sari Ballroom", "alamat": "Jl. Raya Sesetan No. 120, Denpasar Selatan, Bali", "maps": "", "info": "Parkir tersedia di area gedung. Mohon datang 15 menit sebelum acara dimulai." },
+  "cerita": [
+    { "judul": "2019, pertama bertemu", "teks": "Kami berkenalan di sebuah acara kampus di Denpasar dan mulai berteman." },
+    { "judul": "2022, menjalin hubungan", "teks": "Persahabatan tumbuh menjadi kasih, kami memutuskan melangkah bersama." },
+    { "judul": "2026, lamaran", "teks": "Di hadapan kedua keluarga, kami bersepakat untuk menikah." }
+  ],
+  "galeri": [],
+  "hadiah": [
+    { "bank": "Bank BCA", "no": "1234567890", "nama": "I Made Raka Pratama" },
+    { "bank": "Bank Mandiri", "no": "9876543210", "nama": "Ni Luh Ayu Saraswati" }
+  ],
+  "penutup": "Merupakan suatu kebahagiaan bagi kami apabila Anda berkenan hadir dan memberikan doa restu. Om Shanti Shanti Shanti Om.",
+  "musik": "",
+  "rsvp": "",
+  "contohUcapan": [
+    { "nama": "Keluarga Besar Sudarma", "hadir": "Hadir", "ucapan": "Selamat menempuh hidup baru, semoga menjadi keluarga yang rukun dan bahagia selamanya." },
+    { "nama": "Dewi & Andre", "hadir": "Hadir", "ucapan": "Ikut bahagia! Sampai jumpa di resepsi ya." }
+  ]
+}

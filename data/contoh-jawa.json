@@ -1,0 +1,31 @@
+{
+  "tema": "jawa",
+  "catatan": "Semua nama, tanggal, alamat dan rekening di halaman ini adalah data contoh.",
+  "pria": { "panggilan": "Bima", "nama": "Bima Adi Nugroho, S.T.", "anak": "Putra pertama dari", "ortu": "Bapak Slamet Riyadi & Ibu Sri Wahyuni", "foto": "" },
+  "wanita": { "panggilan": "Laras", "nama": "Larasati Putri Rahayu, S.Pd.", "anak": "Putri kedua dari", "ortu": "Bapak Bambang Sutrisno & Ibu Endang Lestari", "foto": "" },
+  "pembuka": "Dengan memohon rahmat Tuhan Yang Maha Esa, kami akan menikah",
+  "kutipan": { "teks": "Witing tresna jalaran saka kulina. Cinta tumbuh karena terbiasa bersama, dan kami memilih untuk bersama selamanya.", "sumber": "Pepatah Jawa, dapat diganti ayat suci atau kata-kata pilihan mempelai" },
+  "salam": "Tanpa mengurangi rasa hormat, kami bermaksud menyelenggarakan pernikahan putra-putri kami:",
+  "zona": "WIB",
+  "acara": [
+    { "judul": "Akad nikah", "tanggal": "2027-05-22", "mulai": "08:00", "selesai": "09:30", "tempat": "Masjid Agung Kota", "alamat": "Jl. Alun-alun Utara No. 1, Yogyakarta" },
+    { "judul": "Panggih & resepsi", "tanggal": "2027-05-22", "mulai": "11:00", "selesai": "14:00", "tempat": "Pendopo Ndalem Sekar", "alamat": "Jl. Prawirotaman No. 21, Yogyakarta" }
+  ],
+  "lokasi": { "nama": "Pendopo Ndalem Sekar", "alamat": "Jl. Prawirotaman No. 21, Mergangsan, Yogyakarta", "maps": "", "info": "Parkir mobil di halaman samping pendopo." },
+  "cerita": [
+    { "judul": "2020, pertama bertemu", "teks": "Kami dipertemukan dalam kegiatan karawitan di sanggar dekat rumah." },
+    { "judul": "2023, menjalin hubungan", "teks": "Dari latihan bersama, tumbuh rasa yang ingin kami jaga." },
+    { "judul": "2026, lamaran", "teks": "Keluarga kami bertemu dan sepakat melanjutkan ke pernikahan." }
+  ],
+  "galeri": [],
+  "hadiah": [
+    { "bank": "Bank BRI", "no": "0123456789012", "nama": "Bima Adi Nugroho" }
+  ],
+  "penutup": "Merupakan suatu kebahagiaan dan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Matur nuwun.",
+  "musik": "",
+  "rsvp": "",
+  "contohUcapan": [
+    { "nama": "Pakdhe Harjo sekeluarga", "hadir": "Hadir", "ucapan": "Sugeng nempuh hidup baru, mugi dados keluarga ingkang sakinah lan tentrem." },
+    { "nama": "Rekan Sanggar", "hadir": "Ragu", "ucapan": "Semoga lancar sampai hari H!" }
+  ]
+}
