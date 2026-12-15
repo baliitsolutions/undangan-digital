@@ -11,6 +11,23 @@ const tpl = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const hari = iso => { const [y, m, d] = iso.split('-').map(Number); return new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, d))); };
 
+// Halaman umum per tema untuk link buatan pembeli (?id=...): thumbnail tema tanpa nama.
+for (const tema of ['bali', 'jawa']) {
+  const og = `<!--OG-->
+<meta name="description" content="Buka tautan untuk melihat detail acara.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Undangan Pernikahan">
+<meta property="og:description" content="Buka tautan untuk melihat detail acara, lokasi, dan konfirmasi kehadiran.">
+<meta property="og:image" content="${SITUS}/og/${tema}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!--/OG-->`;
+  fs.mkdirSync(path.join(root, tema), { recursive: true });
+  fs.writeFileSync(path.join(root, tema, 'index.html'), tpl.replace(/<!--OG-->[\s\S]*?<!--\/OG-->/, og).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="../">'));
+  console.log(`${SITUS}/${tema}/?id=...`);
+}
+
 for (const f of fs.readdirSync(path.join(root, 'data')).filter(f => f.endsWith('.json'))) {
   const slug = f.replace(/\.json$/, '');
   if (!/^[a-z0-9-]+$/.test(slug)) { console.warn('Lewati, nama file harus huruf kecil/angka/strip:', f); continue; }

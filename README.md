@@ -9,7 +9,9 @@ Satu template, dua tema adat: **Bali** (merah anggur dan emas, gapura terbelah, 
 | `index.html` | Halaman undangan yang dibuka tamu |
 | `buat.html` | Formulir untuk mengisi data undangan, pratinjau langsung, dan pembuat link per tamu |
 | `data/*.json` | Data tiap undangan (pesanan yang diisi admin) |
-| `tools/apps-script.gs` | Kode Google Sheets untuk menyimpan ucapan dan RSVP |
+| `config.js` | Alamat server Google Apps Script |
+| `tools/apps-script.gs` | Server gratis: kode pembelian, simpan undangan, foto ke Google Drive, ucapan & RSVP |
+| `tools/terbitkan.js`, `tools/og.js` | Membuat halaman per pasangan dan gambar thumbnail (per pesanan admin) |
 
 ## Dua cara jual
 
@@ -20,11 +22,15 @@ Satu template, dua tema adat: **Bali** (merah anggur dan emas, gapura terbelah, 
 4. Link undangan: `https://<domain>/raka-ayu/?to=Nama%20Tamu`
    Link pendek, ada thumbnail, dan data bisa diubah kapan saja tanpa mengganti link.
 
-**2. Pembeli mengisi sendiri**
-1. Pembeli membuka `buat.html`, memilih tema dan mengisi datanya.
-2. Seluruh data tersimpan di dalam link (`?d=...`), jadi tidak butuh server.
-3. Pembeli menulis daftar nama tamu, lalu menyalin atau mengirim link tiap tamu lewat WhatsApp.
-   Kekurangannya: linknya panjang, dan jika data diubah link harus dibagikan ulang.
+**2. Pembeli membuat sendiri setelah bayar (tanpa admin)**
+1. Pasang server gratis sekali saja: ikuti langkah di atas file `tools/apps-script.gs`, lalu isi URL `/exec` ke `config.js`.
+2. Setelah pembeli membayar, tambahkan satu kode unik di sheet **Kode** (misalnya `UND-7F3K`), lalu kirim kode itu bersama link `buat.html`.
+3. Pembeli memasukkan kode, memilih tema, mengunggah foto (mempelai, latar sampul, thumbnail, galeri), mengubah warna dan semua kata-kata, lalu klik **Simpan undangan**.
+4. Pembeli langsung mendapat link pendek, misalnya `/jawa/?id=ab12cd34`, beserta link per tamu dan tombol *Kirim via WhatsApp*.
+5. Pembeli bisa kembali kapan saja dengan kode yang sama untuk mengubah undangannya. Isi kolom status `nonaktif` untuk memblokir kode.
+
+Foto dikompres di browser (sekitar 100–400 KB per foto) lalu disimpan di Google Drive Anda (gratis 15 GB, sekitar ribuan undangan). Undangan dan ucapan tamu tersimpan di Google Sheet yang sama.
+Tanpa `config.js` terisi, editor berjalan dalam mode demo: foto hanya tampil di pratinjau, dan link berisi data (`?d=...`).
 
 ## Thumbnail saat dibagikan (WhatsApp, Facebook, Telegram)
 
@@ -33,7 +39,7 @@ WhatsApp membaca tag Open Graph dari halaman per pasangan yang dibuat `tools/ter
 - **Keterangan**: hari, tanggal dan tempat acara pertama.
 - **Gambar**: field `sampul` (foto berdua mendatar, sekitar 1200x630, di bawah 300 KB). Jika kosong, pakai `og/<slug>.jpg` yang dibuat `tools/og.js` (ilustrasi tema plus nama mempelai), atau gambar tema umum `og/bali.jpg` / `og/jawa.jpg`.
 
-Link isi sendiri (`?d=...`) selalu memakai thumbnail umum, karena WhatsApp tidak menjalankan JavaScript.
+Link buatan pembeli (`/bali/?id=...` atau `/jawa/?id=...`) memakai thumbnail tema umum, karena WhatsApp tidak menjalankan JavaScript dan GitHub Pages tidak bisa membuat halaman per pembeli secara otomatis. Thumbnail berisi foto pembeli butuh hosting dengan server (misalnya Cloudflare Pages atau Vercel) saat pindah ke domain sendiri.
 WhatsApp menyimpan cache thumbnail. Jika gambar diganti, tambahkan sesuatu di link (misalnya `&v=2`) agar dibaca ulang.
 
 ## Nama tamu

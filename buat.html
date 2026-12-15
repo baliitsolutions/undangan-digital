@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Buat undangan</title>
-<meta name="claude:search" content="Halaman pengisian data undangan pernikahan digital. Pembeli memilih tema Bali atau Jawa, mengisi nama mempelai, orang tua, acara, lokasi, kisah, foto, rekening dan musik, melihat pratinjau langsung di bingkai ponsel, lalu mendapat link undangan dan link per tamu untuk dibagikan lewat WhatsApp.">
+<meta name="claude:search" content="Editor undangan pernikahan digital untuk pembeli. Masukkan kode pembelian, pilih tema Bali atau Jawa, unggah foto prewedding dan latar, ubah warna dan semua kata-kata, lihat pratinjau langsung di bingkai ponsel, lalu simpan untuk mendapat link pendek dan link per tamu untuk WhatsApp.">
 <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--d:#3b2416;--acc:#c9a04e;--l:#f6f1ea;--ink:#24150c;--soft:#6b5444;--line:#e2d6c4}
@@ -21,48 +21,101 @@ legend{font:400 24px Italiana,Georgia,serif;padding:0 6px;color:var(--d)}
 label{display:grid;gap:4px;font-size:14px;font-weight:500;color:var(--soft)}
 input,select,textarea{font:16px Jost,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fffdfa;color:var(--ink);min-height:44px;width:100%}
 textarea{min-height:80px;resize:vertical}
-input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input[type=color]{padding:4px;height:48px;cursor:pointer}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,.up:focus-within{outline:3px solid var(--acc);outline-offset:2px}
 button,.btn{font:500 15px Jost,sans-serif;min-height:44px;padding:8px 18px;border-radius:999px;border:0;background:var(--d);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:disabled{opacity:.5;cursor:wait}
 button.sec{background:transparent;color:var(--d);border:1.5px solid var(--d)}
 button.x{background:transparent;color:#a33;min-height:36px;padding:4px 10px}
 .item{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px}
 .item:first-of-type{border-top:0;margin-top:0;padding-top:0}
 .bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
 .tema{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tema label{flex-direction:row;display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;color:var(--ink);font-size:16px}
+.tema label{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;color:var(--ink);font-size:16px}
 .tema input{width:20px;min-height:20px}
 .tema label:has(input:checked){border-color:var(--acc);background:#fbf5e8}
 .sw{width:36px;height:36px;border-radius:50%;flex:none}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.ph{display:grid;gap:6px;font-size:14px;font-weight:500;color:var(--soft)}
+.ph .box{position:relative;border:2px dashed var(--line);border-radius:14px;background:#fbf7f1 center/cover no-repeat;display:grid;place-items:center;text-align:center;color:var(--soft);font-size:13px;overflow:hidden}
+.ph .box.has{border-style:solid;border-color:var(--acc)}
+.ph .box.has span{display:none}
+.ph .r34{aspect-ratio:3/4}.ph .r45{aspect-ratio:4/5}.ph .r169{aspect-ratio:1.91/1}.ph .r916{aspect-ratio:9/16}
+.up{position:relative;overflow:hidden}
+.up input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
+.ph .acts{display:flex;gap:6px;flex-wrap:wrap}
+.ph .acts .btn,.ph .acts button{min-height:38px;padding:6px 12px;font-size:14px}
+.gal-ed{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:12px}
+.gal-ed div{position:relative;aspect-ratio:4/5;border-radius:12px;background:#eee center/cover;border:2px solid var(--acc)}
+.gal-ed button{position:absolute;top:6px;right:6px;min-height:32px;width:32px;padding:0;background:#000a;font-size:18px}
+.gal-ed .mv{left:6px;right:auto}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
 .phone{position:sticky;top:16px;width:min(100%,400px);height:min(80vh,800px);border:10px solid #1c120b;border-radius:36px;overflow:hidden;background:#000;box-shadow:0 20px 40px #0003}
 .phone iframe{width:100%;height:100%;border:0;display:block}
-.out{background:var(--d);color:#fbf3ec}
-.out legend{color:#ecd18f;background:var(--d);border-radius:8px}
-.out label{color:#e8dccb}
-.out .link{font-size:14px;word-break:break-all;background:#ffffff14;padding:10px 12px;border-radius:10px;margin:6px 0 0}
-.out button{background:var(--acc);color:var(--ink)}
+.dark{background:var(--d);color:#fbf3ec}
+.dark legend{color:#ecd18f;background:var(--d);border-radius:8px}
+.dark label{color:#e8dccb}
+.dark button,.dark .btn{background:var(--acc);color:var(--ink)}
+.dark .hint{color:#d9c9b3}
+.link{font-size:14px;word-break:break-all;background:#ffffff14;padding:10px 12px;border-radius:10px;margin:6px 0 0}
 .guests{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px;max-height:320px;overflow:auto}
 .guests li{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#ffffff10;border-radius:10px;padding:8px 10px}
 .guests span{flex:1 1 140px}
 .guests a{color:#ecd18f;font-size:14px}
-.msg{font-size:14px;color:#ecd18f;min-height:1.3em;margin:8px 0 0}
+.msg{font-size:14px;min-height:1.3em;margin:8px 0 0}
+.dark .msg{color:#ecd18f}
+.warn{color:#a33}
 .hint{font-size:13px;color:var(--soft);margin:6px 0 0}
-.out .hint{color:#d9c9b3}
+.state{display:inline-block;font-size:13px;padding:4px 10px;border-radius:999px;background:#ffffff22}
+details summary{cursor:pointer;font-weight:500;min-height:32px}
 </style>
 </head>
 <body>
 <header>
   <h1>Buat undangan</h1>
-  <p>Isi data di bawah. Pratinjau di samping berubah langsung. Setelah selesai, salin link undangan dan buat link untuk tiap tamu.</p>
+  <p>Masukkan kode pembelian, lalu atur foto, latar, warna dan semua kata-katanya. Pratinjau di samping berubah langsung. Klik Simpan untuk mendapat link undangan.</p>
 </header>
 <div class="wrap">
   <form id="f" autocomplete="off">
+    <fieldset class="dark">
+      <legend>Kode pembelian</legend>
+      <div class="bar" style="margin-top:0">
+        <label style="flex:1 1 200px">Kode dari penjual<input id="kode" placeholder="Contoh: UND-7F3K" autocapitalize="characters"></label>
+        <button type="button" id="masuk" style="align-self:end">Masuk</button>
+      </div>
+      <p class="msg" id="kmsg" role="status"></p>
+      <p class="hint" id="demo" hidden>Mode demo: server penyimpanan belum diatur, jadi foto hanya tampil di pratinjau dan tidak ikut tersimpan.</p>
+    </fieldset>
+
     <fieldset>
       <legend>Tema</legend>
       <div class="tema">
         <label><input type="radio" name="tema" value="bali" checked><span class="sw" style="background:linear-gradient(135deg,#5c1726 50%,#d4a84b 50%)"></span>Adat Bali</label>
         <label><input type="radio" name="tema" value="jawa"><span class="sw" style="background:linear-gradient(135deg,#3b2416 50%,#c9a04e 50%)"></span>Adat Jawa</label>
       </div>
+      <p class="hint" style="margin-top:14px">Warna (opsional, ubah jika ingin berbeda dari tema)</p>
+      <div class="cols" style="margin-top:8px">
+        <label>Warna utama (gelap)<input type="color" data-c="gelap"></label>
+        <label>Warna aksen (emas)<input type="color" data-c="aksen"></label>
+        <label>Warna latar terang<input type="color" data-c="terang"></label>
+      </div>
+      <div class="bar"><button type="button" class="sec" id="resetWarna">Kembalikan warna tema</button></div>
     </fieldset>
+
+    <fieldset>
+      <legend>Foto dan latar</legend>
+      <div class="photos">
+        <div class="ph">Foto mempelai pria<div class="box r34" data-ph="pria.foto"><span>Belum ada foto</span></div><div class="acts"><span class="btn up">Unggah<input type="file" accept="image/*" data-up="pria.foto"></span><button type="button" class="x" data-rm="pria.foto">Hapus</button></div></div>
+        <div class="ph">Foto mempelai wanita<div class="box r34" data-ph="wanita.foto"><span>Belum ada foto</span></div><div class="acts"><span class="btn up">Unggah<input type="file" accept="image/*" data-up="wanita.foto"></span><button type="button" class="x" data-rm="wanita.foto">Hapus</button></div></div>
+        <div class="ph">Latar sampul (tegak)<div class="box r916" data-ph="latar"><span>Memakai ilustrasi tema</span></div><div class="acts"><span class="btn up">Unggah<input type="file" accept="image/*" data-up="latar"></span><button type="button" class="x" data-rm="latar">Hapus</button></div></div>
+        <div class="ph">Thumbnail WhatsApp (mendatar)<div class="box r169" data-ph="sampul"><span>Gambar tema</span></div><div class="acts"><span class="btn up">Unggah<input type="file" accept="image/*" data-up="sampul"></span><button type="button" class="x" data-rm="sampul">Hapus</button></div></div>
+      </div>
+      <p class="hint">Foto otomatis dipotong dan dikecilkan sebelum diunggah. Latar sampul tampil di halaman pembuka dan bagian atas undangan; jika kosong, dipakai ilustrasi gapura atau gunungan.</p>
+      <h3 style="font:400 20px Italiana,serif;margin:18px 0 0">Galeri prewedding</h3>
+      <div class="gal-ed" id="galEd"></div>
+      <div class="bar"><span class="btn up">Tambah foto galeri<input type="file" accept="image/*" multiple id="galUp"></span><span class="hint" id="galInfo"></span></div>
+    </fieldset>
+
     <fieldset>
       <legend>Mempelai pria</legend>
       <div class="g">
@@ -70,7 +123,6 @@ button.x{background:transparent;color:#a33;min-height:36px;padding:4px 10px}
         <label>Nama lengkap dan gelar<input data-k="pria.nama"></label>
         <label>Keterangan anak<input data-k="pria.anak" placeholder="Putra pertama dari"></label>
         <label>Nama orang tua<input data-k="pria.ortu"></label>
-        <label>Link foto (opsional)<input data-k="pria.foto" type="url" placeholder="https://..."></label>
       </div>
     </fieldset>
     <fieldset>
@@ -80,21 +132,12 @@ button.x{background:transparent;color:#a33;min-height:36px;padding:4px 10px}
         <label>Nama lengkap dan gelar<input data-k="wanita.nama"></label>
         <label>Keterangan anak<input data-k="wanita.anak" placeholder="Putri kedua dari"></label>
         <label>Nama orang tua<input data-k="wanita.ortu"></label>
-        <label>Link foto (opsional)<input data-k="wanita.foto" type="url" placeholder="https://..."></label>
       </div>
     </fieldset>
     <fieldset>
-      <legend>Tampilan saat link dibagikan</legend>
+      <legend>Kata-kata utama</legend>
       <div class="g">
-        <label>Judul di WhatsApp<input data-k="judulBagikan" placeholder="Pernikahan Raka &amp; Ayu"></label>
-        <label>Foto sampul untuk thumbnail<input data-k="sampul" type="url" placeholder="https://... (foto berdua, mendatar)"></label>
-      </div>
-      <p class="hint">Thumbnail tampil penuh untuk undangan per pesanan (link pendek). Link isi sendiri memakai gambar tema umum.</p>
-    </fieldset>
-    <fieldset>
-      <legend>Kata-kata</legend>
-      <div class="g">
-        <label>Kalimat pembuka<input data-k="pembuka"></label>
+        <label>Kalimat pembuka<input data-k="pembuka" placeholder="Dengan penuh syukur kami akan menikah"></label>
         <label>Salam sebelum nama mempelai<textarea data-k="salam"></textarea></label>
         <label>Kutipan / ayat<textarea data-k="kutipan.teks"></textarea></label>
         <label>Sumber kutipan<input data-k="kutipan.sumber"></label>
@@ -122,26 +165,29 @@ button.x{background:transparent;color:#a33;min-height:36px;padding:4px 10px}
       <div class="bar"><button type="button" class="sec" data-add="cerita">Tambah kisah</button></div>
     </fieldset>
     <fieldset>
-      <legend>Galeri</legend>
-      <label>Link foto, satu per baris<textarea data-k="galeri" data-lines placeholder="https://..."></textarea></label>
-      <p class="hint">Unggah foto ke Google Drive (dibagikan publik), Imgur atau hosting gambar lain, lalu tempel link langsung ke gambarnya.</p>
-    </fieldset>
-    <fieldset>
       <legend>Tanda kasih</legend>
       <div id="hadiah"></div>
       <div class="bar"><button type="button" class="sec" data-add="hadiah">Tambah rekening</button></div>
     </fieldset>
     <fieldset>
-      <legend>Musik dan ucapan</legend>
+      <legend>Semua teks lainnya</legend>
+      <p class="hint" style="margin-top:0">Kosongkan untuk memakai teks bawaan (terlihat samar di kolom).</p>
+      <div class="g" id="teks" style="margin-top:12px"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Musik dan bagikan</legend>
       <div class="g">
         <label>Link lagu MP3 (opsional)<input data-k="musik" type="url" placeholder="https://..."></label>
-        <label>Alamat penyimpanan ucapan (opsional)<input data-k="rsvp" type="url" placeholder="https://script.google.com/macros/s/.../exec"></label>
+        <label>Judul saat dibagikan<input data-k="judulBagikan" placeholder="Pernikahan Raka &amp; Ayu"></label>
       </div>
-      <p class="hint">Tanpa link lagu, undangan memakai denting lembut bawaan. Alamat penyimpanan ucapan didapat dari Google Sheets, lihat panduan di README.</p>
+      <p class="hint">Tanpa link lagu, undangan memakai denting lembut bawaan.</p>
     </fieldset>
 
-    <fieldset class="out">
-      <legend>Link undangan</legend>
+    <fieldset class="dark">
+      <legend>Simpan dan bagikan</legend>
+      <div class="bar" style="margin-top:0"><button type="button" id="simpan">Simpan undangan</button><span class="state" id="state">Belum disimpan</span></div>
+      <p class="msg" id="smsg" role="status"></p>
+      <label style="margin-top:12px">Link undangan</label>
       <p class="link" id="link"></p>
       <div class="bar"><button type="button" id="copyLink">Salin link</button><a class="btn" id="openLink" target="_blank" rel="noopener" href="#">Buka</a></div>
       <label style="margin-top:16px">Nama tamu, satu per baris<textarea id="names" placeholder="Bapak Made Sukarta&#10;Mas Tri IT&#10;Keluarga Ibu Ratna"></textarea></label>
@@ -161,7 +207,7 @@ Hormat kami,
       <ul class="guests" id="guests"></ul>
       <div class="bar"><button type="button" id="copyAll">Salin semua link tamu</button></div>
       <details style="margin-top:16px"><summary>Untuk admin: data pesanan (JSON)</summary>
-        <p class="hint">Simpan sebagai file <code>data/nama-pasangan.json</code> di repositori, lalu jalankan <code>node tools/terbitkan.js</code>. Link undangannya menjadi <code>/nama-pasangan/?to=Nama</code>: pendek, dengan thumbnail WhatsApp, dan datanya bisa diubah kapan saja.</p>
+        <p class="hint">Simpan sebagai <code>data/nama-pasangan.json</code>, lalu jalankan <code>node tools/terbitkan.js</code> untuk link <code>/nama-pasangan/</code> dengan thumbnail WhatsApp penuh.</p>
         <div class="bar"><button type="button" id="copyJson">Salin JSON</button><button type="button" id="dlJson">Unduh JSON</button></div>
       </details>
       <p class="msg" id="msg" role="status"></p>
@@ -171,16 +217,40 @@ Hormat kami,
   <div class="phone"><iframe id="pv" title="Pratinjau undangan" src="index.html?u=contoh-bali&amp;to=Nama%20Tamu"></iframe></div>
 </div>
 
+<script src="config.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const API = window.API || '';
 const LIST = {
   acara: { judul: 'Nama acara', tanggal: 'Tanggal|date', mulai: 'Jam mulai|time', selesai: 'Jam selesai|time', tempat: 'Tempat', alamat: 'Alamat' },
   cerita: { judul: 'Judul / tahun', teks: 'Cerita|area' },
   hadiah: { bank: 'Bank / e-wallet', no: 'Nomor rekening', nama: 'Atas nama' }
 };
-let D = {};
+const TEKS = {
+  sampulKicker: ['Sampul: judul kecil', 'Undangan pernikahan'],
+  kepada: ['Sampul: sapaan tamu', 'Kepada Yth. Bapak/Ibu/Saudara/i'],
+  maaf: ['Sampul: catatan nama', 'Mohon maaf bila ada kesalahan penulisan nama dan gelar'],
+  tombolBuka: ['Sampul: tombol', 'Buka undangan'],
+  judulMempelai: ['Judul bagian mempelai', 'Mempelai'],
+  judulAcara: ['Judul bagian acara', 'Rangkaian acara'],
+  leadAcara: ['Kalimat bagian acara', 'Merupakan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.'],
+  judulLokasi: ['Judul bagian lokasi', 'Lokasi'],
+  judulCerita: ['Judul bagian kisah', 'Kisah kami'],
+  judulGaleri: ['Judul bagian galeri', 'Galeri'],
+  judulRsvp: ['Judul bagian ucapan', 'Konfirmasi & ucapan'],
+  leadRsvp: ['Kalimat bagian ucapan', 'Bantu kami menyiapkan tempat terbaik, dan titipkan doa untuk kedua mempelai.'],
+  judulHadiah: ['Judul bagian hadiah', 'Tanda kasih'],
+  leadHadiah: ['Kalimat bagian hadiah', 'Doa restu Anda adalah hadiah terindah. Bila ingin memberi tanda kasih, dapat melalui:']
+};
+const TEMA_WARNA = { bali: { gelap: '#5c1726', aksen: '#d4a84b', terang: '#f7e6e0' }, jawa: { gelap: '#3b2416', aksen: '#c9a04e', terang: '#f3ece2' } };
+// ukuran hasil kompres: [lebar, tinggi] dipotong tengah, atau [sisi terpanjang]
+const UKURAN = { 'pria.foto': [600, 800], 'wanita.foto': [600, 800], latar: [1080, 1920], sampul: [1200, 630], galeri: [1080, 1350] };
+
+$('teks').innerHTML = Object.entries(TEKS).map(([k, [lab, def]]) => `<label>${esc(lab)}${def.length > 60 ? `<textarea data-k="teks.${k}" placeholder="${esc(def)}"></textarea>` : `<input data-k="teks.${k}" placeholder="${esc(def)}">`}</label>`).join('');
+
+let D = {}, kode = '', savedId = '', dirty = false;
 const get = (o, k) => k.split('.').reduce((a, b) => a?.[b], o);
 const set = (o, k, v) => { const p = k.split('.'); let a = o; p.slice(0, -1).forEach(x => a = a[x] = a[x] || {}); a[p.at(-1)] = v; };
 
@@ -190,21 +260,74 @@ function drawList(name) {
     return `<label>${lab}${t === 'area' ? `<textarea data-l="${name}" data-i="${i}" data-f="${k}">${esc(it[k])}</textarea>` : `<input type="${t || 'text'}" data-l="${name}" data-i="${i}" data-f="${k}" value="${esc(it[k])}">`}</label>`; }).join('')}</div>
     <div class="bar"><button type="button" class="x" data-del="${name}" data-i="${i}">Hapus</button></div></div>`).join('');
 }
+const cssUrl = u => `url("${String(u).replace(/["\\\n]/g, '')}")`;
+function drawPhotos() {
+  document.querySelectorAll('[data-ph]').forEach(b => { const v = get(D, b.dataset.ph); b.classList.toggle('has', !!v); b.style.backgroundImage = v ? cssUrl(v) : ''; });
+  const g = D.galeri || [];
+  $('galEd').innerHTML = g.map((u, i) => `<div style="background-image:${esc(cssUrl(u))}"><button type="button" data-gdel="${i}" aria-label="Hapus foto ${i + 1}">×</button>${i ? `<button type="button" class="mv" data-gup="${i}" aria-label="Geser foto ${i + 1} ke depan">‹</button>` : ''}</div>`).join('');
+  $('galInfo').textContent = g.length ? g.length + ' foto' : 'Belum ada foto, galeri memakai bingkai contoh.';
+}
+function drawColors() {
+  const base = TEMA_WARNA[D.tema === 'jawa' ? 'jawa' : 'bali'];
+  document.querySelectorAll('[data-c]').forEach(el => el.value = D.warna?.[el.dataset.c] || base[el.dataset.c]);
+}
 function fill() {
-  document.querySelectorAll('[data-k]').forEach(el => { const v = get(D, el.dataset.k); el.value = el.hasAttribute('data-lines') ? (v || []).join('\n') : (v ?? ''); });
+  document.querySelectorAll('[data-k]').forEach(el => { el.value = get(D, el.dataset.k) ?? ''; });
   document.querySelector(`input[name=tema][value=${D.tema === 'jawa' ? 'jawa' : 'bali'}]`).checked = true;
   Object.keys(LIST).forEach(drawList);
-  update();
+  drawPhotos(); drawColors(); update();
 }
 function read(e) {
   const el = e.target;
-  if (el.name === 'tema') D.tema = el.value;
-  else if (el.dataset.k) set(D, el.dataset.k, el.hasAttribute('data-lines') ? el.value.split('\n').map(s => s.trim()).filter(Boolean) : el.value);
+  if (el.name === 'tema') { D.tema = el.value; drawColors(); }
+  else if (el.dataset.c) { D.warna = D.warna || {}; D.warna[el.dataset.c] = el.value; }
+  else if (el.dataset.k) set(D, el.dataset.k, el.value);
   else if (el.dataset.l) D[el.dataset.l][el.dataset.i][el.dataset.f] = el.value;
   else return;
-  update();
+  update(true);
 }
+
+// gambar: potong & kompres di browser
+function loadImg(file) { return new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('Berkas bukan gambar')); i.src = URL.createObjectURL(file); }); }
+async function compress(file, [w, h]) {
+  const img = await loadImg(file);
+  const s = Math.min(1, Math.max(w / img.width, h / img.height));
+  const cw = Math.round(Math.min(w, img.width * s)), ch = Math.round(Math.min(h, img.height * s));
+  const sc = Math.max(cw / img.width, ch / img.height), sw = cw / sc, sh = ch / sc;
+  const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+  c.getContext('2d').drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, 0, 0, cw, ch);
+  URL.revokeObjectURL(img.src);
+  let q = 0.82, out = c.toDataURL('image/jpeg', q);
+  while (out.length > 400000 && q > 0.45) { q -= 0.1; out = c.toDataURL('image/jpeg', q); }
+  return out;
+}
+async function upload(dataUrl) {
+  if (!API || !kode) return dataUrl; // mode demo: hanya pratinjau
+  const r = await post({ aksi: 'unggah', kode, data: dataUrl.split(',')[1] });
+  return r.url;
+}
+async function post(body) {
+  const r = await fetch(API, { method: 'POST', body: JSON.stringify(body) });
+  const j = await r.json();
+  if (j.error) throw new Error(j.error);
+  return j;
+}
+const busy = (on, m) => { $('kmsg').textContent = m || ''; document.querySelectorAll('.up input').forEach(i => i.disabled = on); };
+async function addPhotos(key, files) {
+  if (API && !kode) { $('kmsg').textContent = 'Masukkan kode pembelian dulu untuk mengunggah foto.'; $('kode').focus(); return; }
+  try {
+    for (let n = 0; n < files.length; n++) {
+      busy(true, `Mengunggah foto ${n + 1} dari ${files.length}…`);
+      const u = await upload(await compress(files[n], UKURAN[key]));
+      if (key === 'galeri') { D.galeri = D.galeri || []; D.galeri.push(u); } else set(D, key, u);
+      drawPhotos(); update(true);
+    }
+    busy(false, API ? 'Foto tersimpan.' : '');
+  } catch (err) { busy(false, 'Gagal mengunggah: ' + err.message); }
+}
+
 const clean = () => { const c = structuredClone(D); delete c.contohUcapan; delete c.catatan; return c; };
+const noData = o => JSON.parse(JSON.stringify(o, (k, v) => typeof v === 'string' && v.startsWith('data:') ? '' : v));
 async function encode(o) {
   let b = new TextEncoder().encode(JSON.stringify(o)), z = '';
   try { b = new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()); z = 'z'; } catch (e) {}
@@ -213,51 +336,89 @@ async function encode(o) {
 }
 const base = () => new URL('index.html', location.href.split(/[?#]/)[0]).href;
 let link = '', t = 0;
-function update() {
-  try { localStorage.setItem('draf-undangan', JSON.stringify(D)); } catch (e) {}
+function state() {
+  $('state').textContent = !API ? 'Mode demo' : savedId ? (dirty ? 'Ada perubahan belum disimpan' : 'Tersimpan') : 'Belum disimpan';
+}
+function update(changed) {
+  if (changed) dirty = true;
+  try { localStorage.setItem('draf-undangan', JSON.stringify({ D, kode, savedId })); } catch (e) {}
   clearTimeout(t);
   t = setTimeout(async () => {
     $('pv').contentWindow?.postMessage({ preview: D }, '*');
-    link = base() + '?d=' + await encode(clean());
-    $('link').textContent = link.length > 160 ? link.slice(0, 160) + '…' : link;
-    $('openLink').href = link;
-    guests();
+    link = savedId ? new URL((D.tema === 'jawa' ? 'jawa' : 'bali') + '/?id=' + savedId, base()).href : API ? '' : base() + '?d=' + await encode(noData(clean()));
+    $('link').textContent = link ? (link.length > 160 ? link.slice(0, 160) + '…' : link) : 'Klik Simpan undangan untuk mendapat link.';
+    $('openLink').href = link || '#';
+    state(); guests();
   }, 250);
 }
+const join = (l, n) => l + (l.includes('?') ? '&' : '?') + 'to=' + encodeURIComponent(n);
+const names = () => $('names').value.split('\n').map(s => s.trim()).filter(Boolean);
 function guests() {
-  const names = $('names').value.split('\n').map(s => s.trim()).filter(Boolean);
-  $('guests').innerHTML = names.map((n, i) => { const l = link + '&to=' + encodeURIComponent(n);
+  if (!link) { $('guests').innerHTML = ''; return; }
+  $('guests').innerHTML = names().map((n, i) => { const l = join(link, n);
     const wa = 'https://wa.me/?text=' + encodeURIComponent($('waText').value.replace(/\{nama\}/g, n).replace(/\{link\}/g, l).replace(/\{mempelai\}/g, (D.pria?.panggilan || '') + ' & ' + (D.wanita?.panggilan || '')));
     return `<li><span>${esc(n)}</span><button type="button" data-g="${i}">Salin</button><a href="${esc(wa)}" target="_blank" rel="noopener">Kirim via WhatsApp</a></li>`; }).join('');
 }
-const say = m => { $('msg').textContent = m; };
+const say = (m, id = 'msg') => { $(id).textContent = m; };
 async function copy(text, m) { try { await navigator.clipboard.writeText(text); say(m); } catch (e) { say('Tidak bisa menyalin otomatis di sini.'); } }
-async function sample(n) { try { D = await (await fetch('data/contoh-' + n + '.json')).json(); fill(); } catch (e) { say('Contoh tidak dapat dimuat.'); } }
+async function sample(n) { try { const keep = { galeri: D.galeri, pria: { foto: D.pria?.foto }, wanita: { foto: D.wanita?.foto } }; D = await (await fetch('data/contoh-' + n + '.json')).json(); fill(); } catch (e) { say('Contoh tidak dapat dimuat.'); } }
+
+async function masuk() {
+  const k = $('kode').value.trim().toUpperCase();
+  if (!k) return;
+  if (!API) { say('Server belum diatur, editor berjalan dalam mode demo.', 'kmsg'); return; }
+  $('masuk').disabled = true; say('Memeriksa kode…', 'kmsg');
+  try {
+    const r = await (await fetch(API + '?kode=' + encodeURIComponent(k))).json();
+    if (r.error) throw new Error(r.error);
+    kode = k;
+    if (r.data) { D = r.data; savedId = r.id; dirty = false; fill(); say('Undangan Anda dimuat. Silakan lanjut mengedit.', 'kmsg'); }
+    else { savedId = ''; say('Kode benar. Silakan mulai mengisi undangan.', 'kmsg'); update(); }
+  } catch (err) { say('Kode tidak dapat dipakai: ' + err.message, 'kmsg'); }
+  $('masuk').disabled = false;
+}
+async function simpan() {
+  if (!API) { say('Mode demo: link undangan di bawah sudah berisi data (tanpa foto yang diunggah).', 'smsg'); return; }
+  if (!kode) { say('Masukkan kode pembelian di bagian paling atas dulu.', 'smsg'); $('kode').focus(); return; }
+  $('simpan').disabled = true; say('Menyimpan…', 'smsg');
+  try { const r = await post({ aksi: 'simpan', kode, undangan: noData(clean()) }); savedId = r.id; dirty = false; update(); say('Tersimpan. Link undangan siap dibagikan.', 'smsg'); }
+  catch (err) { say('Gagal menyimpan: ' + err.message, 'smsg'); }
+  $('simpan').disabled = false;
+}
 
 const f = $('f');
 f.addEventListener('input', read);
-f.addEventListener('change', read);
+f.addEventListener('change', e => { if (e.target.dataset.up) { addPhotos(e.target.dataset.up, [...e.target.files]); e.target.value = ''; } else if (e.target.id === 'galUp') { addPhotos('galeri', [...e.target.files]); e.target.value = ''; } else read(e); });
+f.addEventListener('submit', e => e.preventDefault());
 f.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.add) { const n = b.dataset.add; D[n] = D[n] || []; D[n].push(Object.fromEntries(Object.keys(LIST[n]).map(k => [k, '']))); drawList(n); update(); }
-  if (b.dataset.del) { D[b.dataset.del].splice(+b.dataset.i, 1); drawList(b.dataset.del); update(); }
-  if (b.dataset.g) { const n = $('names').value.split('\n').map(s => s.trim()).filter(Boolean)[b.dataset.g]; copy(link + '&to=' + encodeURIComponent(n), 'Link untuk ' + n + ' tersalin.'); }
+  if (b.dataset.add) { const n = b.dataset.add; D[n] = D[n] || []; D[n].push(Object.fromEntries(Object.keys(LIST[n]).map(k => [k, '']))); drawList(n); update(true); }
+  if (b.dataset.del) { D[b.dataset.del].splice(+b.dataset.i, 1); drawList(b.dataset.del); update(true); }
+  if (b.dataset.rm) { set(D, b.dataset.rm, ''); drawPhotos(); update(true); }
+  if (b.dataset.gdel) { D.galeri.splice(+b.dataset.gdel, 1); drawPhotos(); update(true); }
+  if (b.dataset.gup) { const i = +b.dataset.gup; [D.galeri[i - 1], D.galeri[i]] = [D.galeri[i], D.galeri[i - 1]]; drawPhotos(); update(true); }
+  if (b.dataset.g) { const n = names()[b.dataset.g]; copy(join(link, n), 'Link untuk ' + n + ' tersalin.'); }
 });
+$('kode').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); masuk(); } });
+$('masuk').addEventListener('click', masuk);
+$('simpan').addEventListener('click', simpan);
+$('resetWarna').addEventListener('click', () => { delete D.warna; drawColors(); update(true); });
 $('names').addEventListener('input', guests);
 $('waText').addEventListener('input', guests);
-$('copyLink').addEventListener('click', () => copy(link, 'Link undangan tersalin.'));
-$('copyAll').addEventListener('click', () => { const n = $('names').value.split('\n').map(s => s.trim()).filter(Boolean); copy(n.map(x => x + ': ' + link + '&to=' + encodeURIComponent(x)).join('\n'), n.length + ' link tamu tersalin.'); });
+$('copyLink').addEventListener('click', () => link ? copy(link, 'Link undangan tersalin.') : say('Simpan undangan dulu.'));
+$('copyAll').addEventListener('click', () => { if (!link) return say('Simpan undangan dulu.'); const n = names(); copy(n.map(x => x + ': ' + join(link, x)).join('\n'), n.length + ' link tamu tersalin.'); });
 $('copyJson').addEventListener('click', () => copy(JSON.stringify(clean(), null, 2), 'JSON tersalin.'));
 $('dlJson').addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(clean(), null, 2)], { type: 'application/json' }));
   a.download = ((D.pria?.panggilan || 'pria') + '-' + (D.wanita?.panggilan || 'wanita')).toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.json'; a.click(); say('Jika unduhan tidak berjalan, pakai Salin JSON.'); });
 $('sBali').addEventListener('click', () => sample('bali'));
 $('sJawa').addEventListener('click', () => sample('jawa'));
-$('reset').addEventListener('click', () => { D = { tema: D.tema || 'bali', zona: 'WIB', acara: [{}], hadiah: [], cerita: [] }; fill(); });
-$('pv').addEventListener('load', update);
+$('reset').addEventListener('click', () => { D = { tema: D.tema || 'bali', zona: 'WIB', acara: [{}], hadiah: [], cerita: [], galeri: [] }; fill(); });
+$('pv').addEventListener('load', () => update());
+$('demo').hidden = !!API;
 
 let saved = null;
 try { saved = JSON.parse(localStorage.getItem('draf-undangan')); } catch (e) {}
-if (saved) { D = saved; fill(); } else sample('bali');
+if (saved?.D) { D = saved.D; kode = saved.kode || ''; savedId = saved.savedId || ''; $('kode').value = kode; fill(); } else sample('bali');
 }
 </script>
 </body>
