@@ -5,7 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const SITUS = process.env.SITUS || 'https://baliitsolutions.github.io/undangan-digital';
+const SITUS = process.env.SITUS || 'https://ruangsakral.id';
 const root = path.join(__dirname, '..');
 const tpl = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
