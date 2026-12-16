@@ -22,17 +22,17 @@ const srv = http.createServer((q, r) => {
   for (const j of jobs) {
     await pg.goto(`http://localhost:${port}/index.html?u=${j.slug}`, { waitUntil: 'networkidle0' });
     await pg.evaluate(async umum => {
-      const art = document.querySelector('#cover svg.art').outerHTML;
+      const art = document.querySelector('#cover .art').outerHTML;
       const defs = document.querySelector('body > svg').outerHTML;
       const names = umum ? 'Undangan Pernikahan' : document.querySelector('#cover h1').textContent;
       const date = umum ? '' : (document.querySelector('#hero .date')?.textContent || '');
       document.body.className = '';
       document.body.innerHTML = `${defs}<div style="width:1200px;height:630px;display:grid;grid-template-columns:520px 1fr;align-items:center;gap:20px;padding:0 70px 0 40px;background:radial-gradient(120% 90% at 30% 30%,var(--d2),var(--d) 70%);color:#fbf3ec">
-        <div style="width:520px">${art.replace('class="art"', 'style="width:520px;height:auto;display:block"')}</div>
+        <div style="width:520px">${art.replace('class="art"', art.startsWith('<img') ? 'style="height:560px;width:auto;display:block;margin:0 auto"' : 'style="width:520px;height:auto;display:block"')}</div>
         <div style="text-align:center">${umum ? '' : '<p style="margin:0;font:500 28px Jost,sans-serif;opacity:.85">Undangan pernikahan</p>'}
         <p class="script" style="margin:8px 0;font-size:${umum ? 88 : 116}px;line-height:1.05;color:var(--acc2)">${names}</p>
         <p style="margin:0;font:400 34px var(--hf)">${date}</p></div></div>`;
-      await document.fonts.ready;
+      await document.fonts.ready; await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => i.onload = i.onerror = r)));
     }, j.umum);
     await pg.screenshot({ path: path.join(root, 'og', j.out + '.jpg'), type: 'jpeg', quality: 82 });
     console.log('og/' + j.out + '.jpg');

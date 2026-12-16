@@ -34,13 +34,23 @@ h2{font-size:clamp(32px,6vw,50px);text-align:center}
 .light{background:var(--l);color:var(--ink)}
 .dark{background:var(--d);color:#fbf3ec}
 .dark h2{color:var(--acc2)}.light h2{color:var(--d)}
-body[data-tema=jawa] .light{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='%23c9a04e' fill-opacity='.10'%3E%3Cellipse cx='24' cy='10' rx='6' ry='10'/%3E%3Cellipse cx='24' cy='38' rx='6' ry='10'/%3E%3Cellipse cx='10' cy='24' rx='10' ry='6'/%3E%3Cellipse cx='38' cy='24' rx='10' ry='6'/%3E%3C/g%3E%3C/svg%3E")}
+body[data-tema=jawa] .light{background:var(--l) url(img/jawa/batik-halus.webp) 0 0/240px repeat}
+body[data-tema=jawa] .light.old{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='%23c9a04e' fill-opacity='.10'%3E%3Cellipse cx='24' cy='10' rx='6' ry='10'/%3E%3Cellipse cx='24' cy='38' rx='6' ry='10'/%3E%3Cellipse cx='10' cy='24' rx='10' ry='6'/%3E%3Cellipse cx='38' cy='24' rx='10' ry='6'/%3E%3C/g%3E%3C/svg%3E")}
 .lead{text-align:center;max-width:60ch;margin:14px auto 0;opacity:.88}
 .sample{font-size:13px;text-align:center;opacity:.7;margin-top:10px}
 button,.btn{font:500 16px Jost,sans-serif;min-height:46px;padding:10px 22px;border-radius:999px;border:0;cursor:pointer;background:var(--acc);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px;justify-content:center}
 button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
 .btn.alt{background:var(--d);color:#fff}
 
+body[data-tema=jawa] #cover::before{content:"";position:absolute;inset:8px;pointer-events:none;border-style:solid;border-color:transparent;border-width:min(22vw,17vh,150px) min(8.5vw,6.5vh,58px) min(18vw,14vh,122px);border-image:url(img/jawa/bingkai.webp) 255 92 205 92 fill / min(22vw,17vh,150px) min(8.5vw,6.5vh,58px) min(18vw,14vh,122px) stretch}
+body[data-tema=jawa] #cover{padding:min(22vw,17vh,150px) min(10vw,8vh,64px) min(18vw,14vh,122px)}
+#cover>div{position:relative;z-index:1}
+img.art{display:block;margin:0 auto 6px;width:auto;max-width:min(52vw,230px);max-height:30svh}
+.sayap{display:block;width:min(72vw,360px);margin:0 auto 10px;height:auto}
+.fw{position:relative;width:min(220px,60vw);margin:0 auto 18px}
+.fw .frame{margin:0 auto}
+body[data-tema=jawa] .fw::after{content:"";position:absolute;left:-17%;right:-17%;top:-16%;bottom:-7%;background:url(img/jawa/lengkung.webp) center/100% 100% no-repeat;pointer-events:none}
+body[data-tema=jawa] .fw{margin-top:40px;margin-bottom:34px}
 #loading{position:fixed;inset:0;display:grid;place-items:center;color:#fbf3ec;background:#3b2416;z-index:60}
 #cover{position:fixed;inset:0;z-index:50;background:radial-gradient(120% 80% at 50% 20%,var(--d2),var(--d) 70%);color:#fbf3ec;display:grid;place-items:center;text-align:center;padding:24px 16px;overflow:auto;transition:transform .9s cubic-bezier(.7,0,.3,1),opacity .9s}
 #cover.gone{transform:translateY(-100%);opacity:0;pointer-events:none}
@@ -204,17 +214,7 @@ const gcal = t => new Date(t).toISOString().replace(/[-:]/g, '').replace(/\.\d+/
 const jam = s => String(s || '').replace(':', '.');
 
 function art(tema) {
-  if (tema === 'jawa') return `<svg class="art" viewBox="0 0 400 300" role="img" aria-label="Gunungan emas dengan untaian melati">
-    <circle cx="200" cy="140" r="100" fill="url(#moon)" opacity=".9"/>
-    <rect x="0" y="282" width="400" height="18" fill="#2a190f"/>
-    <path d="M200 14C238 70 286 120 286 190C286 246 248 282 200 282C152 282 114 246 114 190C114 120 162 70 200 14Z" fill="url(#kay)"/>
-    <path d="M200 40C228 86 262 128 262 188C262 236 234 262 200 262C166 262 138 236 138 188C138 128 172 86 200 40Z" fill="#5a3822"/>
-    <g stroke="#ecd18f" stroke-width="3" fill="none" stroke-linecap="round"><path d="M200 230V70"/><path d="M200 200C180 186 164 170 158 150M200 200C220 186 236 170 242 150M200 165C184 150 174 132 172 112M200 165C216 150 226 132 228 112M200 128C190 116 186 102 186 88M200 128C210 116 214 102 214 88"/></g>
-    <g fill="#ecd18f"><circle cx="158" cy="150" r="5"/><circle cx="242" cy="150" r="5"/><circle cx="172" cy="112" r="4"/><circle cx="228" cy="112" r="4"/><circle cx="186" cy="88" r="3.5"/><circle cx="214" cy="88" r="3.5"/></g>
-    <path d="M176 262V238h48v24z" fill="#ecd18f"/><path d="M186 262v-16h28v16z" fill="#3b2416"/><path d="M170 238l30-14 30 14z" fill="#ecd18f"/>
-    ${[60, 340].map(x => `<path d="M${x} 0V${x < 200 ? 170 : 150}" stroke="#ecd18f" stroke-width="1" opacity=".6"/>` + Array.from({ length: 9 }, (_, i) => `<use href="#melati" x="${x - 9}" y="${8 + i * 18}" width="18" height="18"/>`).join('')).join('')}
-    ${[30, 370].map(x => `<path d="M${x} 0V110" stroke="#ecd18f" stroke-width="1" opacity=".6"/>` + Array.from({ length: 6 }, (_, i) => `<use href="#melati" x="${x - 7}" y="${6 + i * 17}" width="14" height="14"/>`).join('')).join('')}
-  </svg>`;
+  if (tema === 'jawa') return '<img class="art" src="img/jawa/gunungan.webp" alt="Gunungan emas">';
   return `<svg class="art" viewBox="0 0 400 300" role="img" aria-label="Gapura emas terbelah dengan matahari senja dan bunga kamboja">
     <circle cx="200" cy="150" r="96" fill="url(#sun)"/>
     <rect x="0" y="282" width="400" height="18" fill="#3e0f19"/>
@@ -260,11 +260,11 @@ function render(D) {
     <div class="to"><span>${T('kepada', 'Kepada Yth. Bapak/Ibu/Saudara/i')}</span><b>${esc(g || 'Tamu undangan')}</b><small>${T('maaf', 'Mohon maaf bila ada kesalahan penulisan nama dan gelar')}</small></div>
     <button id="open" type="button">${T('tombolBuka', 'Buka undangan')}</button></div>`;
 
-  const person = (p, kata) => `<div class="person"><div class="frame">${url(p.foto) ? `<img src="${url(p.foto)}" alt="Foto ${esc(p.panggilan)}">` : '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sosok"/></svg>'}</div>
+  const person = (p, kata) => `<div class="person"><div class="fw"><div class="frame">${url(p.foto) ? `<img src="${url(p.foto)}" alt="Foto ${esc(p.panggilan)}">` : '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sosok"/></svg>'}</div></div>
     <h3>${esc(p.panggilan)}</h3><p class="full">${esc(p.nama)}</p><p>${esc(p.anak || kata)}<br>${esc(p.ortu)}</p></div>`;
 
   const sec = [];
-  sec.push(`<section id="hero" class="dark band" style="${latar}">${latar ? '' : corner(tema, 'tl') + corner(tema, 'br')}<div>
+  sec.push(`<section id="hero" class="dark band" style="${latar}">${latar || tema === 'jawa' ? '' : corner(tema, 'tl') + corner(tema, 'br')}<div>${tema === 'jawa' ? '<img class="sayap" src="img/jawa/sayap.webp" alt="">' : ''}
     <p class="kicker">${esc(D.pembuka || 'Dengan penuh syukur kami akan menikah')}</p>
     <h2 class="names script">${dua}</h2>
     ${first ? `<p class="date">${esc(hari(first.tanggal))}</p>` : ''}
@@ -311,7 +311,7 @@ function render(D) {
     <p class="lead">${T('leadHadiah', 'Doa restu Anda adalah hadiah terindah. Bila ingin memberi tanda kasih, dapat melalui:')}</p>
     <div class="gifts" id="gifts">${D.hadiah.map((h, i) => `<div class="card"><div class="bank">${esc(h.bank)}</div><div class="chip"></div><div class="no">${esc(h.no)}</div><div>a.n. ${esc(h.nama)}</div><button type="button" data-i="${i}">Salin nomor</button></div>`).join('')}</div>
     <p class="ok" id="copied" role="status" style="color:var(--d);text-align:center;margin-top:14px"></p></div></section>`);
-  sec.push(`<footer class="dark band"><p class="lead" style="margin-top:0">${esc(D.penutup || 'Merupakan suatu kebahagiaan bagi kami apabila Anda berkenan hadir. Atas kehadiran dan doa restunya, kami ucapkan terima kasih.')}</p>
+  sec.push(`<footer class="dark band">${tema === 'jawa' ? '<img class="sayap" src="img/jawa/sayap.webp" alt="" style="width:min(56vw,260px)">' : ''}<p class="lead" style="margin-top:0">${esc(D.penutup || 'Merupakan suatu kebahagiaan bagi kami apabila Anda berkenan hadir. Atas kehadiran dan doa restunya, kami ucapkan terima kasih.')}</p>
     <p class="names script">${dua}</p></footer>`);
   $('main').innerHTML = sec.join('');
 
