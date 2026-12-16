@@ -6,7 +6,8 @@ Satu template, dua tema adat: **Bali** (merah anggur dan emas, gapura terbelah, 
 
 | File | Fungsi |
 | --- | --- |
-| `index.html` | Halaman undangan yang dibuka tamu |
+| `index.html` | Halaman utama (beranda) ruangsakral.id |
+| `undangan.html` | Halaman undangan yang dibuka tamu |
 | `buat.html` | Formulir untuk mengisi data undangan, pratinjau langsung, dan pembuat link per tamu |
 | `data/*.json` | Data tiap undangan (pesanan yang diisi admin) |
 | `config.js` | Alamat server Google Apps Script |

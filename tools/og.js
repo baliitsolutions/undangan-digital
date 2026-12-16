@@ -20,7 +20,7 @@ const srv = http.createServer((q, r) => {
   const jobs = fs.readdirSync(path.join(root, 'data')).filter(f => f.endsWith('.json')).map(f => ({ slug: f.slice(0, -5), out: f.slice(0, -5), umum: false }))
     .concat([{ slug: 'contoh-bali', out: 'bali', umum: true }, { slug: 'contoh-jawa', out: 'jawa', umum: true }]);
   for (const j of jobs) {
-    await pg.goto(`http://localhost:${port}/index.html?u=${j.slug}`, { waitUntil: 'networkidle0' });
+    await pg.goto(`http://localhost:${port}/undangan.html?u=${j.slug}`, { waitUntil: 'networkidle0' });
     await pg.evaluate(async umum => {
       const art = document.querySelector('#cover .art').outerHTML;
       const defs = document.querySelector('body > svg').outerHTML;

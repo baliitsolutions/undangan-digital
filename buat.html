@@ -216,7 +216,7 @@ Hormat kami,
     </fieldset>
     <div class="bar"><button type="button" class="sec" id="sBali">Isi contoh Bali</button><button type="button" class="sec" id="sJawa">Isi contoh Jawa</button><button type="button" class="sec" id="reset">Kosongkan</button></div>
   </form>
-  <div class="phone"><iframe id="pv" title="Pratinjau undangan" src="index.html?u=contoh-bali&amp;to=Nama%20Tamu"></iframe></div>
+  <div class="phone"><iframe id="pv" title="Pratinjau undangan" src="undangan.html?u=contoh-bali&amp;to=Nama%20Tamu"></iframe></div>
 </div>
 
 <script src="config.js"></script>
@@ -338,7 +338,7 @@ async function encode(o) {
   let s = ''; b.forEach(x => s += String.fromCharCode(x));
   return (z || 'j') + btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
-const base = () => new URL('index.html', location.href.split(/[?#]/)[0]).href;
+const base = () => new URL('undangan.html', location.href.split(/[?#]/)[0]).href;
 let link = '', t = 0;
 function state() {
   $('state').textContent = !API ? 'Mode demo' : savedId ? (dirty ? 'Ada perubahan belum disimpan' : 'Tersimpan') : 'Belum disimpan';
