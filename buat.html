@@ -111,6 +111,7 @@ details summary{cursor:pointer;font-weight:500;min-height:32px}
         <div class="ph">Latar sampul (tegak)<div class="box r916" data-ph="latar"><span>Memakai ilustrasi tema</span></div><div class="acts"><span class="btn up">Unggah<input type="file" accept="image/*" data-up="latar"></span><button type="button" class="x" data-rm="latar">Hapus</button></div></div>
         <div class="ph">Thumbnail WhatsApp (mendatar)<div class="box r169" data-ph="sampul"><span>Gambar tema</span></div><div class="acts"><span class="btn up">Unggah<input type="file" accept="image/*" data-up="sampul"></span><button type="button" class="x" data-rm="sampul">Hapus</button></div></div>
       </div>
+      <label style="display:flex;gap:10px;align-items:center;margin-top:12px;color:var(--ink);font-size:15px"><input type="checkbox" data-k="fotoSampul" style="width:22px;min-height:22px"> Tampilkan foto mempelai di samping gunungan (sampul tema Jawa)</label>
       <p class="hint">Foto otomatis dipotong dan dikecilkan sebelum diunggah. Latar sampul tampil di halaman pembuka dan bagian atas undangan; jika kosong, dipakai ilustrasi gapura atau gunungan.</p>
       <h3 style="font:400 20px Italiana,serif;margin:18px 0 0">Galeri prewedding</h3>
       <div class="gal-ed" id="galEd"></div>
@@ -275,7 +276,7 @@ function drawColors() {
   document.querySelectorAll('[data-c]').forEach(el => el.value = D.warna?.[el.dataset.c] || base[el.dataset.c]);
 }
 function fill() {
-  document.querySelectorAll('[data-k]').forEach(el => { el.value = get(D, el.dataset.k) ?? ''; });
+  document.querySelectorAll('[data-k]').forEach(el => { if (el.type === 'checkbox') el.checked = get(D, el.dataset.k) !== false; else el.value = get(D, el.dataset.k) ?? ''; });
   document.querySelector(`input[name=tema][value=${D.tema === 'jawa' ? 'jawa' : 'bali'}]`).checked = true;
   Object.keys(LIST).forEach(drawList);
   drawPhotos(); drawColors(); update();
@@ -284,7 +285,7 @@ function read(e) {
   const el = e.target;
   if (el.name === 'tema') { D.tema = el.value; drawColors(); }
   else if (el.dataset.c) { D.warna = D.warna || {}; D.warna[el.dataset.c] = el.value; }
-  else if (el.dataset.k) set(D, el.dataset.k, el.value);
+  else if (el.dataset.k) set(D, el.dataset.k, el.type === 'checkbox' ? el.checked : el.value);
   else if (el.dataset.l) D[el.dataset.l][el.dataset.i][el.dataset.f] = el.value;
   else return;
   update(true);

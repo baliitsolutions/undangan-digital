@@ -44,6 +44,11 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
 body[data-tema=jawa] #cover::before{content:"";position:absolute;inset:8px;pointer-events:none;border-style:solid;border-color:transparent;border-width:min(22vw,17vh,150px) min(8.5vw,6.5vh,58px) min(18vw,14vh,122px);border-image:url(img/jawa/bingkai.webp) 255 92 205 92 fill / min(22vw,17vh,150px) min(8.5vw,6.5vh,58px) min(18vw,14vh,122px) stretch}
 body[data-tema=jawa] #cover{padding:min(22vw,17vh,150px) min(10vw,8vh,64px) min(18vw,14vh,122px)}
 #cover>div{position:relative;z-index:1}
+.trio{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:clamp(6px,2vw,18px);max-width:520px;margin:0 auto 8px}
+.trio img.art{max-width:30vw;max-height:28svh;margin:0}
+.mini{width:min(21vw,130px);aspect-ratio:3/4;border-radius:999px 999px 10px 10px;border:2px solid var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent);overflow:hidden;background:linear-gradient(160deg,var(--d2),var(--d));display:grid;place-items:center;margin-bottom:6%}
+.mini:first-child{justify-self:end}.mini:last-child{justify-self:start}
+.mini img{width:100%;height:100%;object-fit:cover}.mini svg{width:60%;opacity:.4}
 img.art{display:block;margin:0 auto 6px;width:auto;max-width:min(52vw,230px);max-height:30svh}
 .sayap{display:block;width:min(72vw,360px);margin:0 auto 10px;height:auto}
 .fw{position:relative;width:min(220px,60vw);margin:0 auto 18px}
@@ -253,7 +258,9 @@ function render(D) {
   const latar = url(D.latar) ? `background:linear-gradient(#0000004d,#000000b3),url('${String(D.latar).replace(/["'()\s\\]/g, encodeURIComponent)}') center/cover` : '';
 
   $('cover').setAttribute('style', latar);
-  $('cover').innerHTML = `<div>${latar ? '<div style="height:28vh"></div>' : art(tema)}
+  const mini = p => `<div class="mini">${url(p.foto) ? `<img src="${url(p.foto)}" alt="Foto ${esc(p.panggilan)}">` : '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sosok"/></svg>'}</div>`;
+  const top = tema === 'jawa' && D.fotoSampul !== false ? `<div class="trio">${mini(pr)}${latar ? '<div style="width:36vw;max-width:140px"></div>' : art(tema)}${mini(wn)}</div>` : latar ? '<div style="height:28vh"></div>' : art(tema);
+  $('cover').innerHTML = `<div>${top}
     <p class="kicker">${T('sampulKicker', 'Undangan pernikahan')}</p>
     <h1 class="names script">${dua}</h1>
     <div class="to"><span>${T('kepada', 'Kepada Yth. Bapak/Ibu/Saudara/i')}</span><b>${esc(g || 'Tamu undangan')}</b><small>${T('maaf', 'Mohon maaf bila ada kesalahan penulisan nama dan gelar')}</small></div>
