@@ -126,3 +126,84 @@ function doPost(e) {
   sheet_('Ucapan').appendRow([new Date(), clip(d.undangan, 80), clip(d.nama, 80), clip(d.hadir, 20), clip(d.jumlah, 3), clip(d.ucapan, 1000)]);
   return json_({ ok: true });
 }
+
+// ===== Menu "Undangan" di Google Sheet (untuk penjual) =====
+// Setelah menempel kode ini, Simpan, lalu muat ulang (refresh) Google Sheet. Menu "Undangan" muncul di samping menu Bantuan.
+// Menu ini tidak perlu Deploy ulang.
+
+const LINK_EDITOR = 'https://ruangsakral.id/buat.html';
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Undangan')
+    .addItem('Buat 20 kode baru', 'buatKode20')
+    .addItem('Buat kode baru (jumlah bebas)…', 'buatKodeJumlah')
+    .addSeparator()
+    .addItem('Ambil kode untuk pembeli baru', 'ambilKode')
+    .addItem('Pesan untuk pembeli (baris terpilih)', 'pesanBarisIni')
+    .addToUi();
+}
+
+function buatKode20() { buatKode_(20); }
+function buatKodeJumlah() {
+  const ui = SpreadsheetApp.getUi();
+  const r = ui.prompt('Buat kode baru', 'Berapa kode yang ingin dibuat? (1-200)', ui.ButtonSet.OK_CANCEL);
+  if (r.getSelectedButton() !== ui.Button.OK) return;
+  const n = Math.max(1, Math.min(200, parseInt(r.getResponseText(), 10) || 0));
+  buatKode_(n);
+}
+function buatKode_(n) {
+  const sh = sheet_('Kode');
+  const ada = new Set(sh.getDataRange().getValues().slice(1).map(r => String(r[0]).toUpperCase()));
+  const huruf = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  const baris = [];
+  while (baris.length < n) {
+    let k = 'UND-';
+    for (let i = 0; i < 5; i++) k += huruf[Math.floor(Math.random() * huruf.length)];
+    if (ada.has(k)) continue;
+    ada.add(k);
+    baris.push([k, '', 'tersedia', '', 0, '', '']);
+  }
+  sh.getRange(sh.getLastRow() + 1, 1, baris.length, 7).setValues(baris);
+  SpreadsheetApp.getUi().alert(n + ' kode baru ditambahkan dengan status "tersedia".');
+}
+
+// Mengambil kode "tersedia" paling atas, menandainya "terjual", menulis nama pembeli, dan menampilkan pesan siap kirim.
+function ambilKode() {
+  const ui = SpreadsheetApp.getUi();
+  const sh = sheet_('Kode'), v = sh.getDataRange().getValues();
+  let row = -1;
+  for (let i = 1; i < v.length; i++) if (String(v[i][2]).toLowerCase() === 'tersedia') { row = i + 1; break; }
+  if (row < 0) { ui.alert('Stok kode habis. Pakai menu "Buat 20 kode baru" dulu.'); return; }
+  const r = ui.prompt('Pembeli baru', 'Nama pembeli (untuk catatan):', ui.ButtonSet.OK_CANCEL);
+  if (r.getSelectedButton() !== ui.Button.OK) return;
+  sh.getRange(row, 3, 1, 2).setValues([['terjual', r.getResponseText() + ' · ' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'dd/MM/yyyy')]]);
+  sh.setActiveRange(sh.getRange(row, 1));
+  tampilkanPesan_(String(v[row - 1][0]));
+}
+
+// Menampilkan pesan untuk kode di baris yang sedang dipilih (misalnya untuk mengirim ulang).
+function pesanBarisIni() {
+  const sh = SpreadsheetApp.getActiveSheet();
+  if (sh.getName() !== 'Kode') { SpreadsheetApp.getUi().alert('Buka tab "Kode" lalu klik baris kode yang dimaksud.'); return; }
+  const kode = String(sh.getRange(sh.getActiveRange().getRow(), 1).getValue());
+  if (!/^UND-/i.test(kode)) { SpreadsheetApp.getUi().alert('Baris yang dipilih tidak berisi kode.'); return; }
+  tampilkanPesan_(kode);
+}
+
+function tampilkanPesan_(kode) {
+  const pesan = 'Terima kasih sudah memesan undangan digital Ruang Sakral 🙏\n\n' +
+    'Kode undangan Anda: *' + kode + '*\n\n' +
+    'Cara membuat undangan:\n' +
+    '1. Buka ' + LINK_EDITOR + '\n' +
+    '2. Masukkan kode di atas, klik Masuk\n' +
+    '3. Pilih tema, unggah foto, isi data dan kata-kata\n' +
+    '4. Klik Simpan undangan, lalu bagikan link ke tamu lewat tombol WhatsApp\n\n' +
+    'Kode ini juga dipakai jika ingin mengubah undangan nanti. Simpan baik-baik ya.';
+  const html = HtmlService.createHtmlOutput(
+    '<div style="font:14px sans-serif">' +
+    '<p>Kode: <b>' + kode + '</b></p>' +
+    '<textarea id="t" style="width:100%;height:230px;font:13px sans-serif">' + pesan.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</textarea>' +
+    '<p><button onclick="var t=document.getElementById(\'t\');t.select();document.execCommand(\'copy\');this.textContent=\'Tersalin ✓\'" style="padding:8px 16px">Salin pesan</button></p></div>'
+  ).setWidth(460).setHeight(360);
+  SpreadsheetApp.getUi().showModalDialog(html, 'Pesan untuk pembeli');
+}
