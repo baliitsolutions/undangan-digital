@@ -246,8 +246,9 @@ const TEKS = {
   judulHadiah: ['Judul bagian hadiah', 'Tanda kasih'],
   leadHadiah: ['Kalimat bagian hadiah', 'Doa restu Anda adalah hadiah terindah. Bila ingin memberi tanda kasih, dapat melalui:']
 };
-const PRESET = [['Cokelat sogan','#3b2416','#c9a04e','#f3ece2'],['Hijau keraton','#1f3a2e','#c9a04e','#eef0e6'],['Hitam beludru','#141210','#c9a04e','#f1ece4'],['Merah marun','#4a1420','#d4a84b','#f6e8e4'],['Biru indigo','#1b2440','#c9a04e','#eceef4'],['Ungu terong','#2e1a33','#d0a656','#f2ecf2']];
-$('presets').innerHTML = PRESET.map(([n, g, a], i) => `<button type="button" class="sec" data-preset="${i}" style="gap:8px"><span class="sw" style="width:22px;height:22px;background:linear-gradient(135deg,${g} 55%,${a} 55%)"></span>${n}</button>`).join('');
+const PRESETS = { bali: [['Merah anggur','#5c1726','#d4a84b','#f7e6e0'],['Hitam emas','#17110d','#d4a84b','#f5eee4'],['Hijau pandan','#1d3b2f','#d4a84b','#eef1e7'],['Biru samudra','#13304a','#d4a84b','#ebf0f4'],['Cokelat bata','#5e2a1a','#e0b45a','#f6ebe2'],['Ungu anggrek','#3a1a3f','#d4a84b','#f3ecf3']], jawa: [['Cokelat sogan','#3b2416','#c9a04e','#f3ece2'],['Hijau keraton','#1f3a2e','#c9a04e','#eef0e6'],['Hitam beludru','#141210','#c9a04e','#f1ece4'],['Merah marun','#4a1420','#d4a84b','#f6e8e4'],['Biru indigo','#1b2440','#c9a04e','#eceef4'],['Ungu terong','#2e1a33','#d0a656','#f2ecf2']] };
+const PRESET = () => PRESETS[D.tema === 'jawa' ? 'jawa' : 'bali'];
+const drawPresets = () => $('presets').innerHTML = PRESET().map(([n, g, a], i) => `<button type="button" class="sec" data-preset="${i}" style="gap:8px"><span class="sw" style="width:22px;height:22px;background:linear-gradient(135deg,${g} 55%,${a} 55%)"></span>${n}</button>`).join('');
 const TEMA_WARNA = { bali: { gelap: '#5c1726', aksen: '#d4a84b', terang: '#f7e6e0' }, jawa: { gelap: '#3b2416', aksen: '#c9a04e', terang: '#f3ece2' } };
 // ukuran hasil kompres: [lebar, tinggi] dipotong tengah, atau [sisi terpanjang]
 const UKURAN = { 'pria.foto': [600, 800], 'wanita.foto': [600, 800], latar: [1080, 1920], sampul: [1200, 630], galeri: [1080, 1350] };
@@ -272,6 +273,7 @@ function drawPhotos() {
   $('galInfo').textContent = g.length ? g.length + ' foto' : 'Belum ada foto, galeri memakai bingkai contoh.';
 }
 function drawColors() {
+  drawPresets();
   const base = TEMA_WARNA[D.tema === 'jawa' ? 'jawa' : 'bali'];
   document.querySelectorAll('[data-c]').forEach(el => el.value = D.warna?.[el.dataset.c] || base[el.dataset.c]);
 }
@@ -398,7 +400,7 @@ f.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.add) { const n = b.dataset.add; D[n] = D[n] || []; D[n].push(Object.fromEntries(Object.keys(LIST[n]).map(k => [k, '']))); drawList(n); update(true); }
   if (b.dataset.del) { D[b.dataset.del].splice(+b.dataset.i, 1); drawList(b.dataset.del); update(true); }
-  if (b.dataset.preset) { const [, gelap, aksen, terang] = PRESET[+b.dataset.preset]; D.warna = { gelap, aksen, terang }; drawColors(); update(true); }
+  if (b.dataset.preset) { const [, gelap, aksen, terang] = PRESET()[+b.dataset.preset]; D.warna = { gelap, aksen, terang }; drawColors(); update(true); }
   if (b.dataset.rm) { set(D, b.dataset.rm, ''); drawPhotos(); update(true); }
   if (b.dataset.gdel) { D.galeri.splice(+b.dataset.gdel, 1); drawPhotos(); update(true); }
   if (b.dataset.gup) { const i = +b.dataset.gup; [D.galeri[i - 1], D.galeri[i]] = [D.galeri[i], D.galeri[i - 1]]; drawPhotos(); update(true); }
