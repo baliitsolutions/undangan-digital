@@ -1,0 +1,86 @@
+{
+  "tema": "betawi",
+  "catatan": "Semua nama, tanggal, alamat dan rekening di halaman ini adalah data contoh.",
+  "pria": {
+    "panggilan": "Fauzi",
+    "nama": "Muhammad Fauzi, S.T.",
+    "anak": "Putra kedua dari",
+    "ortu": "Bapak H. Syamsudin & Ibu Hj. Fatimah",
+    "foto": ""
+  },
+  "wanita": {
+    "panggilan": "Aisyah",
+    "nama": "Siti Nurul Aisyah, S.Pd.",
+    "anak": "Putri pertama dari",
+    "ortu": "Bapak H. Mansyur & Ibu Hj. Aminah",
+    "foto": ""
+  },
+  "pembuka": "Assalamu'alaikum. Dengan memohon ridho Allah SWT, kami akan menikah",
+  "kutipan": {
+    "teks": "Buah kedondong buah duku, dibeli di pasar pagi. Kami nikah minta doa restu, semoga berkah sampai nanti.",
+    "sumber": "Pantun Betawi, dapat diganti ayat suci atau kata-kata pilihan mempelai"
+  },
+  "salam": "Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i pada perayaan pernikahan putra-putri kami:",
+  "zona": "WIB",
+  "acara": [
+    {
+      "judul": "Akad nikah",
+      "tanggal": "2027-10-24",
+      "mulai": "08:00",
+      "selesai": "09:30",
+      "tempat": "Kediaman mempelai wanita",
+      "alamat": "Jl. Condet Raya No. 12, Kramat Jati, Jakarta Timur"
+    },
+    {
+      "judul": "Resepsi",
+      "tanggal": "2027-10-24",
+      "mulai": "11:00",
+      "selesai": "14:00",
+      "tempat": "Kediaman mempelai wanita",
+      "alamat": "Jl. Condet Raya No. 12, Kramat Jati, Jakarta Timur"
+    }
+  ],
+  "lokasi": {
+    "nama": "Kediaman mempelai wanita",
+    "alamat": "Jl. Condet Raya No. 12, Kramat Jati, Jakarta Timur",
+    "maps": "",
+    "info": "Parkir tersedia di lapangan dekat musala."
+  },
+  "cerita": [
+    {
+      "judul": "2020, pertama bertemu",
+      "teks": "Kami bertemu saat latihan palang pintu di sanggar kampung."
+    },
+    {
+      "judul": "2023, menjalin hubungan",
+      "teks": "Dari sering bertemu di sanggar, tumbuh rasa yang ingin kami jaga."
+    },
+    {
+      "judul": "2027, lamaran",
+      "teks": "Keluarga kami bertemu dengan bawaan roti buaya dan sepakat melanjutkan ke pernikahan."
+    }
+  ],
+  "galeri": [],
+  "hadiah": [
+    {
+      "bank": "Bank DKI",
+      "no": "0123456789",
+      "nama": "Muhammad Fauzi"
+    }
+  ],
+  "penutup": "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir memberikan doa restu. Wassalamu'alaikum.",
+  "musik": "",
+  "rsvp": "",
+  "contohUcapan": [
+    {
+      "nama": "Encang Rojali sekeluarga",
+      "hadir": "Hadir",
+      "ucapan": "Selamat ye, semoga jadi keluarga sakinah, mawaddah, warahmah."
+    },
+    {
+      "nama": "Temen sanggar",
+      "hadir": "Ragu",
+      "ucapan": "Lancar sampe hari H!"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-// Membuat gambar pratinjau link (1200x630) untuk tiap data/<slug>.json, plus og/bali.jpg, og/jawa.jpg, og/sunda.jpg umum.
+// Membuat gambar pratinjau link (1200x630) untuk tiap data/<slug>.json, plus og/bali.jpg, og/jawa.jpg, og/sunda.jpg, og/betawi.jpg umum.
 // Butuh Google Chrome dan puppeteer-core:  npm i puppeteer-core
 // Jalankan:  CHROME=/path/ke/chrome node tools/og.js   lalu  node tools/terbitkan.js
 // Pasangan yang punya foto sampul (field "sampul") tidak perlu gambar ini.
@@ -18,7 +18,7 @@ const srv = http.createServer((q, r) => {
   await pg.setViewport({ width: 1200, height: 630 });
   fs.mkdirSync(path.join(root, 'og'), { recursive: true });
   const jobs = fs.readdirSync(path.join(root, 'data')).filter(f => f.endsWith('.json')).map(f => ({ slug: f.slice(0, -5), out: f.slice(0, -5), umum: false }))
-    .concat([{ slug: 'contoh-bali', out: 'bali', umum: true }, { slug: 'contoh-jawa', out: 'jawa', umum: true }, { slug: 'contoh-sunda', out: 'sunda', umum: true }]);
+    .concat([{ slug: 'contoh-bali', out: 'bali', umum: true }, { slug: 'contoh-jawa', out: 'jawa', umum: true }, { slug: 'contoh-sunda', out: 'sunda', umum: true }, { slug: 'contoh-betawi', out: 'betawi', umum: true }]);
   for (const j of jobs) {
     await pg.goto(`http://localhost:${port}/undangan.html?u=${j.slug}`, { waitUntil: 'networkidle0' });
     await pg.evaluate(async umum => {

@@ -5,7 +5,7 @@
 <base href="../">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Undangan pernikahan</title>
-<meta name="claude:search" content="Template undangan pernikahan digital adat Bali, Jawa, dan Sunda. Tamu membuka sampul bernama, lalu melihat mempelai, jadwal acara, hitung mundur, lokasi, kisah, galeri, konfirmasi kehadiran, ucapan, dan rekening hadiah, dengan musik. Tema Bali berwarna merah anggur dan emas dengan gapura terbelah dan kamboja; tema Jawa cokelat sogan dan emas dengan gunungan dan melati.">
+<meta name="claude:search" content="Template undangan pernikahan digital adat Bali, Jawa, Sunda, dan Betawi. Tamu membuka sampul bernama, lalu melihat mempelai, jadwal acara, hitung mundur, lokasi, kisah, galeri, konfirmasi kehadiran, ucapan, dan rekening hadiah, dengan musik. Tema Bali berwarna merah anggur dan emas dengan gapura terbelah dan kamboja; tema Jawa cokelat sogan dan emas dengan gunungan dan melati.">
 <!--OG-->
 <meta name="description" content="Buka tautan untuk melihat detail acara.">
 <meta property="og:type" content="website">
@@ -21,6 +21,7 @@
 <style>
 :root{color-scheme:light}
 body[data-tema=bali]{--d:#5c1726;--d2:#7a2436;--l:#f7e6e0;--l2:#e9c3b8;--acc:#d4a84b;--acc2:#f0d48f;--ink:#2b0d14;--soft:#6e4a50;--hf:Italiana,Georgia,serif}
+body[data-tema=betawi]{--d:#7a1420;--d2:#962232;--l:#f8f1e3;--l2:#e3cfae;--acc:#d4a84b;--acc2:#f0d48f;--ink:#2a0d10;--soft:#6e4a48;--hf:Cinzel,Georgia,serif}
 body[data-tema=sunda]{--d:#1a4a3a;--d2:#25604c;--l:#f6f1e3;--l2:#d9ccaa;--acc:#c9a24e;--acc2:#ecd393;--ink:#13261f;--soft:#4f6158;--hf:Cinzel,Georgia,serif}
 body[data-tema=jawa]{--d:#3b2416;--d2:#5a3822;--l:#f3ece2;--l2:#dcc7a8;--acc:#c9a04e;--acc2:#ecd18f;--ink:#24150c;--soft:#6b5444;--hf:Cinzel,Georgia,serif}
 *{box-sizing:border-box;min-width:0}
@@ -59,6 +60,10 @@ body[data-tema=sunda] .frame{aspect-ratio:1/1.03;border-radius:4px}
 body[data-tema=sunda] .fw::after{content:"";position:absolute;left:-28%;right:-28%;top:-12.5%;bottom:-1%;background:url(img/sunda/lengkung.webp) center/100% 100% no-repeat;pointer-events:none}
 body[data-tema=sunda] .fw{margin-top:36px;margin-bottom:20px}
 .siger{display:block;width:min(30vw,120px);margin:0 auto 12px;height:auto}
+body[data-tema=betawi] #cover{--s:min(8vw,5.6vh,56px);padding:calc(var(--s)*2.6) calc(var(--s)*1.35) calc(var(--s)*3)}
+body[data-tema=betawi] #cover::before{content:"";position:absolute;inset:6px;pointer-events:none;border-style:solid;border-color:transparent;border-width:calc(var(--s)*2.31) var(--s) calc(var(--s)*3.85);border-image:url(img/betawi/bingkai.webp) 300 130 500 130 / calc(var(--s)*2.31) var(--s) calc(var(--s)*3.85) stretch}
+body[data-tema=betawi] img.art{max-width:min(78vw,380px);max-height:22svh;margin-bottom:14px}
+.sulur{display:block;width:min(60vw,280px);margin:0 auto 14px;height:auto}
 #cover>div{position:relative;z-index:1}
 .trio{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:clamp(6px,2vw,18px);max-width:520px;margin:0 auto 8px}
 .trio img.art{max-width:30vw;max-height:28svh;margin:0}
@@ -217,7 +222,7 @@ async function load() {
     return j;
   }
   const h = location.hash.slice(1);
-  const u = (P.get('u') || window.UNDANGAN || (h === 'jawa' || h === 'sunda' ? 'contoh-' + h : 'contoh-bali')).replace(/[^a-z0-9-]/gi, '');
+  const u = (P.get('u') || window.UNDANGAN || (['jawa', 'sunda', 'betawi'].includes(h) ? 'contoh-' + h : 'contoh-bali')).replace(/[^a-z0-9-]/gi, '');
   const r = await fetch('data/' + u + '.json');
   if (!r.ok) throw new Error('Data undangan tidak ditemukan');
   return r.json();
@@ -225,7 +230,7 @@ async function load() {
 function guestName() {
   let g = P.get('to') || '';
   const h = decodeURIComponent(location.hash.slice(1));
-  if (!g && h && !['jawa', 'bali', 'sunda'].includes(h)) g = h.replace(/[-_]+/g, ' ');
+  if (!g && h && !['jawa', 'bali', 'sunda', 'betawi'].includes(h)) g = h.replace(/[-_]+/g, ' ');
   return g.slice(0, 60);
 }
 const hari = iso => { const [y, m, d] = iso.split('-').map(Number); return new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, d))); };
@@ -235,6 +240,7 @@ const jam = s => String(s || '').replace(':', '.');
 
 function art(tema) {
   if (tema === 'jawa') return '<img class="art" src="img/jawa/gunungan.webp" alt="Gunungan emas">';
+  if (tema === 'betawi') return '<img class="art" src="img/betawi/mahkota.webp" alt="Ornamen kembang kelapa emas">';
   if (tema === 'sunda') return '<img class="art" src="img/sunda/siger.webp" alt="Siger dan kujang">';
   return '<img class="art" src="img/bali/gapura.webp" alt="Kori agung dengan penjor, tedung, dan bunga kamboja">';
   /* gapura SVG lama */ return `<svg class="art" viewBox="0 0 400 300" role="img" aria-label="Gapura emas terbelah dengan matahari senja dan bunga kamboja">
@@ -257,7 +263,7 @@ function corner(tema, cls) {
 }
 
 function render(D) {
-  const tema = ['jawa', 'sunda'].includes(D.tema) ? D.tema : 'bali';
+  const tema = ['jawa', 'sunda', 'betawi'].includes(D.tema) ? D.tema : 'bali';
   document.body.dataset.tema = tema;
   const pr = D.pria || {}, wn = D.wanita || {};
   const dua = `${esc(pr.panggilan)} &amp; ${esc(wn.panggilan)}`;
@@ -288,7 +294,7 @@ function render(D) {
     <h3>${esc(p.panggilan)}</h3><p class="full">${esc(p.nama)}</p><p>${esc(p.anak || kata)}<br>${esc(p.ortu)}</p></div>`;
 
   const sec = [];
-  sec.push(`<section id="hero" class="dark band" style="${latar}">${latar || tema !== 'bali' ? '' : corner(tema, 'tl') + corner(tema, 'br')}<div>${{ jawa: '<img class="sayap" src="img/jawa/sayap.webp" alt="">', sunda: '<img class="siger" src="img/sunda/siger-atas.webp" alt="">' }[tema] || '<img class="barong" src="img/bali/barong.webp" alt="">'}
+  sec.push(`<section id="hero" class="dark band" style="${latar}">${latar || tema !== 'bali' ? '' : corner(tema, 'tl') + corner(tema, 'br')}<div>${{ jawa: '<img class="sayap" src="img/jawa/sayap.webp" alt="">', sunda: '<img class="siger" src="img/sunda/siger-atas.webp" alt="">', betawi: '<img class="sulur" src="img/betawi/sulur.webp" alt="">' }[tema] || '<img class="barong" src="img/bali/barong.webp" alt="">'}
     <p class="kicker">${esc(D.pembuka || 'Dengan penuh syukur kami akan menikah')}</p>
     <h2 class="names script">${dua}</h2>
     ${first ? `<p class="date">${esc(hari(first.tanggal))}</p>` : ''}
@@ -335,7 +341,7 @@ function render(D) {
     <p class="lead">${T('leadHadiah', 'Doa restu Anda adalah hadiah terindah. Bila ingin memberi tanda kasih, dapat melalui:')}</p>
     <div class="gifts" id="gifts">${D.hadiah.map((h, i) => `<div class="card"><div class="bank">${esc(h.bank)}</div><div class="chip"></div><div class="no">${esc(h.no)}</div><div>a.n. ${esc(h.nama)}</div><button type="button" data-i="${i}">Salin nomor</button></div>`).join('')}</div>
     <p class="ok" id="copied" role="status" style="color:var(--d);text-align:center;margin-top:14px"></p></div></section>`);
-  sec.push(`<footer class="dark band">${{ jawa: '<img class="sayap" src="img/jawa/sayap.webp" alt="" style="width:min(56vw,260px)">', sunda: '<img class="siger" src="img/sunda/siger-atas.webp" alt="" style="width:min(24vw,96px)">' }[tema] || '<img class="barong" src="img/bali/barong.webp" alt="" style="width:min(56vw,260px)">'}<p class="lead" style="margin-top:0">${esc(D.penutup || 'Merupakan suatu kebahagiaan bagi kami apabila Anda berkenan hadir. Atas kehadiran dan doa restunya, kami ucapkan terima kasih.')}</p>
+  sec.push(`<footer class="dark band">${{ jawa: '<img class="sayap" src="img/jawa/sayap.webp" alt="" style="width:min(56vw,260px)">', sunda: '<img class="siger" src="img/sunda/siger-atas.webp" alt="" style="width:min(24vw,96px)">', betawi: '<img class="sulur" src="img/betawi/sulur.webp" alt="" style="width:min(50vw,220px)">' }[tema] || '<img class="barong" src="img/bali/barong.webp" alt="" style="width:min(56vw,260px)">'}<p class="lead" style="margin-top:0">${esc(D.penutup || 'Merupakan suatu kebahagiaan bagi kami apabila Anda berkenan hadir. Atas kehadiran dan doa restunya, kami ucapkan terima kasih.')}</p>
     <p class="names script">${dua}</p></footer>`);
   $('main').innerHTML = sec.join('');
 
