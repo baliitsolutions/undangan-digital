@@ -18,7 +18,7 @@ const srv = http.createServer((q, r) => {
   await pg.setViewport({ width: 1200, height: 630 });
   fs.mkdirSync(path.join(root, 'og'), { recursive: true });
   const jobs = fs.readdirSync(path.join(root, 'data')).filter(f => f.endsWith('.json')).map(f => ({ slug: f.slice(0, -5), out: f.slice(0, -5), umum: false }))
-    .concat([{ slug: 'contoh-bali', out: 'bali', umum: true }, { slug: 'contoh-jawa', out: 'jawa', umum: true }, { slug: 'contoh-sunda', out: 'sunda', umum: true }, { slug: 'contoh-betawi', out: 'betawi', umum: true }, { slug: 'contoh-modern', out: 'modern', umum: true }, { slug: 'contoh-pastel', out: 'pastel', umum: true }]);
+    .concat([{ slug: 'contoh-bali', out: 'bali', umum: true }, { slug: 'contoh-jawa', out: 'jawa', umum: true }, { slug: 'contoh-sunda', out: 'sunda', umum: true }, { slug: 'contoh-betawi', out: 'betawi', umum: true }, { slug: 'contoh-lampung', out: 'lampung', umum: true }, { slug: 'contoh-modern', out: 'modern', umum: true }, { slug: 'contoh-pastel', out: 'pastel', umum: true }]);
   for (const j of jobs) {
     await pg.goto(`http://localhost:${port}/undangan.html?u=${j.slug}`, { waitUntil: 'networkidle0' });
     await pg.evaluate(async umum => {

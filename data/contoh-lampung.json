@@ -1,0 +1,86 @@
+{
+  "tema": "lampung",
+  "catatan": "Semua nama, tanggal, alamat dan rekening di halaman ini adalah data contoh.",
+  "pria": {
+    "panggilan": "Reza",
+    "nama": "Reza Ardiansyah, S.E.",
+    "anak": "Putra pertama dari",
+    "ortu": "Bapak H. Syarifuddin & Ibu Hj. Rosmawati",
+    "foto": ""
+  },
+  "wanita": {
+    "panggilan": "Anindya",
+    "nama": "Anindya Lestari, S.Pd.",
+    "anak": "Putri kedua dari",
+    "ortu": "Bapak H. Zainal Abidin & Ibu Hj. Kartini",
+    "foto": ""
+  },
+  "pembuka": "Tabik pun. Dengan memohon ridho Allah SWT, kami akan menikah",
+  "kutipan": {
+    "teks": "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan dari jenismu sendiri, supaya kamu merasa tenteram kepadanya.",
+    "sumber": "QS. Ar-Rum: 21"
+  },
+  "salam": "Tabik pun. Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i pada upacara pernikahan putra-putri kami:",
+  "zona": "WIB",
+  "acara": [
+    {
+      "judul": "Akad nikah & upacara adat",
+      "tanggal": "2027-09-11",
+      "mulai": "08:00",
+      "selesai": "10:00",
+      "tempat": "Gedung Sesat Agung",
+      "alamat": "Kompleks Lamban Adat, Jl. Pagar Alam, Bandar Lampung"
+    },
+    {
+      "judul": "Resepsi",
+      "tanggal": "2027-09-11",
+      "mulai": "11:00",
+      "selesai": "14:00",
+      "tempat": "Gedung Sesat Agung",
+      "alamat": "Kompleks Lamban Adat, Jl. Pagar Alam, Bandar Lampung"
+    }
+  ],
+  "lokasi": {
+    "nama": "Gedung Sesat Agung",
+    "alamat": "Kompleks Lamban Adat, Jl. Pagar Alam, Bandar Lampung",
+    "maps": "",
+    "info": "Parkir tersedia di halaman gedung."
+  },
+  "cerita": [
+    {
+      "judul": "2021, pertama bertemu",
+      "teks": "Kami bertemu saat menjadi panitia festival budaya kampus."
+    },
+    {
+      "judul": "2024, menjalin hubungan",
+      "teks": "Dari banyak kegiatan bersama, tumbuh rasa yang ingin kami jaga."
+    },
+    {
+      "judul": "2027, lamaran",
+      "teks": "Kedua keluarga bertemu dalam acara adat dan sepakat melanjutkan ke pernikahan."
+    }
+  ],
+  "galeri": [],
+  "hadiah": [
+    {
+      "bank": "Bank Lampung",
+      "no": "0123456789",
+      "nama": "Reza Ardiansyah"
+    }
+  ],
+  "penutup": "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir memberikan doa restu. Wassalamu'alaikum.",
+  "musik": "",
+  "rsvp": "",
+  "contohUcapan": [
+    {
+      "nama": "Keluarga Way Halim",
+      "hadir": "Hadir",
+      "ucapan": "Selamat menempuh hidup baru, semoga sakinah, mawaddah, warahmah."
+    },
+    {
+      "nama": "Teman kampus",
+      "hadir": "Ragu",
+      "ucapan": "Lancar sampai hari H!"
+    }
+  ]
+}
