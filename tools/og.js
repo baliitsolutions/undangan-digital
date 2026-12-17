@@ -1,4 +1,4 @@
-// Membuat gambar pratinjau link (1200x630) untuk tiap data/<slug>.json, plus og/bali.jpg dan og/jawa.jpg umum.
+// Membuat gambar pratinjau link (1200x630) untuk tiap data/<slug>.json, plus og/bali.jpg, og/jawa.jpg, og/sunda.jpg umum.
 // Butuh Google Chrome dan puppeteer-core:  npm i puppeteer-core
 // Jalankan:  CHROME=/path/ke/chrome node tools/og.js   lalu  node tools/terbitkan.js
 // Pasangan yang punya foto sampul (field "sampul") tidak perlu gambar ini.
@@ -18,7 +18,7 @@ const srv = http.createServer((q, r) => {
   await pg.setViewport({ width: 1200, height: 630 });
   fs.mkdirSync(path.join(root, 'og'), { recursive: true });
   const jobs = fs.readdirSync(path.join(root, 'data')).filter(f => f.endsWith('.json')).map(f => ({ slug: f.slice(0, -5), out: f.slice(0, -5), umum: false }))
-    .concat([{ slug: 'contoh-bali', out: 'bali', umum: true }, { slug: 'contoh-jawa', out: 'jawa', umum: true }]);
+    .concat([{ slug: 'contoh-bali', out: 'bali', umum: true }, { slug: 'contoh-jawa', out: 'jawa', umum: true }, { slug: 'contoh-sunda', out: 'sunda', umum: true }]);
   for (const j of jobs) {
     await pg.goto(`http://localhost:${port}/undangan.html?u=${j.slug}`, { waitUntil: 'networkidle0' });
     await pg.evaluate(async umum => {
@@ -28,7 +28,7 @@ const srv = http.createServer((q, r) => {
       const date = umum ? '' : (document.querySelector('#hero .date')?.textContent || '');
       document.body.className = '';
       document.body.innerHTML = `${defs}<div style="width:1200px;height:630px;display:grid;grid-template-columns:520px 1fr;align-items:center;gap:20px;padding:0 70px 0 40px;background:radial-gradient(120% 90% at 30% 30%,var(--d2),var(--d) 70%);color:#fbf3ec">
-        <div style="width:520px">${art.replace('class="art"', art.startsWith('<img') ? 'style="height:560px;width:auto;display:block;margin:0 auto"' : 'style="width:520px;height:auto;display:block"')}</div>
+        <div style="width:520px">${art.replace('class="art"', art.startsWith('<img') ? 'style="max-height:540px;max-width:500px;width:auto;height:auto;display:block;margin:0 auto"' : 'style="width:520px;height:auto;display:block"')}</div>
         <div style="text-align:center">${umum ? '' : '<p style="margin:0;font:500 28px Jost,sans-serif;opacity:.85">Undangan pernikahan</p>'}
         <p class="script" style="margin:8px 0;font-size:${umum ? 88 : 116}px;line-height:1.05;color:var(--acc2)">${names}</p>
         <p style="margin:0;font:400 34px var(--hf)">${date}</p></div></div>`;

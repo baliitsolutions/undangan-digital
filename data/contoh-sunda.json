@@ -1,0 +1,86 @@
+{
+  "tema": "sunda",
+  "catatan": "Semua nama, tanggal, alamat dan rekening di halaman ini adalah data contoh.",
+  "pria": {
+    "panggilan": "Aditya",
+    "nama": "Aditya Gunawan, S.T.",
+    "anak": "Putra kahiji ti",
+    "ortu": "Bapa Dadang Hermawan & Ibu Cucun Sunarsih",
+    "foto": ""
+  },
+  "wanita": {
+    "panggilan": "Siti",
+    "nama": "Siti Rachmawati, S.H.",
+    "anak": "Putri kadua ti",
+    "ortu": "Bapa Jajang Mulyana & Ibu Enok Rohayati",
+    "foto": ""
+  },
+  "pembuka": "Sampurasun. Kalayan rasa sukur, simkuring badé nikah",
+  "kutipan": {
+    "teks": "Silih asih, silih asah, silih asuh. Saling menyayangi, saling mengingatkan, dan saling menjaga sepanjang hidup.",
+    "sumber": "Falsafah Sunda, dapat diganti ayat suci atau kata-kata pilihan mempelai"
+  },
+  "salam": "Kalayan mintonkeun rasa sukur ka hadirat Allah SWT, kami ngahaturkeun uleman dina raraga pernikahan putra-putri kami:",
+  "zona": "WIB",
+  "acara": [
+    {
+      "judul": "Akad nikah",
+      "tanggal": "2027-09-18",
+      "mulai": "08:00",
+      "selesai": "09:30",
+      "tempat": "Masjid Raya",
+      "alamat": "Jl. Dalem Kaum No. 14, Bandung"
+    },
+    {
+      "judul": "Resepsi",
+      "tanggal": "2027-09-18",
+      "mulai": "11:00",
+      "selesai": "14:00",
+      "tempat": "Gedung Sawala",
+      "alamat": "Jl. Pajajaran No. 45, Bandung"
+    }
+  ],
+  "lokasi": {
+    "nama": "Gedung Sawala",
+    "alamat": "Jl. Pajajaran No. 45, Bandung, Jawa Barat",
+    "maps": "",
+    "info": "Parkir tersedia di basement gedung."
+  },
+  "cerita": [
+    {
+      "judul": "2021, pertama bertemu",
+      "teks": "Kami dipertemukan saat latihan angklung di sanggar kampus."
+    },
+    {
+      "judul": "2023, menjalin hubungan",
+      "teks": "Dari sering berlatih bersama, tumbuh rasa yang ingin kami jaga."
+    },
+    {
+      "judul": "2026, lamaran",
+      "teks": "Keluarga kami bertemu dalam acara neundeun omong dan sepakat melanjutkan ke pernikahan."
+    }
+  ],
+  "galeri": [],
+  "hadiah": [
+    {
+      "bank": "Bank BJB",
+      "no": "0012345678901",
+      "nama": "Aditya Gunawan"
+    }
+  ],
+  "penutup": "Mangrupikeun kahormatan sareng kabagjaan pikeun kami upami Bapa/Ibu/Saderek kersa sumping sareng masihan du'a restu. Hatur nuhun.",
+  "musik": "",
+  "rsvp": "",
+  "contohUcapan": [
+    {
+      "nama": "Uwa Iing sakulawarga",
+      "hadir": "Hadir",
+      "ucapan": "Wilujeng nempuh hirup anyar, mugia janten kulawarga anu sakinah, mawaddah, warahmah."
+    },
+    {
+      "nama": "Rerencangan sanggar",
+      "hadir": "Ragu",
+      "ucapan": "Lancar dugi ka dinten H!"
+    }
+  ]
+}
