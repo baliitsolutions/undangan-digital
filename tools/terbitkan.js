@@ -12,7 +12,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const hari = iso => { const [y, m, d] = iso.split('-').map(Number); return new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, d))); };
 
 // Halaman umum per tema untuk link buatan pembeli (?id=...): thumbnail tema tanpa nama.
-for (const tema of ['bali', 'jawa', 'sunda', 'betawi', 'lampung', 'modern', 'pastel']) {
+for (const tema of ['bali', 'jawa', 'sunda', 'betawi', 'lampung', 'minang', 'modern', 'pastel']) {
   const og = `<!--OG-->
 <meta name="description" content="Buka tautan untuk melihat detail acara.">
 <meta property="og:type" content="website">
@@ -32,7 +32,7 @@ for (const f of fs.readdirSync(path.join(root, 'data')).filter(f => f.endsWith('
   const slug = f.replace(/\.json$/, '');
   if (!/^[a-z0-9-]+$/.test(slug)) { console.warn('Lewati, nama file harus huruf kecil/angka/strip:', f); continue; }
   const D = JSON.parse(fs.readFileSync(path.join(root, 'data', f), 'utf8'));
-  const tema = ['jawa', 'sunda', 'betawi', 'lampung', 'modern', 'pastel'].includes(D.tema) ? D.tema : 'bali';
+  const tema = ['jawa', 'sunda', 'betawi', 'lampung', 'minang', 'modern', 'pastel'].includes(D.tema) ? D.tema : 'bali';
   const dua = `${D.pria?.panggilan || ''} & ${D.wanita?.panggilan || ''}`;
   const judul = D.judulBagikan || `Pernikahan ${dua}`;
   const a = (D.acara || []).find(x => x && x.tanggal);

@@ -1,0 +1,86 @@
+{
+  "tema": "minang",
+  "catatan": "Semua nama, tanggal, alamat dan rekening di halaman ini adalah data contoh.",
+  "pria": {
+    "panggilan": "Rizal",
+    "nama": "Muhammad Rizal, S.T.",
+    "anak": "Marapulai, putra dari",
+    "ortu": "Bapak H. Syamsul & Ibu Hj. Fatimah",
+    "foto": ""
+  },
+  "wanita": {
+    "panggilan": "Aisyah",
+    "nama": "Siti Aisyah, S.E.",
+    "anak": "Anak daro, putri dari",
+    "ortu": "Bapak H. Rusli & Ibu Hj. Maimunah",
+    "foto": ""
+  },
+  "pembuka": "Assalamu'alaikum. Dengan memohon ridho Allah SWT, kami akan baralek",
+  "kutipan": {
+    "teks": "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan dari jenismu sendiri, supaya kamu merasa tenteram kepadanya.",
+    "sumber": "QS. Ar-Rum: 21"
+  },
+  "salam": "Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i pada baralek gadang anak daro jo marapulai kami:",
+  "zona": "WIB",
+  "acara": [
+    {
+      "judul": "Akad nikah",
+      "tanggal": "2027-10-16",
+      "mulai": "08:00",
+      "selesai": "10:00",
+      "tempat": "Balairung Rumah Gadang",
+      "alamat": "Jl. Sudirman No. 12, Bukittinggi, Sumatera Barat"
+    },
+    {
+      "judul": "Baralek / resepsi",
+      "tanggal": "2027-10-16",
+      "mulai": "11:00",
+      "selesai": "15:00",
+      "tempat": "Balairung Rumah Gadang",
+      "alamat": "Jl. Sudirman No. 12, Bukittinggi, Sumatera Barat"
+    }
+  ],
+  "lokasi": {
+    "nama": "Balairung Rumah Gadang",
+    "alamat": "Jl. Sudirman No. 12, Bukittinggi, Sumatera Barat",
+    "maps": "",
+    "info": "Parkir tersedia di halaman balairung."
+  },
+  "cerita": [
+    {
+      "judul": "2021, pertama bertemu",
+      "teks": "Kami bertemu di acara alek nagari di kampung halaman."
+    },
+    {
+      "judul": "2024, menjalin hubungan",
+      "teks": "Dari obrolan di lapau hingga rantau, tumbuh rasa yang ingin kami jaga."
+    },
+    {
+      "judul": "2027, maminang",
+      "teks": "Keluarga anak daro datang maminang dengan sirih dalam carano, dan kedua keluarga bersepakat."
+    }
+  ],
+  "galeri": [],
+  "hadiah": [
+    {
+      "bank": "Bank Nagari",
+      "no": "0123456789",
+      "nama": "Muhammad Rizal"
+    }
+  ],
+  "penutup": "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir memberikan doa restu. Wassalamu'alaikum.",
+  "musik": "",
+  "rsvp": "",
+  "contohUcapan": [
+    {
+      "nama": "Keluarga Mak Datuak",
+      "hadir": "Hadir",
+      "ucapan": "Salamaik baralek, samoga manjadi keluarga nan sakinah."
+    },
+    {
+      "nama": "Kawan rantau",
+      "hadir": "Ragu",
+      "ucapan": "Lancar sampai hari H!"
+    }
+  ]
+}
