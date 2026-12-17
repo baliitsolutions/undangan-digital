@@ -1,0 +1,86 @@
+{
+  "tema": "buddha",
+  "catatan": "Semua nama, tanggal, alamat dan rekening di halaman ini adalah data contoh.",
+  "pria": {
+    "panggilan": "Ferdy",
+    "nama": "Ferdy Santoso",
+    "anak": "Putra dari",
+    "ortu": "Bapak Johan Santoso & Ibu Lina Kartika",
+    "foto": ""
+  },
+  "wanita": {
+    "panggilan": "Yuliana",
+    "nama": "Yuliana Kusuma",
+    "anak": "Putri dari",
+    "ortu": "Bapak Budi Kusuma & Ibu Dewi Lestari",
+    "foto": ""
+  },
+  "pembuka": "Namo Buddhaya",
+  "kutipan": {
+    "teks": "Jika suami dan istri memiliki keyakinan, kemoralan, kemurahan hati, dan kebijaksanaan yang selaras, mereka akan berbahagia bersama.",
+    "sumber": "Samajivina Sutta, Anguttara Nikaya"
+  },
+  "salam": "Dengan memohon berkah Tiratana (Buddha, Dhamma, Sangha), kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri pemberkatan pernikahan (Vivaha Mangala) kami:",
+  "zona": "WIB",
+  "acara": [
+    {
+      "judul": "Pemberkatan Vivaha Mangala",
+      "tanggal": "2027-09-11",
+      "mulai": "09:00",
+      "selesai": "11:00",
+      "tempat": "Vihara Contoh",
+      "alamat": "Jl. Contoh No. 11, Jakarta Utara"
+    },
+    {
+      "judul": "Resepsi",
+      "tanggal": "2027-09-11",
+      "mulai": "12:00",
+      "selesai": "15:00",
+      "tempat": "Gedung Contoh",
+      "alamat": "Jl. Contoh Raya No. 4, Jakarta"
+    }
+  ],
+  "lokasi": {
+    "nama": "Gedung Contoh",
+    "alamat": "Jl. Contoh Raya No. 4, Jakarta",
+    "maps": "",
+    "info": "Parkir tersedia di area gedung."
+  },
+  "cerita": [
+    {
+      "judul": "2021, pertama bertemu",
+      "teks": "Kami bertemu saat kebaktian muda-mudi di vihara."
+    },
+    {
+      "judul": "2024, menjalin hubungan",
+      "teks": "Dari kegiatan Waisak bersama, kami makin dekat."
+    },
+    {
+      "judul": "2027, lamaran",
+      "teks": "Kedua keluarga bertemu dan merestui langkah kami."
+    }
+  ],
+  "galeri": [],
+  "hadiah": [
+    {
+      "bank": "Bank BCA",
+      "no": "0123456789",
+      "nama": "Ferdy Santoso"
+    }
+  ],
+  "penutup": "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Sabbe satta bhavantu sukhitatta, semoga semua makhluk hidup berbahagia.",
+  "musik": "",
+  "rsvp": "",
+  "contohUcapan": [
+    {
+      "nama": "Keluarga Om",
+      "hadir": "Hadir",
+      "ucapan": "Selamat Ferdy & Yuliana, semoga berbahagia. Sadhu."
+    },
+    {
+      "nama": "Teman vihara",
+      "hadir": "Ragu",
+      "ucapan": "Bahagia selalu ya!"
+    }
+  ]
+}

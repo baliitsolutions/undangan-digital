@@ -6,14 +6,14 @@
 // Link undangan lama (ruangsakral.id/?u=…, ?d=…, ?id=…, #jawa) tetap dibuka sebagai undangan.
 (function () {
   var q = new URLSearchParams(location.search);
-  if (q.has('u') || q.has('d') || q.has('id') || q.has('to') || /^#(jawa|bali|sunda|betawi|lampung|minang|batak|hindu|islam|katolik|kristen|modern|pastel)$/.test(location.hash)) {
+  if (q.has('u') || q.has('d') || q.has('id') || q.has('to') || /^#(jawa|bali|sunda|betawi|lampung|minang|batak|hindu|islam|katolik|kristen|khonghucu|buddha|modern|pastel)$/.test(location.hash)) {
     location.replace('undangan.html' + location.search + location.hash);
   }
 })();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ruang Sakral · Undangan pernikahan digital adat Bali, Jawa, Sunda, Betawi, Lampung, Minang, Batak, tema agama, serta gaya modern</title>
-<meta name="description" content="Undangan pernikahan digital bernuansa adat Bali, Jawa, Sunda, Betawi, Lampung, Minang, Batak, tema Hindu, Islam, Katolik, Kristen, serta gaya modern. Isi sendiri dalam hitungan menit, unggah foto prewedding, lalu bagikan lewat WhatsApp dengan nama tamu.">
+<meta name="description" content="Undangan pernikahan digital bernuansa adat Bali, Jawa, Sunda, Betawi, Lampung, Minang, Batak, tema Hindu, Islam, Katolik, Kristen, Khonghucu, Buddha, serta gaya modern. Isi sendiri dalam hitungan menit, unggah foto prewedding, lalu bagikan lewat WhatsApp dengan nama tamu.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ruang Sakral · Undangan Pernikahan Digital">
 <meta property="og:description" content="Adat Bali, Jawa, Sunda, Betawi, Lampung, Minang, Batak, tema agama, juga Modern dan Pastel. Isi sendiri, unggah foto, bagikan lewat WhatsApp dengan nama tamu.">
@@ -102,6 +102,8 @@ section{padding:96px 0}
 .theme.islam{background:linear-gradient(160deg,#5d775f,#2c3d2f)}
 .theme.katolik{background:linear-gradient(160deg,#8a7552,#3d3021)}
 .theme.kristen{background:linear-gradient(160deg,#647880,#2c383d)}
+.theme.khonghucu{background:linear-gradient(160deg,#9a3a2c,#4a1812)}
+.theme.buddha{background:linear-gradient(160deg,#8c7a3e,#3f3719)}
 .theme.sunda{background:linear-gradient(160deg,#1a4a3a,#0e2a21)}
 .theme .pic{aspect-ratio:1200/630;overflow:hidden;border-bottom:1px solid #c59a4655}
 .theme img.bg{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
@@ -217,7 +219,7 @@ footer .logo{color:var(--ivory)}
         <a class="btn ghost" data-wa href="#harga">Pesan lewat WhatsApp</a>
       </div>
       <div class="trust">
-        <div><b>13</b>pilihan tema</div>
+        <div><b>15</b>pilihan tema</div>
         <div><b>6</b>pilihan warna</div>
         <div><b>±15 menit</b>sampai siap dibagikan</div>
       </div>
@@ -234,10 +236,10 @@ footer .logo{color:var(--ivory)}
     <div class="head reveal">
       <div class="eyebrow">Pilih tema</div>
       <h2>Adat, agama, atau modern, sama khidmatnya</h2>
-      <p>Tujuh tema adat Nusantara, empat tema agama, dan dua tema modern, masing-masing dengan enam pilihan warna.</p>
+      <p>Tujuh tema adat Nusantara, enam tema agama, dan dua tema modern, masing-masing dengan enam pilihan warna.</p>
       <svg class="ornament"><use href="#orn"/></svg>
     </div>
-    <div class="kat reveal" role="group" aria-label="Kategori tema"><button type="button" data-kat="" aria-pressed="true">Semua<small>13</small></button><button type="button" data-kat="adat" aria-pressed="false">Adat Nusantara<small>7</small></button><button type="button" data-kat="agama" aria-pressed="false">Agama<small>4</small></button><button type="button" data-kat="modern" aria-pressed="false">Modern<small>2</small></button></div>
+    <div class="kat reveal" role="group" aria-label="Kategori tema"><button type="button" data-kat="" aria-pressed="true">Semua<small>15</small></button><button type="button" data-kat="adat" aria-pressed="false">Adat Nusantara<small>7</small></button><button type="button" data-kat="agama" aria-pressed="false">Agama<small>6</small></button><button type="button" data-kat="modern" aria-pressed="false">Modern<small>2</small></button></div>
     <div class="themes">
       <a class="theme bali reveal" data-kat="adat" href="contoh-bali/?to=Bapak%2FIbu%20Tamu" target="_blank" rel="noopener">
         <div class="pic"><img class="bg" src="og/contoh-bali.jpg" alt="" loading="lazy"></div>
@@ -315,6 +317,20 @@ footer .logo{color:var(--ivory)}
         <p>Krem dan emas, salib bergaris dengan ranting zaitun, daun kayu putih di sudut, dan ayat Alkitab.</p>
         <div class="chips"><span>Salib</span><span>Ranting zaitun</span><span>Pemberkatan</span></div>
         <span class="go">Buka contoh Kristen →</span></div>
+      </a>
+      <a class="theme khonghucu reveal" data-kat="agama" href="contoh-khonghucu/?to=Bapak%2FIbu%20Tamu" target="_blank" rel="noopener">
+        <div class="pic"><img class="bg" src="og/contoh-khonghucu.jpg" alt="" loading="lazy"></div>
+        <div class="txt"><h3>Khonghucu</h3>
+        <p>Krem dan emas, aksara shuangxi dalam lingkar bunga peoni dan plum, bingkai garis emas bermotif pintal, serta salam Wei De Dong Tian.</p>
+        <div class="chips"><span>Shuangxi</span><span>Peoni</span><span>Li Yuan</span></div>
+        <span class="go">Buka contoh Khonghucu →</span></div>
+      </a>
+      <a class="theme buddha reveal" data-kat="agama" href="contoh-buddha/?to=Bapak%2FIbu%20Tamu" target="_blank" rel="noopener">
+        <div class="pic"><img class="bg" src="og/contoh-buddha.jpg" alt="" loading="lazy"></div>
+        <div class="txt"><h3>Buddha</h3>
+        <p>Krem dan emas, Roda Dharma di atas teratai, bunga teratai di sudut, serta salam Namo Buddhaya.</p>
+        <div class="chips"><span>Roda Dharma</span><span>Teratai</span><span>Vivaha Mangala</span></div>
+        <span class="go">Buka contoh Buddha →</span></div>
       </a>
       <a class="theme modern reveal" data-kat="modern" href="contoh-modern/?to=Bapak%2FIbu%20Tamu" target="_blank" rel="noopener">
         <div class="pic"><img class="bg" src="og/contoh-modern.jpg" alt="" loading="lazy"></div>
@@ -394,7 +410,7 @@ footer .logo{color:var(--ivory)}
         <div class="sub">Untuk Anda yang ingin mengatur setiap detail</div>
         <div class="price" id="harga-mandiri">Tanya harga</div>
         <ul>
-          <li>13 tema (Bali, Jawa, Sunda, Betawi, Lampung, Minang, Batak, Hindu, Islam, Katolik, Kristen, Modern, Pastel), masing-masing 6 warna</li>
+          <li>15 tema (Bali, Jawa, Sunda, Betawi, Lampung, Minang, Batak, Hindu, Islam, Katolik, Kristen, Khonghucu, Buddha, Modern, Pastel), masing-masing 6 warna</li>
           <li>Unggah foto mempelai, galeri, dan latar</li>
           <li>Semua kata-kata bisa diubah</li>
           <li>Tautan pribadi untuk setiap tamu</li>
@@ -453,7 +469,7 @@ footer .logo{color:var(--ivory)}
       <details><summary>Foto seperti apa yang sebaiknya diunggah?</summary><p>Foto potret mempelai (tegak) dan beberapa foto prewedding terbaik. Ukuran berapa pun boleh, karena halaman pembuat akan memotong dan mengecilkannya secara otomatis.</p></details>
       <details><summary>Bagaimana cara mengirim ke tamu?</summary><p>Tempel daftar nama tamu di halaman pembuat. Setiap nama mendapat tautan sendiri dan tombol kirim ke WhatsApp dengan pesan yang sudah tersusun.</p></details>
       <details><summary>Sampai kapan undangan bisa dibuka?</summary><p>Undangan tetap bisa dibuka setelah acara, sehingga bisa disimpan sebagai kenangan.</p></details>
-      <details><summary>Bisakah memakai adat lain?</summary><p>Saat ini tersedia tema adat Bali, Jawa, Sunda, Betawi, Lampung, Minang, dan Batak, tema agama Hindu, Islam, Katolik, dan Kristen, serta tema Modern dan Pastel. Adat lain bisa di-request: kirim nama adat dan contoh gambar lewat WhatsApp.</p></details>
+      <details><summary>Bisakah memakai adat lain?</summary><p>Saat ini tersedia tema adat Bali, Jawa, Sunda, Betawi, Lampung, Minang, dan Batak, tema agama Hindu, Islam, Katolik, Kristen, Khonghucu, dan Buddha, serta tema Modern dan Pastel. Adat lain bisa di-request: kirim nama adat dan contoh gambar lewat WhatsApp.</p></details>
     </div>
   </div>
 </section>

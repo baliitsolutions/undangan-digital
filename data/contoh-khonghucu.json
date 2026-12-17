@@ -1,0 +1,86 @@
+{
+  "tema": "khonghucu",
+  "catatan": "Semua nama, tanggal, alamat dan rekening di halaman ini adalah data contoh.",
+  "pria": {
+    "panggilan": "Vincent",
+    "nama": "Vincent Gunawan",
+    "anak": "Putra dari",
+    "ortu": "Bapak Hendra Gunawan & Ibu Lily Tanoto",
+    "foto": ""
+  },
+  "wanita": {
+    "panggilan": "Felicia",
+    "nama": "Felicia Halim",
+    "anak": "Putri dari",
+    "ortu": "Bapak Rudy Halim & Ibu Susan Wibowo",
+    "foto": ""
+  },
+  "pembuka": "Wei De Dong Tian, dengan hormat dan sukacita kami mengundang",
+  "kutipan": {
+    "teks": "Pernikahan adalah menyatukan dua keluarga dalam kasih dan kebajikan, selaras dengan kehendak Tian.",
+    "sumber": "Ajaran Li Ji"
+  },
+  "salam": "Atas berkat dan bimbingan Tian Yang Maha Esa, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri upacara pernikahan suci (Li Yuan) kami:",
+  "zona": "WIB",
+  "acara": [
+    {
+      "judul": "Upacara Li Yuan",
+      "tanggal": "2027-10-17",
+      "mulai": "09:30",
+      "selesai": "11:00",
+      "tempat": "Litang Contoh",
+      "alamat": "Jl. Contoh No. 7, Jakarta Barat"
+    },
+    {
+      "judul": "Resepsi",
+      "tanggal": "2027-10-17",
+      "mulai": "12:00",
+      "selesai": "15:00",
+      "tempat": "Ballroom Contoh",
+      "alamat": "Jl. Contoh Raya No. 1, Jakarta Pusat"
+    }
+  ],
+  "lokasi": {
+    "nama": "Ballroom Contoh",
+    "alamat": "Jl. Contoh Raya No. 1, Jakarta Pusat",
+    "maps": "",
+    "info": "Parkir tersedia di area gedung."
+  },
+  "cerita": [
+    {
+      "judul": "2020, pertama bertemu",
+      "teks": "Kami bertemu saat kegiatan muda-mudi di litang."
+    },
+    {
+      "judul": "2023, menjalin hubungan",
+      "teks": "Dari perayaan Imlek bersama keluarga, kami makin dekat."
+    },
+    {
+      "judul": "2027, sangjit",
+      "teks": "Keluarga mengantar seserahan sangjit dan hari baik pun ditetapkan."
+    }
+  ],
+  "galeri": [],
+  "hadiah": [
+    {
+      "bank": "Bank BCA",
+      "no": "0123456789",
+      "nama": "Vincent Gunawan"
+    }
+  ],
+  "penutup": "Merupakan suatu kehormatan dan sukacita bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Shanzai.",
+  "musik": "",
+  "rsvp": "",
+  "contohUcapan": [
+    {
+      "nama": "Keluarga Paman",
+      "hadir": "Hadir",
+      "ucapan": "Selamat menempuh hidup baru, semoga rukun dan diberkahi Tian."
+    },
+    {
+      "nama": "Teman kuliah",
+      "hadir": "Ragu",
+      "ucapan": "Bahagia selalu Vincent & Felicia!"
+    }
+  ]
+}

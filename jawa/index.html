@@ -41,6 +41,14 @@ body[data-tema=katolik] img.art{max-width:min(46vw,200px);max-height:20svh;margi
 body[data-tema=kristen]{--d:#f4f4ee;--d2:#fbfbf7;--l:#ffffff;--l2:#e2e4d8;--acc:#b8923f;--acc2:#93702c;--ink:#2f2620;--soft:#6f6458;--on:#2f2620;--on2:#221a14;--dt:var(--acc2);--hf:Cinzel,Georgia,serif}
 body[data-tema=kristen] #cover{--fw:min(100vw - 12px,64vh);--k:calc(var(--fw) / 1728);padding:calc(var(--k)*270) calc((100vw - var(--fw))/2 + var(--k)*300) calc(var(--k)*300)}
 body[data-tema=kristen] #cover::before{content:"";position:absolute;top:6px;bottom:6px;left:50%;width:var(--fw);box-sizing:border-box;transform:translateX(-50%);pointer-events:none;border-style:solid;border-color:transparent;border-width:calc(var(--k)*969) calc(var(--k)*583) calc(var(--k)*1023) calc(var(--k)*583);border-image:url(img/kristen/bingkai.webp) 969 583 1023 583 stretch}
+body[data-tema=khonghucu]{--d:#f6f1e6;--d2:#fcfaf4;--l:#fffdf8;--l2:#eadfca;--acc:#b8893f;--acc2:#8f6a2a;--ink:#2f2620;--soft:#6f6458;--on:#2f2620;--on2:#221a14;--dt:var(--acc2);--hf:Cinzel,Georgia,serif}
+body[data-tema=khonghucu] #cover{--fw:min(100vw - 12px,64vh);--k:calc(var(--fw) / 1728);padding:calc(var(--k)*200) calc((100vw - var(--fw))/2 + var(--k)*170) calc(var(--k)*200)}
+body[data-tema=khonghucu] #cover::before{content:"";position:absolute;top:6px;bottom:6px;left:50%;width:var(--fw);box-sizing:border-box;transform:translateX(-50%);pointer-events:none;border-style:solid;border-color:transparent;border-width:calc(var(--k)*130) calc(var(--k)*130) calc(var(--k)*130) calc(var(--k)*130);border-image:url(img/khonghucu/bingkai.webp) 130 130 130 130 stretch}
+body[data-tema=khonghucu] img.art{max-width:min(56vw,250px);max-height:26svh;margin-bottom:12px}
+body[data-tema=buddha]{--d:#f5f5ef;--d2:#fbfbf7;--l:#ffffff;--l2:#e4e4d6;--acc:#b8923f;--acc2:#8f6f2c;--ink:#2f2620;--soft:#6f6458;--on:#2f2620;--on2:#221a14;--dt:var(--acc2);--hf:Cinzel,Georgia,serif}
+body[data-tema=buddha] #cover{--fw:min(100vw - 12px,64vh);--k:calc(var(--fw) / 1728);padding:calc(var(--k)*300) calc((100vw - var(--fw))/2 + var(--k)*260) calc(var(--k)*300)}
+body[data-tema=buddha] #cover::before{content:"";position:absolute;top:6px;bottom:6px;left:50%;width:var(--fw);box-sizing:border-box;transform:translateX(-50%);pointer-events:none;border-style:solid;border-color:transparent;border-width:calc(var(--k)*900) calc(var(--k)*480) calc(var(--k)*800) calc(var(--k)*620);border-image:url(img/buddha/bingkai.webp) 900 480 800 620 stretch}
+body[data-tema=buddha] img.art{max-width:min(70vw,300px);max-height:22svh;margin-bottom:12px}
 body[data-tema=kristen] img.art{max-width:min(30vw,130px);max-height:20svh;margin-bottom:12px}
 body.terang .dark h2{color:var(--acc2)}
 body.terang button,body.terang .btn{color:#fff}
@@ -273,7 +281,7 @@ async function load() {
     return j;
   }
   const h = location.hash.slice(1);
-  const u = (P.get('u') || window.UNDANGAN || (['jawa', 'sunda', 'betawi', 'lampung', 'minang', 'batak', 'hindu', 'islam', 'katolik', 'kristen', 'modern', 'pastel'].includes(h) ? 'contoh-' + h : 'contoh-bali')).replace(/[^a-z0-9-]/gi, '');
+  const u = (P.get('u') || window.UNDANGAN || (['jawa', 'sunda', 'betawi', 'lampung', 'minang', 'batak', 'hindu', 'islam', 'katolik', 'kristen', 'khonghucu', 'buddha', 'modern', 'pastel'].includes(h) ? 'contoh-' + h : 'contoh-bali')).replace(/[^a-z0-9-]/gi, '');
   const r = await fetch('data/' + u + '.json');
   if (!r.ok) throw new Error('Data undangan tidak ditemukan');
   return r.json();
@@ -281,7 +289,7 @@ async function load() {
 function guestName() {
   let g = P.get('to') || '';
   const h = decodeURIComponent(location.hash.slice(1));
-  if (!g && h && !['jawa', 'bali', 'sunda', 'betawi', 'lampung', 'minang', 'batak', 'hindu', 'islam', 'katolik', 'kristen', 'modern', 'pastel'].includes(h)) g = h.replace(/[-_]+/g, ' ');
+  if (!g && h && !['jawa', 'bali', 'sunda', 'betawi', 'lampung', 'minang', 'batak', 'hindu', 'islam', 'katolik', 'kristen', 'khonghucu', 'buddha', 'modern', 'pastel'].includes(h)) g = h.replace(/[-_]+/g, ' ');
   return g.slice(0, 60);
 }
 const hari = iso => { const [y, m, d] = iso.split('-').map(Number); return new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, d))); };
@@ -293,7 +301,7 @@ function art(tema, pr = {}, wn = {}) {
   if (tema === 'modern' || tema === 'pastel') { const ini = n => esc(String(n || '').trim().charAt(0).toUpperCase()); return `<div class="art mono" role="img" aria-label="Monogram"><span>${ini(pr.panggilan)}</span><i>&amp;</i><span>${ini(wn.panggilan)}</span></div>`; }
   if (tema === 'jawa') return '<img class="art" src="img/jawa/gunungan.webp" alt="Gunungan emas">';
   if (tema === 'betawi') return '<img class="art" src="img/betawi/mahkota.webp" alt="Ornamen kembang kelapa emas">';
-  if (['hindu', 'islam', 'katolik', 'kristen'].includes(tema)) return `<img class="art" src="img/${tema}/lambang.webp" alt="${{ hindu: 'Lambang Om dengan teratai', islam: 'Kaligrafi basmalah', katolik: 'Salib dengan mahkota daun dan merpati', kristen: 'Salib dengan ranting zaitun' }[tema]}">`;
+  if (['hindu', 'islam', 'katolik', 'kristen', 'khonghucu', 'buddha'].includes(tema)) return `<img class="art" src="img/${tema}/lambang.webp" alt="${{ hindu: 'Lambang Om dengan teratai', islam: 'Kaligrafi basmalah', katolik: 'Salib dengan mahkota daun dan merpati', kristen: 'Salib dengan ranting zaitun', khonghucu: 'Aksara shuangxi dalam lingkar bunga', buddha: 'Roda Dharma di atas teratai' }[tema]}">`;
   if (tema === 'batak') return '<img class="art" src="img/batak/rumah.webp" alt="Rumah bolon dengan ornamen gorga dan ulos">';
   if (tema === 'minang') return '<img class="art" src="img/minang/rumah.webp" alt="Suntiang dan rumah gadang">';
   if (tema === 'lampung') return '<img class="art" src="img/lampung/siger.webp" alt="Siger Lampung dengan payung dan tombak">';
@@ -319,9 +327,9 @@ function corner(tema, cls) {
 }
 
 function render(D) {
-  const tema = ['jawa', 'sunda', 'betawi', 'lampung', 'minang', 'batak', 'hindu', 'islam', 'katolik', 'kristen', 'modern', 'pastel'].includes(D.tema) ? D.tema : 'bali';
+  const tema = ['jawa', 'sunda', 'betawi', 'lampung', 'minang', 'batak', 'hindu', 'islam', 'katolik', 'kristen', 'khonghucu', 'buddha', 'modern', 'pastel'].includes(D.tema) ? D.tema : 'bali';
   document.body.dataset.tema = tema;
-  const terang = ['pastel', 'hindu', 'islam', 'katolik', 'kristen'].includes(tema);
+  const terang = ['pastel', 'hindu', 'islam', 'katolik', 'kristen', 'khonghucu', 'buddha'].includes(tema);
   document.body.classList.toggle('terang', terang);
   const pr = D.pria || {}, wn = D.wanita || {};
   const dua = `${esc(pr.panggilan)} &amp; ${esc(wn.panggilan)}`;
@@ -359,7 +367,7 @@ function render(D) {
     <h3>${esc(p.panggilan)}</h3><p class="full">${esc(p.nama)}</p><p>${esc(p.anak || kata)}<br>${esc(p.ortu)}</p></div>`;
 
   const sec = [];
-  sec.push(`<section id="hero" class="dark band" style="${latar}">${latar || tema !== 'bali' ? '' : corner(tema, 'tl') + corner(tema, 'br')}<div>${{ jawa: '<img class="sayap" src="img/jawa/sayap.webp" alt="">', sunda: '<img class="siger" src="img/sunda/siger-atas.webp" alt="">', modern: '', pastel: '', betawi: '<img class="sulur" src="img/betawi/sulur.webp" alt="">', lampung: '<img class="sigerl" src="img/lampung/siger-kecil.webp" alt="">', minang: '<img class="mahkota" src="img/minang/mahkota.webp" alt="">', batak: '<img class="mahkota" src="img/batak/kerbau.webp" alt="">', hindu: '<img class="lambang" src="img/hindu/lambang.webp" alt="">', islam: '<img class="lambang lebar" src="img/islam/lambang.webp" alt="">', katolik: '<img class="lambang" src="img/katolik/lambang.webp" alt="">', kristen: '<img class="lambang" src="img/kristen/lambang.webp" alt="" style="width:min(18vw,70px)">' }[tema] ?? '<img class="barong" src="img/bali/barong.webp" alt="">'}
+  sec.push(`<section id="hero" class="dark band" style="${latar}">${latar || tema !== 'bali' ? '' : corner(tema, 'tl') + corner(tema, 'br')}<div>${{ jawa: '<img class="sayap" src="img/jawa/sayap.webp" alt="">', sunda: '<img class="siger" src="img/sunda/siger-atas.webp" alt="">', modern: '', pastel: '', betawi: '<img class="sulur" src="img/betawi/sulur.webp" alt="">', lampung: '<img class="sigerl" src="img/lampung/siger-kecil.webp" alt="">', minang: '<img class="mahkota" src="img/minang/mahkota.webp" alt="">', batak: '<img class="mahkota" src="img/batak/kerbau.webp" alt="">', hindu: '<img class="lambang" src="img/hindu/lambang.webp" alt="">', islam: '<img class="lambang lebar" src="img/islam/lambang.webp" alt="">', katolik: '<img class="lambang" src="img/katolik/lambang.webp" alt="">', kristen: '<img class="lambang" src="img/kristen/lambang.webp" alt="" style="width:min(18vw,70px)">', khonghucu: '<img class="lambang" src="img/khonghucu/lambang.webp" alt="">', buddha: '<img class="lambang lebar" src="img/buddha/lambang.webp" alt="">' }[tema] ?? '<img class="barong" src="img/bali/barong.webp" alt="">'}
     <p class="kicker">${esc(D.pembuka || 'Dengan penuh syukur kami akan menikah')}</p>
     <h2 class="names script">${dua}</h2>
     ${first ? `<p class="date">${esc(hari(first.tanggal))}</p>` : ''}
@@ -406,7 +414,7 @@ function render(D) {
     <p class="lead">${T('leadHadiah', 'Doa restu Anda adalah hadiah terindah. Bila ingin memberi tanda kasih, dapat melalui:')}</p>
     <div class="gifts" id="gifts">${D.hadiah.map((h, i) => `<div class="card"><div class="bank">${esc(h.bank)}</div><div class="chip"></div><div class="no">${esc(h.no)}</div><div>a.n. ${esc(h.nama)}</div><button type="button" data-i="${i}">Salin nomor</button></div>`).join('')}</div>
     <p class="ok" id="copied" role="status" style="color:var(--dt,var(--d));text-align:center;margin-top:14px"></p></div></section>`);
-  sec.push(`<footer class="dark band">${{ jawa: '<img class="sayap" src="img/jawa/sayap.webp" alt="" style="width:min(56vw,260px)">', sunda: '<img class="siger" src="img/sunda/siger-atas.webp" alt="" style="width:min(24vw,96px)">', modern: '', pastel: '', betawi: '<img class="sulur" src="img/betawi/sulur.webp" alt="" style="width:min(50vw,220px)">', lampung: '<img class="sigerl" src="img/lampung/siger-kecil.webp" alt="" style="width:min(34vw,140px)">', minang: '<img class="sigerl" src="img/minang/suntiang.webp" alt="" style="width:min(34vw,140px)">', batak: '<img class="mahkota" src="img/batak/kerbau.webp" alt="" style="width:min(48vw,210px)">', hindu: '<img class="lambang" src="img/hindu/lambang.webp" alt="">', islam: '<img class="lambang lebar" src="img/islam/lambang.webp" alt="">', katolik: '<img class="lambang" src="img/katolik/lambang.webp" alt="">', kristen: '<img class="lambang" src="img/kristen/lambang.webp" alt="" style="width:min(18vw,70px)">' }[tema] ?? '<img class="barong" src="img/bali/barong.webp" alt="" style="width:min(56vw,260px)">'}<p class="lead" style="margin-top:0">${esc(D.penutup || 'Merupakan suatu kebahagiaan bagi kami apabila Anda berkenan hadir. Atas kehadiran dan doa restunya, kami ucapkan terima kasih.')}</p>
+  sec.push(`<footer class="dark band">${{ jawa: '<img class="sayap" src="img/jawa/sayap.webp" alt="" style="width:min(56vw,260px)">', sunda: '<img class="siger" src="img/sunda/siger-atas.webp" alt="" style="width:min(24vw,96px)">', modern: '', pastel: '', betawi: '<img class="sulur" src="img/betawi/sulur.webp" alt="" style="width:min(50vw,220px)">', lampung: '<img class="sigerl" src="img/lampung/siger-kecil.webp" alt="" style="width:min(34vw,140px)">', minang: '<img class="sigerl" src="img/minang/suntiang.webp" alt="" style="width:min(34vw,140px)">', batak: '<img class="mahkota" src="img/batak/kerbau.webp" alt="" style="width:min(48vw,210px)">', hindu: '<img class="lambang" src="img/hindu/lambang.webp" alt="">', islam: '<img class="lambang lebar" src="img/islam/lambang.webp" alt="">', katolik: '<img class="lambang" src="img/katolik/lambang.webp" alt="">', kristen: '<img class="lambang" src="img/kristen/lambang.webp" alt="" style="width:min(18vw,70px)">', khonghucu: '<img class="lambang" src="img/khonghucu/lambang.webp" alt="">', buddha: '<img class="lambang lebar" src="img/buddha/lambang.webp" alt="">' }[tema] ?? '<img class="barong" src="img/bali/barong.webp" alt="" style="width:min(56vw,260px)">'}<p class="lead" style="margin-top:0">${esc(D.penutup || 'Merupakan suatu kebahagiaan bagi kami apabila Anda berkenan hadir. Atas kehadiran dan doa restunya, kami ucapkan terima kasih.')}</p>
     <p class="names script">${dua}</p></footer>`);
   $('main').innerHTML = sec.join('');
 
