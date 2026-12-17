@@ -95,6 +95,9 @@ body[data-tema=pastel] .btn.alt,body[data-tema=pastel] .gnav button{color:var(--
 .duo{display:flex;justify-content:center;align-items:center;gap:clamp(8px,3vw,18px);margin:0 auto 6px}
 .duo .mini{width:min(22vw,112px,10.5svh);margin:0}
 .duo i{font:italic 400 clamp(26px,7vw,40px)/1 var(--sf,serif);color:var(--acc2)}
+.berdua{width:min(52vw,230px,24svh);aspect-ratio:4/5;margin:4px auto 10px;border-radius:999px 999px 14px 14px;border:2px solid var(--acc);box-shadow:0 0 0 5px color-mix(in srgb,var(--d) 70%,transparent),0 0 0 6.5px color-mix(in srgb,var(--acc) 70%,transparent),0 14px 30px #0006;overflow:hidden;background:var(--d2)}
+.berdua img{width:100%;height:100%;object-fit:cover;display:block}
+#cover.ada-berdua img.art{max-height:min(13svh,20vw);margin-bottom:10px}
 #cover.ada-duo img.art{max-height:min(15svh,22vw);margin-bottom:8px}
 body[data-tema=modern] .trio,body[data-tema=pastel] .trio{max-width:76vw}body[data-tema=modern] .trio .mini,body[data-tema=pastel] .trio .mini{width:min(18vw,110px,11svh)}
 .mini img{width:100%;height:100%;object-fit:cover}.mini svg{width:60%;opacity:.4}
@@ -317,10 +320,12 @@ function render(D) {
   $('cover').setAttribute('style', latar);
   const mini = p => `<div class="mini">${url(p.foto) ? `<img src="${url(p.foto)}" alt="Foto ${esc(p.panggilan)}">` : '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sosok"/></svg>'}</div>`;
   const fotoS = D.fotoSampul !== false;
-  const trio = fotoS && ['jawa', 'modern', 'pastel'].includes(tema);
-  const duo = fotoS && !trio ? `<div class="duo">${mini(pr)}<i>&amp;</i>${mini(wn)}</div>` : '';
+  const fb = fotoS && url(D.fotoBerdua) ? `<div class="berdua"><img src="${url(D.fotoBerdua)}" alt="Foto ${esc(pr.panggilan)} dan ${esc(wn.panggilan)}"></div>` : '';
+  $('cover').classList.toggle('ada-berdua', !!fb);
+  const trio = fotoS && !fb && ['jawa', 'modern', 'pastel'].includes(tema);
+  const duo = fotoS && !fb && !trio ? `<div class="duo">${mini(pr)}<i>&amp;</i>${mini(wn)}</div>` : '';
   $('cover').classList.toggle('ada-duo', !!duo);
-  const top = trio ? `<div class="trio">${mini(pr)}${latar ? '<div style="width:36vw;max-width:140px"></div>' : art(tema, pr, wn)}${mini(wn)}</div>` : (latar ? (duo ? '<div style="height:12vh"></div>' : '<div style="height:28vh"></div>') : art(tema, pr, wn)) + duo;
+  const top = fb ? (latar || ['modern', 'pastel'].includes(tema) ? '' : art(tema, pr, wn)) + fb : trio ? `<div class="trio">${mini(pr)}${latar ? '<div style="width:36vw;max-width:140px"></div>' : art(tema, pr, wn)}${mini(wn)}</div>` : (latar ? (duo ? '<div style="height:12vh"></div>' : '<div style="height:28vh"></div>') : art(tema, pr, wn)) + duo;
   $('cover').innerHTML = `<div>${top}
     <p class="kicker">${T('sampulKicker', 'Undangan pernikahan')}</p>
     <h1 class="names script">${dua}</h1>

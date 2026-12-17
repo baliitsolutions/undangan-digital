@@ -114,10 +114,11 @@ details summary{cursor:pointer;font-weight:500;min-height:32px}
       <div class="photos">
         <div class="ph">Foto mempelai pria<div class="box r34" data-ph="pria.foto"><span>Belum ada foto</span></div><div class="acts"><span class="btn up">Unggah<input type="file" accept="image/*" data-up="pria.foto"></span><button type="button" class="x" data-rm="pria.foto">Hapus</button></div></div>
         <div class="ph">Foto mempelai wanita<div class="box r34" data-ph="wanita.foto"><span>Belum ada foto</span></div><div class="acts"><span class="btn up">Unggah<input type="file" accept="image/*" data-up="wanita.foto"></span><button type="button" class="x" data-rm="wanita.foto">Hapus</button></div></div>
+        <div class="ph">Foto sampul berdua<div class="box r45" data-ph="fotoBerdua"><span>Belum ada foto</span></div><div class="acts"><span class="btn up">Unggah<input type="file" accept="image/*" data-up="fotoBerdua"></span><button type="button" class="x" data-rm="fotoBerdua">Hapus</button></div></div>
         <div class="ph">Latar sampul (tegak)<div class="box r916" data-ph="latar"><span>Memakai ilustrasi tema</span></div><div class="acts"><span class="btn up">Unggah<input type="file" accept="image/*" data-up="latar"></span><button type="button" class="x" data-rm="latar">Hapus</button></div></div>
         <div class="ph">Thumbnail WhatsApp (mendatar)<div class="box r169" data-ph="sampul"><span>Gambar tema</span></div><div class="acts"><span class="btn up">Unggah<input type="file" accept="image/*" data-up="sampul"></span><button type="button" class="x" data-rm="sampul">Hapus</button></div></div>
       </div>
-      <label style="display:flex;gap:10px;align-items:center;margin-top:12px;color:var(--ink);font-size:15px"><input type="checkbox" data-k="fotoSampul" style="width:22px;min-height:22px"> Tampilkan foto mempelai di sampul depan (semua tema)</label>
+      <label style="display:flex;gap:10px;align-items:center;margin-top:12px;color:var(--ink);font-size:15px"><input type="checkbox" data-k="fotoSampul" style="width:22px;min-height:22px"> Tampilkan foto mempelai di sampul depan. Jika ada foto sampul berdua, foto itu yang dipakai dalam satu bingkai; jika tidak, dipakai dua foto terpisah.</label>
       <p class="hint">Foto otomatis dipotong dan dikecilkan sebelum diunggah. Latar sampul tampil di halaman pembuka dan bagian atas undangan; jika kosong, dipakai ilustrasi gapura atau gunungan.</p>
       <h3 style="font:400 20px Italiana,serif;margin:18px 0 0">Galeri prewedding</h3>
       <div class="gal-ed" id="galEd"></div>
@@ -259,7 +260,7 @@ const PRESET = () => PRESETS[TM()];
 const drawPresets = () => $('presets').innerHTML = PRESET().map(([n, g, a], i) => `<button type="button" class="sec" data-preset="${i}" style="gap:8px"><span class="sw" style="width:22px;height:22px;background:linear-gradient(135deg,${g} 55%,${a} 55%)"></span>${n}</button>`).join('');
 const TEMA_WARNA = { bali: { gelap: '#5c1726', aksen: '#d4a84b', terang: '#f7e6e0' }, jawa: { gelap: '#3b2416', aksen: '#c9a04e', terang: '#f3ece2' }, sunda: { gelap: '#1a4a3a', aksen: '#c9a24e', terang: '#f6f1e3' }, minang: { gelap: '#7a161a', aksen: '#d4a84b', terang: '#f8f2e4' }, lampung: { gelap: '#6e1219', aksen: '#d4a84b', terang: '#f8f2e4' }, betawi: { gelap: '#7a1420', aksen: '#d4a84b', terang: '#f8f1e3' }, modern: { gelap: '#1b2c48', aksen: '#c9a66b', terang: '#f4f1ea' }, pastel: { gelap: '#f4ece6', aksen: '#b8893f', terang: '#fffdf9' } };
 // ukuran hasil kompres: [lebar, tinggi] dipotong tengah, atau [sisi terpanjang]
-const UKURAN = { 'pria.foto': [600, 800], 'wanita.foto': [600, 800], latar: [1080, 1920], sampul: [1200, 630], galeri: [1080, 1350] };
+const UKURAN = { 'pria.foto': [600, 800], 'wanita.foto': [600, 800], fotoBerdua: [900, 1125], latar: [1080, 1920], sampul: [1200, 630], galeri: [1080, 1350] };
 
 $('teks').innerHTML = Object.entries(TEKS).map(([k, [lab, def]]) => `<label>${esc(lab)}${def.length > 60 ? `<textarea data-k="teks.${k}" placeholder="${esc(def)}"></textarea>` : `<input data-k="teks.${k}" placeholder="${esc(def)}">`}</label>`).join('');
 
