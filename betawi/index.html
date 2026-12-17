@@ -91,6 +91,11 @@ body[data-tema=pastel] .btn.alt,body[data-tema=pastel] .gnav button{color:var(--
 .trio img.art{max-width:30vw;max-height:28svh;margin:0}
 .mini{width:min(21vw,130px);aspect-ratio:3/4;border-radius:999px 999px 10px 10px;border:2px solid var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent);overflow:hidden;background:linear-gradient(160deg,var(--d2),var(--d));display:grid;place-items:center;margin-bottom:6%}
 .mini:first-child{justify-self:end}.mini:last-child{justify-self:start}
+.duo{display:flex;justify-content:center;align-items:center;gap:clamp(8px,3vw,18px);margin:0 auto 6px}
+.duo .mini{width:min(22vw,112px,10.5svh);margin:0}
+.duo i{font:italic 400 clamp(26px,7vw,40px)/1 var(--sf,serif);color:var(--acc2)}
+#cover.ada-duo img.art{max-height:min(15svh,22vw);margin-bottom:8px}
+body[data-tema=modern] .trio,body[data-tema=pastel] .trio{max-width:76vw}body[data-tema=modern] .trio .mini,body[data-tema=pastel] .trio .mini{width:min(18vw,110px,11svh)}
 .mini img{width:100%;height:100%;object-fit:cover}.mini svg{width:60%;opacity:.4}
 img.art{display:block;margin:0 auto 6px;width:auto;max-width:min(52vw,230px);max-height:30svh}
 .sayap{display:block;width:min(72vw,360px);margin:0 auto 10px;height:auto}
@@ -309,7 +314,11 @@ function render(D) {
 
   $('cover').setAttribute('style', latar);
   const mini = p => `<div class="mini">${url(p.foto) ? `<img src="${url(p.foto)}" alt="Foto ${esc(p.panggilan)}">` : '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sosok"/></svg>'}</div>`;
-  const top = tema === 'jawa' && D.fotoSampul !== false ? `<div class="trio">${mini(pr)}${latar ? '<div style="width:36vw;max-width:140px"></div>' : art(tema, pr, wn)}${mini(wn)}</div>` : latar ? '<div style="height:28vh"></div>' : art(tema, pr, wn);
+  const fotoS = D.fotoSampul !== false;
+  const trio = fotoS && ['jawa', 'modern', 'pastel'].includes(tema);
+  const duo = fotoS && !trio ? `<div class="duo">${mini(pr)}<i>&amp;</i>${mini(wn)}</div>` : '';
+  $('cover').classList.toggle('ada-duo', !!duo);
+  const top = trio ? `<div class="trio">${mini(pr)}${latar ? '<div style="width:36vw;max-width:140px"></div>' : art(tema, pr, wn)}${mini(wn)}</div>` : (latar ? (duo ? '<div style="height:12vh"></div>' : '<div style="height:28vh"></div>') : art(tema, pr, wn)) + duo;
   $('cover').innerHTML = `<div>${top}
     <p class="kicker">${T('sampulKicker', 'Undangan pernikahan')}</p>
     <h1 class="names script">${dua}</h1>
