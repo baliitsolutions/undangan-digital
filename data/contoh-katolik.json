@@ -1,0 +1,86 @@
+{
+  "tema": "katolik",
+  "catatan": "Semua nama, tanggal, alamat dan rekening di halaman ini adalah data contoh.",
+  "pria": {
+    "panggilan": "Kevin",
+    "nama": "Stefanus Kevin Wijaya",
+    "anak": "Putra dari",
+    "ortu": "Bapak Yohanes Wijaya & Ibu Maria Lestari",
+    "foto": ""
+  },
+  "wanita": {
+    "panggilan": "Clara",
+    "nama": "Clara Anastasia Putri",
+    "anak": "Putri dari",
+    "ortu": "Bapak Antonius Santoso & Ibu Theresia Wulandari",
+    "foto": ""
+  },
+  "pembuka": "Dalam kasih Tuhan, kami akan menikah",
+  "kutipan": {
+    "teks": "Karena itu, apa yang telah dipersatukan Allah, tidak boleh diceraikan manusia.",
+    "sumber": "Markus 10:9"
+  },
+  "salam": "Dengan penuh syukur atas berkat Tuhan, kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada Sakramen Perkawinan kami:",
+  "zona": "WIB",
+  "acara": [
+    {
+      "judul": "Misa Sakramen Perkawinan",
+      "tanggal": "2027-08-14",
+      "mulai": "10:00",
+      "selesai": "12:00",
+      "tempat": "Gereja Contoh",
+      "alamat": "Jl. Contoh No. 3, Yogyakarta"
+    },
+    {
+      "judul": "Resepsi",
+      "tanggal": "2027-08-14",
+      "mulai": "13:00",
+      "selesai": "16:00",
+      "tempat": "Aula Contoh",
+      "alamat": "Jl. Contoh Raya No. 17, Yogyakarta"
+    }
+  ],
+  "lokasi": {
+    "nama": "Aula Contoh",
+    "alamat": "Jl. Contoh Raya No. 17, Yogyakarta",
+    "maps": "",
+    "info": "Parkir tersedia di area gedung."
+  },
+  "cerita": [
+    {
+      "judul": "2020, pertama bertemu",
+      "teks": "Kami bertemu saat menjadi lektor di misa remaja."
+    },
+    {
+      "judul": "2023, menjalin hubungan",
+      "teks": "Dari kegiatan OMK, kami makin dekat."
+    },
+    {
+      "judul": "2027, kursus persiapan perkawinan",
+      "teks": "Kami menyiapkan diri bersama menuju sakramen perkawinan."
+    }
+  ],
+  "galeri": [],
+  "hadiah": [
+    {
+      "bank": "Bank BCA",
+      "no": "0123456789",
+      "nama": "Stefanus Kevin Wijaya"
+    }
+  ],
+  "penutup": "Merupakan suatu kehormatan dan sukacita bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Tuhan memberkati.",
+  "musik": "",
+  "rsvp": "",
+  "contohUcapan": [
+    {
+      "nama": "Keluarga Om",
+      "hadir": "Hadir",
+      "ucapan": "Selamat Kevin & Clara, Tuhan memberkati."
+    },
+    {
+      "nama": "Teman OMK",
+      "hadir": "Ragu",
+      "ucapan": "Semoga bahagia selalu!"
+    }
+  ]
+}

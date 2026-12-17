@@ -26,6 +26,26 @@ body[data-tema=pastel]{--d:#f4ece6;--d2:#fbf7f2;--l:#fffdf9;--l2:#eadbd0;--acc:#
 body[data-tema=lampung]{--d:#6e1219;--d2:#8a1c24;--l:#f8f2e4;--l2:#e6d3ad;--acc:#d4a84b;--acc2:#f0d48f;--ink:#2a0c0e;--soft:#6e4a46;--hf:Cinzel,Georgia,serif}
 body[data-tema=minang]{--d:#7a161a;--d2:#941f22;--l:#f8f2e4;--l2:#e6d3ad;--acc:#d4a84b;--acc2:#f0d48f;--ink:#2a0c0e;--soft:#6e4a46;--hf:Cinzel,Georgia,serif}
 body[data-tema=batak]{--d:#741418;--d2:#8e1e22;--l:#f7f1e6;--l2:#e3d2b2;--acc:#d4a84b;--acc2:#f0d48f;--ink:#241010;--soft:#6a4a46;--hf:Cinzel,Georgia,serif}
+body[data-tema=hindu]{--d:#f6f1e6;--d2:#fcfaf4;--l:#fffdf8;--l2:#eadfca;--acc:#b8893f;--acc2:#936c2b;--ink:#2f2620;--soft:#6f6458;--on:#2f2620;--on2:#221a14;--dt:var(--acc2);--hf:Cinzel,Georgia,serif}
+body[data-tema=hindu] #cover{--fw:min(100vw - 12px,64vh);--k:calc(var(--fw) / 1728);padding:calc(var(--k)*260) calc((100vw - var(--fw))/2 + var(--k)*300) calc(var(--k)*300)}
+body[data-tema=hindu] #cover::before{content:"";position:absolute;top:6px;bottom:6px;left:50%;width:var(--fw);box-sizing:border-box;transform:translateX(-50%);pointer-events:none;border-style:solid;border-color:transparent;border-width:calc(var(--k)*568) calc(var(--k)*500) calc(var(--k)*562) calc(var(--k)*500);border-image:url(img/hindu/bingkai.webp) 568 500 562 500 stretch}
+body[data-tema=hindu] img.art{max-width:min(46vw,210px);max-height:22svh;margin-bottom:12px}
+body[data-tema=islam]{--d:#f6f2ea;--d2:#fcfaf5;--l:#fffdf9;--l2:#e4e2d2;--acc:#b08d4a;--acc2:#8c6c30;--ink:#2f2620;--soft:#6f6458;--on:#2f2620;--on2:#221a14;--dt:var(--acc2);--hf:Cinzel,Georgia,serif}
+body[data-tema=islam] #cover{--fw:min(100vw - 12px,64vh);--k:calc(var(--fw) / 1728);padding:calc(var(--k)*330) calc((100vw - var(--fw))/2 + var(--k)*250) calc(var(--k)*220)}
+body[data-tema=islam] #cover::before{content:"";position:absolute;top:6px;bottom:6px;left:50%;width:var(--fw);box-sizing:border-box;transform:translateX(-50%);pointer-events:none;border-style:solid;border-color:transparent;border-width:calc(var(--k)*729) calc(var(--k)*224) calc(var(--k)*903) calc(var(--k)*224);border-image:url(img/islam/bingkai.webp) 729 224 903 224 stretch}
+body[data-tema=islam] img.art{max-width:min(62vw,300px);max-height:14svh;margin-bottom:12px}
+body[data-tema=katolik]{--d:#f5f5ef;--d2:#fcfcf8;--l:#ffffff;--l2:#e3e3d6;--acc:#b8923f;--acc2:#93702c;--ink:#2f2620;--soft:#6f6458;--on:#2f2620;--on2:#221a14;--dt:var(--acc2);--hf:Cinzel,Georgia,serif}
+body[data-tema=katolik] #cover{--fw:min(100vw - 12px,64vh);--k:calc(var(--fw) / 1728);padding:calc(var(--k)*330) calc((100vw - var(--fw))/2 + var(--k)*230) calc(var(--k)*260)}
+body[data-tema=katolik] #cover::before{content:"";position:absolute;top:6px;bottom:6px;left:50%;width:var(--fw);box-sizing:border-box;transform:translateX(-50%);pointer-events:none;border-style:solid;border-color:transparent;border-width:calc(var(--k)*1146) calc(var(--k)*417) calc(var(--k)*846) calc(var(--k)*417);border-image:url(img/katolik/bingkai.webp) 1146 417 846 417 stretch}
+body[data-tema=katolik] img.art{max-width:min(46vw,200px);max-height:20svh;margin-bottom:12px}
+body[data-tema=kristen]{--d:#f4f4ee;--d2:#fbfbf7;--l:#ffffff;--l2:#e2e4d8;--acc:#b8923f;--acc2:#93702c;--ink:#2f2620;--soft:#6f6458;--on:#2f2620;--on2:#221a14;--dt:var(--acc2);--hf:Cinzel,Georgia,serif}
+body[data-tema=kristen] #cover{--fw:min(100vw - 12px,64vh);--k:calc(var(--fw) / 1728);padding:calc(var(--k)*270) calc((100vw - var(--fw))/2 + var(--k)*300) calc(var(--k)*300)}
+body[data-tema=kristen] #cover::before{content:"";position:absolute;top:6px;bottom:6px;left:50%;width:var(--fw);box-sizing:border-box;transform:translateX(-50%);pointer-events:none;border-style:solid;border-color:transparent;border-width:calc(var(--k)*969) calc(var(--k)*583) calc(var(--k)*1023) calc(var(--k)*583);border-image:url(img/kristen/bingkai.webp) 969 583 1023 583 stretch}
+body[data-tema=kristen] img.art{max-width:min(30vw,130px);max-height:20svh;margin-bottom:12px}
+body.terang .dark h2{color:var(--acc2)}
+body.terang button,body.terang .btn{color:#fff}
+body.terang .btn.alt,body.terang .gnav button{color:var(--on2);background:var(--l2)}
+.lambang{display:block;width:min(26vw,110px);margin:0 auto 14px;height:auto}.lambang.lebar{width:min(58vw,250px)}
 body[data-tema=betawi]{--d:#7a1420;--d2:#962232;--l:#f8f1e3;--l2:#e3cfae;--acc:#d4a84b;--acc2:#f0d48f;--ink:#2a0d10;--soft:#6e4a48;--hf:Cinzel,Georgia,serif}
 body[data-tema=sunda]{--d:#1a4a3a;--d2:#25604c;--l:#f6f1e3;--l2:#d9ccaa;--acc:#c9a24e;--acc2:#ecd393;--ink:#13261f;--soft:#4f6158;--hf:Cinzel,Georgia,serif}
 body[data-tema=jawa]{--d:#3b2416;--d2:#5a3822;--l:#f3ece2;--l2:#dcc7a8;--acc:#c9a04e;--acc2:#ecd18f;--ink:#24150c;--soft:#6b5444;--hf:Cinzel,Georgia,serif}
@@ -85,9 +105,6 @@ body[data-tema=modern] #cover::before{content:"";position:absolute;inset:6px;poi
 body[data-tema=pastel] #cover{background:linear-gradient(color-mix(in srgb,var(--d) 55%,#fff),color-mix(in srgb,var(--d) 55%,#fff)),#f3f1eb url(img/pastel/latar.webp) center/cover;background-blend-mode:multiply;padding:24px 34px}
 body[data-tema=pastel] #hero{background:linear-gradient(color-mix(in srgb,var(--d) 55%,#fff),color-mix(in srgb,var(--d) 55%,#fff)),#f3f1eb url(img/pastel/latar.webp) center/cover;background-blend-mode:multiply}
 @media (orientation:portrait){body[data-tema=pastel] #cover,body[data-tema=pastel] #hero{background-size:100% 100%}}
-body[data-tema=pastel] .dark h2{color:var(--acc2)}
-body[data-tema=pastel] button,body[data-tema=pastel] .btn{color:#fff}
-body[data-tema=pastel] .btn.alt,body[data-tema=pastel] .gnav button{color:var(--on2);background:var(--l2)}
 .mono{width:min(42vw,180px)!important;aspect-ratio:1;border:1.5px solid var(--acc);border-radius:50%;display:flex!important;align-items:center;justify-content:center;gap:2px;margin:0 auto 18px!important;font:400 min(15vw,64px)/1 Italiana,Georgia,serif;color:var(--acc2)}
 .mono i{font:400 .62em "Great Vibes",cursive;margin:.35em -.05em 0}
 #cover>div{position:relative;z-index:1}
@@ -256,7 +273,7 @@ async function load() {
     return j;
   }
   const h = location.hash.slice(1);
-  const u = (P.get('u') || window.UNDANGAN || (['jawa', 'sunda', 'betawi', 'lampung', 'minang', 'batak', 'modern', 'pastel'].includes(h) ? 'contoh-' + h : 'contoh-bali')).replace(/[^a-z0-9-]/gi, '');
+  const u = (P.get('u') || window.UNDANGAN || (['jawa', 'sunda', 'betawi', 'lampung', 'minang', 'batak', 'hindu', 'islam', 'katolik', 'kristen', 'modern', 'pastel'].includes(h) ? 'contoh-' + h : 'contoh-bali')).replace(/[^a-z0-9-]/gi, '');
   const r = await fetch('data/' + u + '.json');
   if (!r.ok) throw new Error('Data undangan tidak ditemukan');
   return r.json();
@@ -264,7 +281,7 @@ async function load() {
 function guestName() {
   let g = P.get('to') || '';
   const h = decodeURIComponent(location.hash.slice(1));
-  if (!g && h && !['jawa', 'bali', 'sunda', 'betawi', 'lampung', 'minang', 'batak', 'modern', 'pastel'].includes(h)) g = h.replace(/[-_]+/g, ' ');
+  if (!g && h && !['jawa', 'bali', 'sunda', 'betawi', 'lampung', 'minang', 'batak', 'hindu', 'islam', 'katolik', 'kristen', 'modern', 'pastel'].includes(h)) g = h.replace(/[-_]+/g, ' ');
   return g.slice(0, 60);
 }
 const hari = iso => { const [y, m, d] = iso.split('-').map(Number); return new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, d))); };
@@ -276,6 +293,7 @@ function art(tema, pr = {}, wn = {}) {
   if (tema === 'modern' || tema === 'pastel') { const ini = n => esc(String(n || '').trim().charAt(0).toUpperCase()); return `<div class="art mono" role="img" aria-label="Monogram"><span>${ini(pr.panggilan)}</span><i>&amp;</i><span>${ini(wn.panggilan)}</span></div>`; }
   if (tema === 'jawa') return '<img class="art" src="img/jawa/gunungan.webp" alt="Gunungan emas">';
   if (tema === 'betawi') return '<img class="art" src="img/betawi/mahkota.webp" alt="Ornamen kembang kelapa emas">';
+  if (['hindu', 'islam', 'katolik', 'kristen'].includes(tema)) return `<img class="art" src="img/${tema}/lambang.webp" alt="${{ hindu: 'Lambang Om dengan teratai', islam: 'Kaligrafi basmalah', katolik: 'Salib dengan mahkota daun dan merpati', kristen: 'Salib dengan ranting zaitun' }[tema]}">`;
   if (tema === 'batak') return '<img class="art" src="img/batak/rumah.webp" alt="Rumah bolon dengan ornamen gorga dan ulos">';
   if (tema === 'minang') return '<img class="art" src="img/minang/rumah.webp" alt="Suntiang dan rumah gadang">';
   if (tema === 'lampung') return '<img class="art" src="img/lampung/siger.webp" alt="Siger Lampung dengan payung dan tombak">';
@@ -301,8 +319,10 @@ function corner(tema, cls) {
 }
 
 function render(D) {
-  const tema = ['jawa', 'sunda', 'betawi', 'lampung', 'minang', 'batak', 'modern', 'pastel'].includes(D.tema) ? D.tema : 'bali';
+  const tema = ['jawa', 'sunda', 'betawi', 'lampung', 'minang', 'batak', 'hindu', 'islam', 'katolik', 'kristen', 'modern', 'pastel'].includes(D.tema) ? D.tema : 'bali';
   document.body.dataset.tema = tema;
+  const terang = ['pastel', 'hindu', 'islam', 'katolik', 'kristen'].includes(tema);
+  document.body.classList.toggle('terang', terang);
   const pr = D.pria || {}, wn = D.wanita || {};
   const dua = `${esc(pr.panggilan)} &amp; ${esc(wn.panggilan)}`;
   document.title = `Undangan ${pr.panggilan || ''} & ${wn.panggilan || ''}`;
@@ -315,8 +335,8 @@ function render(D) {
   const W = D.warna || {}, bs = document.body.style;
   ['--d', '--d2', '--acc', '--acc2', '--l', '--l2'].forEach(v => bs.removeProperty(v));
   if (hex(W.gelap)) { bs.setProperty('--d', W.gelap); bs.setProperty('--d2', `color-mix(in srgb,${W.gelap} 82%,#fff)`); }
-  if (hex(W.aksen)) { bs.setProperty('--acc', W.aksen); bs.setProperty('--acc2', `color-mix(in srgb,${W.aksen} ${tema === 'pastel' ? '80%,#000' : '55%,#fff'})`); }
-  if (hex(W.gelap) && tema === 'pastel') bs.setProperty('--d2', `color-mix(in srgb,${W.gelap} 50%,#fff)`);
+  if (hex(W.aksen)) { bs.setProperty('--acc', W.aksen); bs.setProperty('--acc2', `color-mix(in srgb,${W.aksen} ${terang ? '80%,#000' : '55%,#fff'})`); }
+  if (hex(W.gelap) && terang) bs.setProperty('--d2', `color-mix(in srgb,${W.gelap} 50%,#fff)`);
   if (hex(W.terang)) { bs.setProperty('--l', W.terang); bs.setProperty('--l2', `color-mix(in srgb,${W.terang} 75%,#000)`); }
   const latar = url(D.latar) ? `background:linear-gradient(#0000004d,#000000b3),url('${String(D.latar).replace(/["'()\s\\]/g, encodeURIComponent)}') center/cover` : '';
 
@@ -339,7 +359,7 @@ function render(D) {
     <h3>${esc(p.panggilan)}</h3><p class="full">${esc(p.nama)}</p><p>${esc(p.anak || kata)}<br>${esc(p.ortu)}</p></div>`;
 
   const sec = [];
-  sec.push(`<section id="hero" class="dark band" style="${latar}">${latar || tema !== 'bali' ? '' : corner(tema, 'tl') + corner(tema, 'br')}<div>${{ jawa: '<img class="sayap" src="img/jawa/sayap.webp" alt="">', sunda: '<img class="siger" src="img/sunda/siger-atas.webp" alt="">', modern: '', pastel: '', betawi: '<img class="sulur" src="img/betawi/sulur.webp" alt="">', lampung: '<img class="sigerl" src="img/lampung/siger-kecil.webp" alt="">', minang: '<img class="mahkota" src="img/minang/mahkota.webp" alt="">', batak: '<img class="mahkota" src="img/batak/kerbau.webp" alt="">' }[tema] ?? '<img class="barong" src="img/bali/barong.webp" alt="">'}
+  sec.push(`<section id="hero" class="dark band" style="${latar}">${latar || tema !== 'bali' ? '' : corner(tema, 'tl') + corner(tema, 'br')}<div>${{ jawa: '<img class="sayap" src="img/jawa/sayap.webp" alt="">', sunda: '<img class="siger" src="img/sunda/siger-atas.webp" alt="">', modern: '', pastel: '', betawi: '<img class="sulur" src="img/betawi/sulur.webp" alt="">', lampung: '<img class="sigerl" src="img/lampung/siger-kecil.webp" alt="">', minang: '<img class="mahkota" src="img/minang/mahkota.webp" alt="">', batak: '<img class="mahkota" src="img/batak/kerbau.webp" alt="">', hindu: '<img class="lambang" src="img/hindu/lambang.webp" alt="">', islam: '<img class="lambang lebar" src="img/islam/lambang.webp" alt="">', katolik: '<img class="lambang" src="img/katolik/lambang.webp" alt="">', kristen: '<img class="lambang" src="img/kristen/lambang.webp" alt="" style="width:min(18vw,70px)">' }[tema] ?? '<img class="barong" src="img/bali/barong.webp" alt="">'}
     <p class="kicker">${esc(D.pembuka || 'Dengan penuh syukur kami akan menikah')}</p>
     <h2 class="names script">${dua}</h2>
     ${first ? `<p class="date">${esc(hari(first.tanggal))}</p>` : ''}
@@ -386,7 +406,7 @@ function render(D) {
     <p class="lead">${T('leadHadiah', 'Doa restu Anda adalah hadiah terindah. Bila ingin memberi tanda kasih, dapat melalui:')}</p>
     <div class="gifts" id="gifts">${D.hadiah.map((h, i) => `<div class="card"><div class="bank">${esc(h.bank)}</div><div class="chip"></div><div class="no">${esc(h.no)}</div><div>a.n. ${esc(h.nama)}</div><button type="button" data-i="${i}">Salin nomor</button></div>`).join('')}</div>
     <p class="ok" id="copied" role="status" style="color:var(--dt,var(--d));text-align:center;margin-top:14px"></p></div></section>`);
-  sec.push(`<footer class="dark band">${{ jawa: '<img class="sayap" src="img/jawa/sayap.webp" alt="" style="width:min(56vw,260px)">', sunda: '<img class="siger" src="img/sunda/siger-atas.webp" alt="" style="width:min(24vw,96px)">', modern: '', pastel: '', betawi: '<img class="sulur" src="img/betawi/sulur.webp" alt="" style="width:min(50vw,220px)">', lampung: '<img class="sigerl" src="img/lampung/siger-kecil.webp" alt="" style="width:min(34vw,140px)">', minang: '<img class="sigerl" src="img/minang/suntiang.webp" alt="" style="width:min(34vw,140px)">', batak: '<img class="mahkota" src="img/batak/kerbau.webp" alt="" style="width:min(48vw,210px)">' }[tema] ?? '<img class="barong" src="img/bali/barong.webp" alt="" style="width:min(56vw,260px)">'}<p class="lead" style="margin-top:0">${esc(D.penutup || 'Merupakan suatu kebahagiaan bagi kami apabila Anda berkenan hadir. Atas kehadiran dan doa restunya, kami ucapkan terima kasih.')}</p>
+  sec.push(`<footer class="dark band">${{ jawa: '<img class="sayap" src="img/jawa/sayap.webp" alt="" style="width:min(56vw,260px)">', sunda: '<img class="siger" src="img/sunda/siger-atas.webp" alt="" style="width:min(24vw,96px)">', modern: '', pastel: '', betawi: '<img class="sulur" src="img/betawi/sulur.webp" alt="" style="width:min(50vw,220px)">', lampung: '<img class="sigerl" src="img/lampung/siger-kecil.webp" alt="" style="width:min(34vw,140px)">', minang: '<img class="sigerl" src="img/minang/suntiang.webp" alt="" style="width:min(34vw,140px)">', batak: '<img class="mahkota" src="img/batak/kerbau.webp" alt="" style="width:min(48vw,210px)">', hindu: '<img class="lambang" src="img/hindu/lambang.webp" alt="">', islam: '<img class="lambang lebar" src="img/islam/lambang.webp" alt="">', katolik: '<img class="lambang" src="img/katolik/lambang.webp" alt="">', kristen: '<img class="lambang" src="img/kristen/lambang.webp" alt="" style="width:min(18vw,70px)">' }[tema] ?? '<img class="barong" src="img/bali/barong.webp" alt="" style="width:min(56vw,260px)">'}<p class="lead" style="margin-top:0">${esc(D.penutup || 'Merupakan suatu kebahagiaan bagi kami apabila Anda berkenan hadir. Atas kehadiran dan doa restunya, kami ucapkan terima kasih.')}</p>
     <p class="names script">${dua}</p></footer>`);
   $('main').innerHTML = sec.join('');
 

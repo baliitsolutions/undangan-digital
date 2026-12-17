@@ -1,0 +1,86 @@
+{
+  "tema": "islam",
+  "catatan": "Semua nama, tanggal, alamat dan rekening di halaman ini adalah data contoh.",
+  "pria": {
+    "panggilan": "Fahri",
+    "nama": "Muhammad Fahri, S.Kom.",
+    "anak": "Putra dari",
+    "ortu": "Bapak Ahmad Hidayat & Ibu Siti Rahmawati",
+    "foto": ""
+  },
+  "wanita": {
+    "panggilan": "Aisyah",
+    "nama": "Aisyah Nabila, S.E.",
+    "anak": "Putri dari",
+    "ortu": "Bapak Abdul Rahman & Ibu Nur Aini",
+    "foto": ""
+  },
+  "pembuka": "Assalamu'alaikum Warahmatullahi Wabarakatuh",
+  "kutipan": {
+    "teks": "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.",
+    "sumber": "QS. Ar-Rum: 21"
+  },
+  "salam": "Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:",
+  "zona": "WIB",
+  "acara": [
+    {
+      "judul": "Akad nikah",
+      "tanggal": "2027-09-04",
+      "mulai": "08:00",
+      "selesai": "10:00",
+      "tempat": "Masjid Contoh",
+      "alamat": "Jl. Contoh No. 5, Bandung"
+    },
+    {
+      "judul": "Resepsi",
+      "tanggal": "2027-09-04",
+      "mulai": "11:00",
+      "selesai": "14:00",
+      "tempat": "Gedung Serbaguna Contoh",
+      "alamat": "Jl. Contoh Raya No. 21, Bandung"
+    }
+  ],
+  "lokasi": {
+    "nama": "Gedung Serbaguna Contoh",
+    "alamat": "Jl. Contoh Raya No. 21, Bandung",
+    "maps": "",
+    "info": "Parkir tersedia di area gedung."
+  },
+  "cerita": [
+    {
+      "judul": "2021, pertama bertemu",
+      "teks": "Kami bertemu di kajian remaja masjid."
+    },
+    {
+      "judul": "2025, ta'aruf",
+      "teks": "Dengan niat baik, kami saling mengenal bersama keluarga."
+    },
+    {
+      "judul": "2027, khitbah",
+      "teks": "Lamaran diterima dan kami mantap melangkah ke pernikahan."
+    }
+  ],
+  "galeri": [],
+  "hadiah": [
+    {
+      "bank": "Bank BSI",
+      "no": "0123456789",
+      "nama": "Muhammad Fahri"
+    }
+  ],
+  "penutup": "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Wassalamu'alaikum Warahmatullahi Wabarakatuh.",
+  "musik": "",
+  "rsvp": "",
+  "contohUcapan": [
+    {
+      "nama": "Keluarga Paman",
+      "hadir": "Hadir",
+      "ucapan": "Barakallahu lakuma wa baraka alaikuma wa jama'a bainakuma fii khair."
+    },
+    {
+      "nama": "Teman kantor",
+      "hadir": "Ragu",
+      "ucapan": "Selamat Fahri & Aisyah, semoga sakinah mawaddah warahmah."
+    }
+  ]
+}

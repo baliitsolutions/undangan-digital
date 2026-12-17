@@ -1,0 +1,86 @@
+{
+  "tema": "hindu",
+  "catatan": "Semua nama, tanggal, alamat dan rekening di halaman ini adalah data contoh.",
+  "pria": {
+    "panggilan": "Aditya",
+    "nama": "I Putu Aditya Nugraha, S.T.",
+    "anak": "Putra pertama dari",
+    "ortu": "I Wayan Sudarta & Ni Ketut Suartini",
+    "foto": ""
+  },
+  "wanita": {
+    "panggilan": "Sintya",
+    "nama": "Ni Luh Putu Sintya Dewi, S.Pd.",
+    "anak": "Putri pertama dari",
+    "ortu": "I Made Wirawan & Ni Nyoman Sri Utami",
+    "foto": ""
+  },
+  "pembuka": "Om Swastyastu",
+  "kutipan": {
+    "teks": "Semoga kalian berdua tidak pernah terpisahkan, hidup bersama hingga usia tua, bersukacita bersama anak dan cucu di rumah sendiri.",
+    "sumber": "Rgveda X.85.42"
+  },
+  "salam": "Atas Asung Kertha Wara Nugraha Ida Sang Hyang Widhi Wasa, kami bermaksud menyelenggarakan upacara Manusa Yadnya Pawiwahan (pernikahan) putra-putri kami:",
+  "zona": "WITA",
+  "acara": [
+    {
+      "judul": "Upacara pawiwahan",
+      "tanggal": "2027-10-23",
+      "mulai": "09:00",
+      "selesai": "12:00",
+      "tempat": "Kediaman mempelai pria",
+      "alamat": "Jl. Contoh No. 12, Denpasar"
+    },
+    {
+      "judul": "Resepsi",
+      "tanggal": "2027-10-23",
+      "mulai": "17:00",
+      "selesai": "21:00",
+      "tempat": "Balai Resepsi Contoh",
+      "alamat": "Jl. Contoh Raya No. 8, Denpasar"
+    }
+  ],
+  "lokasi": {
+    "nama": "Balai Resepsi Contoh",
+    "alamat": "Jl. Contoh Raya No. 8, Denpasar",
+    "maps": "",
+    "info": "Parkir tersedia di area gedung."
+  },
+  "cerita": [
+    {
+      "judul": "2020, pertama bertemu",
+      "teks": "Kami bertemu saat ngayah di pura banjar."
+    },
+    {
+      "judul": "2023, menjalin hubungan",
+      "teks": "Dari kegiatan sekaa teruna, kami makin dekat."
+    },
+    {
+      "judul": "2027, memadik",
+      "teks": "Keluarga datang memadik dan hari baik pun ditentukan."
+    }
+  ],
+  "galeri": [],
+  "hadiah": [
+    {
+      "bank": "Bank BPD Bali",
+      "no": "0123456789",
+      "nama": "I Putu Aditya Nugraha"
+    }
+  ],
+  "penutup": "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Om Shanti, Shanti, Shanti Om.",
+  "musik": "",
+  "rsvp": "",
+  "contohUcapan": [
+    {
+      "nama": "Keluarga Banjar",
+      "hadir": "Hadir",
+      "ucapan": "Rahajeng nganten, semoga langgeng."
+    },
+    {
+      "nama": "Teman kampus",
+      "hadir": "Ragu",
+      "ucapan": "Selamat ya Adit dan Sintya!"
+    }
+  ]
+}

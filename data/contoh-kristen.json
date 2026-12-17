@@ -1,0 +1,86 @@
+{
+  "tema": "kristen",
+  "catatan": "Semua nama, tanggal, alamat dan rekening di halaman ini adalah data contoh.",
+  "pria": {
+    "panggilan": "Daniel",
+    "nama": "Daniel Christian Lumban",
+    "anak": "Putra dari",
+    "ortu": "Bapak Yosua Lumban & Ibu Ester Sari",
+    "foto": ""
+  },
+  "wanita": {
+    "panggilan": "Gabriella",
+    "nama": "Gabriella Natalia",
+    "anak": "Putri dari",
+    "ortu": "Bapak Samuel Hartono & Ibu Ruth Kristiani",
+    "foto": ""
+  },
+  "pembuka": "Dengan sukacita kami akan menikah",
+  "kutipan": {
+    "teks": "Ia membuat segala sesuatu indah pada waktunya.",
+    "sumber": "Pengkhotbah 3:11"
+  },
+  "salam": "Dengan penuh syukur atas kasih karunia Tuhan Yesus Kristus, kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada ibadah pemberkatan pernikahan kami:",
+  "zona": "WIB",
+  "acara": [
+    {
+      "judul": "Ibadah pemberkatan",
+      "tanggal": "2027-06-12",
+      "mulai": "09:00",
+      "selesai": "11:00",
+      "tempat": "Gereja Contoh",
+      "alamat": "Jl. Contoh No. 9, Surabaya"
+    },
+    {
+      "judul": "Resepsi",
+      "tanggal": "2027-06-12",
+      "mulai": "12:00",
+      "selesai": "15:00",
+      "tempat": "Ballroom Contoh",
+      "alamat": "Jl. Contoh Raya No. 30, Surabaya"
+    }
+  ],
+  "lokasi": {
+    "nama": "Ballroom Contoh",
+    "alamat": "Jl. Contoh Raya No. 30, Surabaya",
+    "maps": "",
+    "info": "Parkir tersedia di area gedung."
+  },
+  "cerita": [
+    {
+      "judul": "2021, pertama bertemu",
+      "teks": "Kami bertemu saat pelayanan pemuda di gereja."
+    },
+    {
+      "judul": "2024, menjalin hubungan",
+      "teks": "Dari latihan paduan suara, kami makin dekat."
+    },
+    {
+      "judul": "2027, lamaran",
+      "teks": "Kedua keluarga bertemu dan merestui langkah kami."
+    }
+  ],
+  "galeri": [],
+  "hadiah": [
+    {
+      "bank": "Bank Mandiri",
+      "no": "0123456789",
+      "nama": "Daniel Christian Lumban"
+    }
+  ],
+  "penutup": "Merupakan suatu kehormatan dan sukacita bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Tuhan Yesus memberkati.",
+  "musik": "",
+  "rsvp": "",
+  "contohUcapan": [
+    {
+      "nama": "Keluarga Tante",
+      "hadir": "Hadir",
+      "ucapan": "Selamat Daniel & Gabriella, Tuhan memberkati."
+    },
+    {
+      "nama": "Teman pemuda",
+      "hadir": "Ragu",
+      "ucapan": "Bahagia selalu ya!"
+    }
+  ]
+}
