@@ -7,7 +7,7 @@ window.WA = '6285238651234';
 window.HARGA = {
   mandiri: 'Rp 175.000', mandiriCoret: 'Rp 250.000', mandiriKet: 'Harga promo per undangan',
   admin: 'Rp 250.000', adminCoret: 'Rp 350.000', adminKet: 'Kami yang menyusun, termasuk revisi',
-  wo: 'Rp 1.250.000', woCoret: 'Rp 1.750.000', woKet: '10 kode, hanya Rp 125.000 per undangan'
+  wo: 'Rp 1.000.000', woCoret: 'Rp 1.750.000', woKet: '10 kode, hanya Rp 100.000 per undangan'
 };
 
 // Rekening pembayaran yang tampil di beranda. Kosongkan no untuk menyembunyikan.
