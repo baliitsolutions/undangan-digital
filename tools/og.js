@@ -18,16 +18,17 @@ const srv = http.createServer((q, r) => {
   await pg.setViewport({ width: 1200, height: 630 });
   fs.mkdirSync(path.join(root, 'og'), { recursive: true });
   const jobs = fs.readdirSync(path.join(root, 'data')).filter(f => f.endsWith('.json')).map(f => ({ slug: f.slice(0, -5), out: f.slice(0, -5), umum: false }))
-    .concat([{ slug: 'contoh-bali', out: 'bali', umum: true }, { slug: 'contoh-jawa', out: 'jawa', umum: true }, { slug: 'contoh-sunda', out: 'sunda', umum: true }, { slug: 'contoh-betawi', out: 'betawi', umum: true }]);
+    .concat([{ slug: 'contoh-bali', out: 'bali', umum: true }, { slug: 'contoh-jawa', out: 'jawa', umum: true }, { slug: 'contoh-sunda', out: 'sunda', umum: true }, { slug: 'contoh-betawi', out: 'betawi', umum: true }, { slug: 'contoh-modern', out: 'modern', umum: true }, { slug: 'contoh-pastel', out: 'pastel', umum: true }]);
   for (const j of jobs) {
     await pg.goto(`http://localhost:${port}/undangan.html?u=${j.slug}`, { waitUntil: 'networkidle0' });
     await pg.evaluate(async umum => {
-      const art = document.querySelector('#cover .art').outerHTML;
+      let art = document.querySelector('#cover .art').outerHTML.replace('class="art mono"', 'class="art mono" style="width:300px!important;font-size:110px"');
       const defs = document.querySelector('body > svg').outerHTML;
+      if (umum) art = art.replace(/<span>[^<]*<\/span>/g, '<span></span>');
       const names = umum ? 'Undangan Pernikahan' : document.querySelector('#cover h1').textContent;
       const date = umum ? '' : (document.querySelector('#hero .date')?.textContent || '');
       document.body.className = '';
-      document.body.innerHTML = `${defs}<div style="width:1200px;height:630px;display:grid;grid-template-columns:520px 1fr;align-items:center;gap:20px;padding:0 70px 0 40px;background:radial-gradient(120% 90% at 30% 30%,var(--d2),var(--d) 70%);color:#fbf3ec">
+      document.body.innerHTML = `${defs}<div style="width:1200px;height:630px;display:grid;grid-template-columns:520px 1fr;align-items:center;gap:20px;padding:0 70px 0 40px;background:radial-gradient(120% 90% at 30% 30%,var(--d2),var(--d) 70%);color:var(--on,#fbf3ec)">
         <div style="width:520px">${art.replace('class="art"', art.startsWith('<img') ? 'style="max-height:540px;max-width:500px;width:auto;height:auto;display:block;margin:0 auto"' : 'style="width:520px;height:auto;display:block"')}</div>
         <div style="text-align:center">${umum ? '' : '<p style="margin:0;font:500 28px Jost,sans-serif;opacity:.85">Undangan pernikahan</p>'}
         <p class="script" style="margin:8px 0;font-size:${umum ? 88 : 116}px;line-height:1.05;color:var(--acc2)">${names}</p>

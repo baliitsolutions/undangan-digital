@@ -1,0 +1,86 @@
+{
+  "tema": "pastel",
+  "catatan": "Semua nama, tanggal, alamat dan rekening di halaman ini adalah data contoh.",
+  "pria": {
+    "panggilan": "Adrian",
+    "nama": "Adrian Saputra, B.A.",
+    "anak": "Putra kedua dari",
+    "ortu": "Bapak Budi Saputra & Ibu Rina Lestari",
+    "foto": ""
+  },
+  "wanita": {
+    "panggilan": "Rania",
+    "nama": "Rania Adisty, M.Sc.",
+    "anak": "Putri pertama dari",
+    "ortu": "Bapak Agus Wijaya & Ibu Dewi Kartika",
+    "foto": ""
+  },
+  "pembuka": "Dengan penuh rasa syukur, kami akan menikah",
+  "kutipan": {
+    "teks": "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu merasa tenteram kepadanya.",
+    "sumber": "QS. Ar-Rum: 21, dapat diganti kata-kata pilihan mempelai"
+  },
+  "salam": "Dengan penuh rasa syukur, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam perayaan pernikahan kami:",
+  "zona": "WIB",
+  "acara": [
+    {
+      "judul": "Akad nikah",
+      "tanggal": "2027-10-16",
+      "mulai": "08:30",
+      "selesai": "10:00",
+      "tempat": "The Glass House",
+      "alamat": "Jl. Senopati No. 88, Jakarta Selatan"
+    },
+    {
+      "judul": "Resepsi",
+      "tanggal": "2027-10-16",
+      "mulai": "11:30",
+      "selesai": "14:30",
+      "tempat": "The Glass House",
+      "alamat": "Jl. Senopati No. 88, Jakarta Selatan"
+    }
+  ],
+  "lokasi": {
+    "nama": "The Glass House",
+    "alamat": "Jl. Senopati No. 88, Jakarta Selatan",
+    "maps": "",
+    "info": "Tersedia parkir valet."
+  },
+  "cerita": [
+    {
+      "judul": "2019, pertama bertemu",
+      "teks": "Kami bertemu di sebuah acara kampus dan langsung akrab."
+    },
+    {
+      "judul": "2022, menjalin hubungan",
+      "teks": "Dari teman diskusi menjadi teman hidup."
+    },
+    {
+      "judul": "2027, lamaran",
+      "teks": "Kedua keluarga bertemu dan merestui langkah kami."
+    }
+  ],
+  "galeri": [],
+  "hadiah": [
+    {
+      "bank": "Bank BCA",
+      "no": "1234567890",
+      "nama": "Adrian Saputra"
+    }
+  ],
+  "penutup": "Kehadiran serta doa restu Bapak/Ibu/Saudara/i adalah kehormatan bagi kami. Terima kasih.",
+  "musik": "",
+  "rsvp": "",
+  "contohUcapan": [
+    {
+      "nama": "Tim kantor",
+      "hadir": "Hadir",
+      "ucapan": "Selamat menempuh hidup baru, semoga bahagia selalu!"
+    },
+    {
+      "nama": "Sahabat kuliah",
+      "hadir": "Ragu",
+      "ucapan": "Lancar sampai hari H ya!"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "tema": "modern",
+  "catatan": "Semua nama, tanggal, alamat dan rekening di halaman ini adalah data contoh.",
+  "pria": {
+    "panggilan": "Kevin",
+    "nama": "Kevin Aldrian, B.B.A.",
+    "anak": "Putra pertama dari",
+    "ortu": "Bapak Hendra Aldrian & Ibu Maria Wulandari",
+    "foto": ""
+  },
+  "wanita": {
+    "panggilan": "Nadya",
+    "nama": "Nadya Safira, S.I.Kom.",
+    "anak": "Putri kedua dari",
+    "ortu": "Bapak Rudi Hartono & Ibu Sinta Dewi",
+    "foto": ""
+  },
+  "pembuka": "Dengan penuh rasa syukur, kami akan menikah",
+  "kutipan": {
+    "teks": "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu merasa tenteram kepadanya.",
+    "sumber": "QS. Ar-Rum: 21, dapat diganti kata-kata pilihan mempelai"
+  },
+  "salam": "Dengan penuh rasa syukur, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam perayaan pernikahan kami:",
+  "zona": "WIB",
+  "acara": [
+    {
+      "judul": "Akad nikah",
+      "tanggal": "2027-10-23",
+      "mulai": "08:30",
+      "selesai": "10:00",
+      "tempat": "The Glass Pavilion",
+      "alamat": "Jl. Kemang Raya No. 42, Jakarta Selatan"
+    },
+    {
+      "judul": "Resepsi",
+      "tanggal": "2027-10-23",
+      "mulai": "11:30",
+      "selesai": "14:30",
+      "tempat": "The Glass Pavilion",
+      "alamat": "Jl. Kemang Raya No. 42, Jakarta Selatan"
+    }
+  ],
+  "lokasi": {
+    "nama": "The Glass Pavilion",
+    "alamat": "Jl. Kemang Raya No. 42, Jakarta Selatan",
+    "maps": "",
+    "info": "Tersedia parkir valet."
+  },
+  "cerita": [
+    {
+      "judul": "2019, pertama bertemu",
+      "teks": "Kami bertemu di sebuah acara kampus dan langsung akrab."
+    },
+    {
+      "judul": "2022, menjalin hubungan",
+      "teks": "Dari teman diskusi menjadi teman hidup."
+    },
+    {
+      "judul": "2027, lamaran",
+      "teks": "Kedua keluarga bertemu dan merestui langkah kami."
+    }
+  ],
+  "galeri": [],
+  "hadiah": [
+    {
+      "bank": "Bank BCA",
+      "no": "1234567890",
+      "nama": "Kevin Aldrian"
+    }
+  ],
+  "penutup": "Kehadiran serta doa restu Bapak/Ibu/Saudara/i adalah kehormatan bagi kami. Terima kasih.",
+  "musik": "",
+  "rsvp": "",
+  "contohUcapan": [
+    {
+      "nama": "Tim kantor",
+      "hadir": "Hadir",
+      "ucapan": "Selamat menempuh hidup baru, semoga bahagia selalu!"
+    },
+    {
+      "nama": "Sahabat kuliah",
+      "hadir": "Ragu",
+      "ucapan": "Lancar sampai hari H ya!"
+    }
+  ]
+}

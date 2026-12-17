@@ -6,17 +6,17 @@
 // Link undangan lama (ruangsakral.id/?u=…, ?d=…, ?id=…, #jawa) tetap dibuka sebagai undangan.
 (function () {
   var q = new URLSearchParams(location.search);
-  if (q.has('u') || q.has('d') || q.has('id') || q.has('to') || /^#(jawa|bali|sunda|betawi)$/.test(location.hash)) {
+  if (q.has('u') || q.has('d') || q.has('id') || q.has('to') || /^#(jawa|bali|sunda|betawi|modern|pastel)$/.test(location.hash)) {
     location.replace('undangan.html' + location.search + location.hash);
   }
 })();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ruang Sakral · Undangan pernikahan digital adat Bali, Jawa, Sunda, dan Betawi</title>
-<meta name="description" content="Undangan pernikahan digital bernuansa adat Bali, Jawa, Sunda, dan Betawi. Isi sendiri dalam hitungan menit, unggah foto prewedding, lalu bagikan lewat WhatsApp dengan nama tamu.">
+<title>Ruang Sakral · Undangan pernikahan digital adat Bali, Jawa, Sunda, Betawi, serta gaya modern</title>
+<meta name="description" content="Undangan pernikahan digital bernuansa adat Bali, Jawa, Sunda, Betawi, serta gaya modern. Isi sendiri dalam hitungan menit, unggah foto prewedding, lalu bagikan lewat WhatsApp dengan nama tamu.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ruang Sakral · Undangan Pernikahan Digital">
-<meta property="og:description" content="Adat Bali, Jawa, Sunda, dan Betawi. Isi sendiri, unggah foto, bagikan lewat WhatsApp dengan nama tamu.">
+<meta property="og:description" content="Adat Bali, Jawa, Sunda, Betawi, juga Modern dan Pastel. Isi sendiri, unggah foto, bagikan lewat WhatsApp dengan nama tamu.">
 <meta property="og:image" content="https://ruangsakral.id/og/jawa.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -83,10 +83,12 @@ section{padding:96px 0}
 .ornament{display:block;width:120px;height:18px;margin:14px auto 0}
 
 /* Tema */
-.themes{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}@media (max-width:980px){.themes{grid-template-columns:1fr 1fr}}
 .theme{position:relative;border-radius:var(--r);overflow:hidden;color:var(--ivory);display:flex;flex-direction:column;text-decoration:none;box-shadow:0 18px 40px #3b241633;background:var(--sogan)}
 .theme.bali{background:linear-gradient(160deg,#5c1726,#2b0d14)}
 .theme.jawa{background:linear-gradient(160deg,#3b2416,#1d120c)}
+.theme.modern{background:linear-gradient(160deg,#1b2c48,#0e1828)}
+.theme.pastel{background:linear-gradient(160deg,#cfae84,#8a6a44)}
 .theme.betawi{background:linear-gradient(160deg,#7a1420,#3a0a10)}
 .theme.sunda{background:linear-gradient(160deg,#1a4a3a,#0e2a21)}
 .theme .pic{aspect-ratio:1200/630;overflow:hidden;border-bottom:1px solid #c59a4655}
@@ -187,13 +189,13 @@ footer .logo{color:var(--ivory)}
     <div>
       <div class="eyebrow">Undangan pernikahan digital</div>
       <h1>Undangan yang <em>berakar</em> pada adat, sampai di genggaman tamu.</h1>
-      <p class="lead">Pilih nuansa Bali, Jawa, Sunda, atau Betawi, unggah foto prewedding, ubah setiap kalimat sesuai keinginan Anda. Begitu disimpan, undangan siap dibagikan lewat WhatsApp dengan nama setiap tamu.</p>
+      <p class="lead">Pilih nuansa adat Bali, Jawa, Sunda, Betawi, atau gaya modern, unggah foto prewedding, ubah setiap kalimat sesuai keinginan Anda. Begitu disimpan, undangan siap dibagikan lewat WhatsApp dengan nama setiap tamu.</p>
       <div class="cta">
         <a class="btn gold" href="#tema">Lihat contoh undangan</a>
         <a class="btn ghost" data-wa href="#harga">Pesan lewat WhatsApp</a>
       </div>
       <div class="trust">
-        <div><b>4</b>tema adat</div>
+        <div><b>6</b>pilihan tema</div>
         <div><b>6</b>pilihan warna</div>
         <div><b>±15 menit</b>sampai siap dibagikan</div>
       </div>
@@ -209,8 +211,8 @@ footer .logo{color:var(--ivory)}
   <div class="wrap">
     <div class="head reveal">
       <div class="eyebrow">Pilih tema</div>
-      <h2>Empat adat, satu rasa khidmat</h2>
-      <p>Setiap tema dirancang dengan ornamen, warna, dan alur yang terasa seperti membuka undangan sungguhan.</p>
+      <h2>Adat atau modern, sama khidmatnya</h2>
+      <p>Empat tema adat Nusantara dan dua tema modern, masing-masing dengan enam pilihan warna.</p>
       <svg class="ornament"><use href="#orn"/></svg>
     </div>
     <div class="themes">
@@ -241,6 +243,20 @@ footer .logo{color:var(--ivory)}
         <p>Merah dan emas, bingkai gigi balang, ornamen kembang kelapa, serta pantun Betawi sebagai pembuka.</p>
         <div class="chips"><span>Gigi balang</span><span>Kembang kelapa</span><span>Pantun</span></div>
         <span class="go">Buka contoh Betawi →</span></div>
+      </a>
+      <a class="theme modern reveal" href="contoh-modern/?to=Bapak%2FIbu%20Tamu" target="_blank" rel="noopener">
+        <div class="pic"><img class="bg" src="og/contoh-modern.jpg" alt="" loading="lazy"></div>
+        <div class="txt"><h3>Modern</h3>
+        <p>Biru navy dan emas, lengkung bergaris halus berhias anggrek dan daun tropis, monogram inisial mempelai.</p>
+        <div class="chips"><span>Monogram</span><span>Anggrek</span><span>Garis emas</span></div>
+        <span class="go">Buka contoh Modern →</span></div>
+      </a>
+      <a class="theme pastel reveal" href="contoh-pastel/?to=Bapak%2FIbu%20Tamu" target="_blank" rel="noopener">
+        <div class="pic"><img class="bg" src="og/contoh-pastel.jpg" alt="" loading="lazy"></div>
+        <div class="txt"><h3>Pastel</h3>
+        <p>Krem lembut dengan sapuan cat air merah muda, kuas emas, dan daun bergaris tipis.</p>
+        <div class="chips"><span>Cat air</span><span>Kuas emas</span><span>Cerah</span></div>
+        <span class="go">Buka contoh Pastel →</span></div>
       </a>
     </div>
     <div class="swatch reveal">Warna bisa diganti:
@@ -297,7 +313,7 @@ footer .logo{color:var(--ivory)}
         <div class="sub">Untuk Anda yang ingin mengatur setiap detail</div>
         <div class="price" id="harga-mandiri">Tanya harga</div>
         <ul>
-          <li>Tema Bali, Jawa, Sunda, atau Betawi, 6 pilihan warna</li>
+          <li>6 tema (Bali, Jawa, Sunda, Betawi, Modern, Pastel), masing-masing 6 warna</li>
           <li>Unggah foto mempelai, galeri, dan latar</li>
           <li>Semua kata-kata bisa diubah</li>
           <li>Tautan pribadi untuk setiap tamu</li>
@@ -338,7 +354,7 @@ footer .logo{color:var(--ivory)}
       <details><summary>Foto seperti apa yang sebaiknya diunggah?</summary><p>Foto potret mempelai (tegak) dan beberapa foto prewedding terbaik. Ukuran berapa pun boleh, karena halaman pembuat akan memotong dan mengecilkannya secara otomatis.</p></details>
       <details><summary>Bagaimana cara mengirim ke tamu?</summary><p>Tempel daftar nama tamu di halaman pembuat. Setiap nama mendapat tautan sendiri dan tombol kirim ke WhatsApp dengan pesan yang sudah tersusun.</p></details>
       <details><summary>Sampai kapan undangan bisa dibuka?</summary><p>Undangan tetap bisa dibuka setelah acara, sehingga bisa disimpan sebagai kenangan.</p></details>
-      <details><summary>Bisakah memakai adat lain?</summary><p>Saat ini tersedia tema Bali, Jawa, Sunda, dan Betawi. Hubungi kami bila Anda menginginkan nuansa lain.</p></details>
+      <details><summary>Bisakah memakai adat lain?</summary><p>Saat ini tersedia tema adat Bali, Jawa, Sunda, Betawi, serta gaya modern, serta tema Modern dan Pastel. Hubungi kami bila Anda menginginkan nuansa lain.</p></details>
     </div>
   </div>
 </section>
@@ -357,7 +373,7 @@ footer .logo{color:var(--ivory)}
 <footer>
   <div class="wrap">
     <a class="logo" href="#"><svg style="color:var(--gold2)"><use href="#mark"/></svg>Ruang Sakral</a>
-    <div>Undangan pernikahan digital adat Bali, Jawa, Sunda, dan Betawi · ruangsakral.id</div>
+    <div>Undangan pernikahan digital adat Bali, Jawa, Sunda, Betawi, serta gaya modern · ruangsakral.id</div>
   </div>
 </footer>
 
