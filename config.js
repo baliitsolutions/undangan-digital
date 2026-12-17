@@ -2,9 +2,13 @@
 window.API = 'https://script.google.com/macros/s/AKfycbzg_BcFDG3vPi0iGpUsvWdHXof_un8yL9QfFDJ0kajljKDLbbgYGBtO5gh74sGvSHoR6g/exec';
 
 // Beranda (index.html): nomor WhatsApp penjual (format 628xxxx, tanpa + atau spasi) dan harga paket.
-// Kosongkan harga untuk menampilkan "Tanya harga".
+// Kosongkan harga untuk menampilkan "Tanya harga". ...Coret = harga normal yang dicoret, ...Ket = keterangan kecil.
 window.WA = '6285238651234';
-window.HARGA = { mandiri: '', admin: '' };
+window.HARGA = {
+  mandiri: 'Rp 175.000', mandiriCoret: 'Rp 250.000', mandiriKet: 'Harga promo per undangan',
+  admin: '', adminCoret: '', adminKet: '',
+  wo: 'Rp 1.250.000', woCoret: 'Rp 1.750.000', woKet: '10 kode, hanya Rp 125.000 per undangan'
+};
 
 // Rekening pembayaran yang tampil di beranda. Kosongkan no untuk menyembunyikan.
 window.REKENING = { bank: 'BCA', no: '6110416448', nama: 'Trianto' };

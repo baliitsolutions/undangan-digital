@@ -127,7 +127,9 @@ section{padding:96px 0}
 /* Harga */
 .pricing{background:var(--night);color:var(--ivory)}
 .pricing .head p{color:#f8f2e8b0}
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:880px;margin:auto}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1120px;margin:auto}
+.price s{display:block;font-size:.5em;opacity:.55;color:#f8f2e8;line-height:1.2}
+.price small{display:block;font:500 .85rem Jost;color:#f8f2e8b0;margin-top:.1em}
 .plan{border-radius:var(--r);padding:36px 32px;background:#2a1a12;border:1px solid #c59a4640;display:flex;flex-direction:column}
 .plan.best{background:linear-gradient(160deg,#3b2416,#24150d);border-color:var(--gold);position:relative}
 .plan.best .badge{position:absolute;top:-13px;left:32px;background:var(--gold);color:var(--night);font-size:.75rem;font-weight:600;padding:.3em .9em;border-radius:99px;letter-spacing:.08em;text-transform:uppercase}
@@ -138,9 +140,9 @@ section{padding:96px 0}
 .plan li{padding:.45em 0 .45em 1.8em;position:relative;border-bottom:1px solid #ffffff12;font-size:.96rem}
 .plan li::before{content:"";position:absolute;left:2px;top:.95em;width:12px;height:7px;border:solid var(--gold2);border-width:0 0 2px 2px;transform:rotate(-45deg)}
 .plan .btn{justify-content:center}
-@media (max-width:760px){.plans{grid-template-columns:1fr}}
+@media (max-width:980px){.plans{grid-template-columns:1fr;max-width:520px}}
 
-.pay{max-width:880px;margin:30px auto 0;border:1px dashed #c59a4680;border-radius:var(--r);padding:22px 26px;display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;justify-content:space-between}
+.pay{max-width:1120px;margin:30px auto 0;border:1px dashed #c59a4680;border-radius:var(--r);padding:22px 26px;display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;justify-content:space-between}
 .pay b{font:600 1.6rem "Cormorant Garamond",serif;color:var(--gold2);letter-spacing:.04em;font-variant-numeric:lining-nums}
 .pay small{display:block;opacity:.7}
 .pay button{font:600 .9rem Jost;padding:.6em 1.2em;border-radius:99px;border:1.5px solid var(--gold);background:none;color:var(--gold2);cursor:pointer}
@@ -308,11 +310,12 @@ footer .logo{color:var(--ivory)}
     <div class="head reveal">
       <div class="eyebrow">Paket</div>
       <h2>Pilih cara yang paling nyaman</h2>
-      <p>Isi sendiri dengan bebas, atau serahkan semuanya kepada kami.</p>
+      <p>Isi sendiri dengan bebas, serahkan kepada kami, atau ambil paket untuk WO dan vendor.</p>
       <svg class="ornament"><use href="#orn"/></svg>
     </div>
     <div class="plans">
-      <div class="plan reveal">
+      <div class="plan best reveal">
+        <span class="badge">Promo</span>
         <h3>Isi Sendiri</h3>
         <div class="sub">Untuk Anda yang ingin mengatur setiap detail</div>
         <div class="price" id="harga-mandiri">Tanya harga</div>
@@ -324,10 +327,9 @@ footer .logo{color:var(--ivory)}
           <li>Konfirmasi hadir dan ucapan tamu</li>
           <li>Bisa disunting sampai 30 hari setelah acara</li>
         </ul>
-        <a class="btn line" style="color:var(--gold2);border-color:var(--gold)" data-wa="Halo Ruang Sakral, saya ingin pesan undangan paket Isi Sendiri." href="#cara">Pesan paket ini</a>
+        <a class="btn gold" data-wa="Halo Ruang Sakral, saya ingin pesan undangan paket Isi Sendiri (promo)." href="#cara">Pesan paket ini</a>
       </div>
-      <div class="plan best reveal">
-        <span class="badge">Paling praktis</span>
+      <div class="plan reveal">
         <h3>Dibuatkan</h3>
         <div class="sub">Kirim data dan foto, kami yang menyusun</div>
         <div class="price" id="harga-admin">Tanya harga</div>
@@ -339,7 +341,21 @@ footer .logo{color:var(--ivory)}
           <li>Revisi sampai Anda puas</li>
           <li>Bantuan menyebar ke daftar tamu</li>
         </ul>
-        <a class="btn gold" data-wa="Halo Ruang Sakral, saya ingin pesan undangan paket Dibuatkan." href="#cara">Pesan paket ini</a>
+        <a class="btn line" style="color:var(--gold2);border-color:var(--gold)" data-wa="Halo Ruang Sakral, saya ingin pesan undangan paket Dibuatkan." href="#cara">Pesan paket ini</a>
+      </div>
+      <div class="plan reveal" id="paket-wo">
+        <h3>WO &amp; Vendor</h3>
+        <div class="sub">Untuk wedding organizer, MUA, fotografer, dan reseller</div>
+        <div class="price" id="harga-wo">Tanya harga</div>
+        <ul>
+          <li>10 kode undangan, satu kode untuk satu pasangan</li>
+          <li>Semua fitur paket Isi Sendiri</li>
+          <li>Bebas dijual lagi ke klien Anda</li>
+          <li>Kode bisa dipakai kapan saja, tidak perlu sekaligus</li>
+          <li>Prioritas bantuan lewat WhatsApp</li>
+          <li>Ambil lagi paket berikutnya dengan harga yang sama</li>
+        </ul>
+        <a class="btn line" style="color:var(--gold2);border-color:var(--gold)" data-wa="Halo Ruang Sakral, saya dari WO/vendor, ingin pesan paket 10 kode undangan." href="#cara">Pesan paket WO</a>
       </div>
     </div>
     <div class="pay reveal" id="pay" hidden>
@@ -359,7 +375,7 @@ footer .logo{color:var(--ivory)}
     <div class="faq reveal">
       <details><summary>Berapa lama undangan bisa jadi?</summary><p>Paket Isi Sendiri bisa langsung dibagikan setelah Anda menyimpan, biasanya sekitar 15 menit. Paket Dibuatkan selesai setelah data dan foto lengkap kami terima.</p></details>
       <details><summary>Apakah bisa diubah setelah disebar?</summary><p>Bisa. Masuk lagi dengan kode yang sama, ubah isinya, lalu simpan. Tautan yang sudah dibagikan tetap sama dan langsung menampilkan isi terbaru. Undangan bisa diedit sampai 30 hari setelah tanggal acara.</p></details>
-      <details><summary>Bisakah satu kode dipakai untuk beberapa pasangan?</summary><p>Tidak. Satu kode untuk satu pasangan: nama panggilan mempelai terkunci setelah pertama kali disimpan. Untuk WO atau vendor yang butuh banyak undangan, hubungi kami untuk paket reseller.</p></details>
+      <details><summary>Bisakah satu kode dipakai untuk beberapa pasangan?</summary><p>Tidak. Satu kode untuk satu pasangan: nama panggilan mempelai terkunci setelah pertama kali disimpan. Untuk WO atau vendor yang butuh banyak undangan, tersedia paket WO &amp; Vendor berisi 10 kode dengan harga lebih hemat.</p></details>
       <details><summary>Foto seperti apa yang sebaiknya diunggah?</summary><p>Foto potret mempelai (tegak) dan beberapa foto prewedding terbaik. Ukuran berapa pun boleh, karena halaman pembuat akan memotong dan mengecilkannya secara otomatis.</p></details>
       <details><summary>Bagaimana cara mengirim ke tamu?</summary><p>Tempel daftar nama tamu di halaman pembuat. Setiap nama mendapat tautan sendiri dan tombol kirim ke WhatsApp dengan pesan yang sudah tersusun.</p></details>
       <details><summary>Sampai kapan undangan bisa dibuka?</summary><p>Undangan tetap bisa dibuka setelah acara, sehingga bisa disimpan sebagai kenangan.</p></details>
@@ -394,8 +410,14 @@ footer .logo{color:var(--ivory)}
 (function () {
   var WA = (window.WA || '').replace(/\D/g, '');
   var H = window.HARGA || {};
-  if (H.mandiri) document.getElementById('harga-mandiri').textContent = H.mandiri;
-  if (H.admin) document.getElementById('harga-admin').textContent = H.admin;
+  var harga = function (id, h, coret, ket) {
+    if (!h) return; var el = document.getElementById(id); el.textContent = h;
+    if (coret) { var s = document.createElement('s'); s.textContent = coret; el.insertBefore(s, el.firstChild); }
+    if (ket) { var k = document.createElement('small'); k.textContent = ket; el.appendChild(k); }
+  };
+  harga('harga-mandiri', H.mandiri, H.mandiriCoret, H.mandiriKet);
+  harga('harga-admin', H.admin, H.adminCoret, H.adminKet);
+  harga('harga-wo', H.wo, H.woCoret, H.woKet);
   var R = window.REKENING || {};
   if (R.no) {
     document.getElementById('pay').hidden = false;
