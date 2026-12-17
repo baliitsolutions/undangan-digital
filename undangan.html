@@ -363,7 +363,8 @@ function render(D) {
   $('open').addEventListener('click', () => { opened = true; $('cover').classList.add('gone'); document.body.classList.remove('locked'); $('music').style.display = 'grid'; play(); });
 
   // hitung mundur
-  if (target) { const tick = () => { let s = Math.max(0, Math.floor((target - Date.now()) / 1000)); $('cdD').textContent = Math.floor(s / 86400); s %= 86400; $('cdH').textContent = Math.floor(s / 3600); s %= 3600; $('cdM').textContent = Math.floor(s / 60); $('cdS').textContent = s % 60; }; tick(); clearInterval(window._cd); window._cd = setInterval(tick, 1000); }
+  clearInterval(window._cd);
+  if (target) { const tick = () => { if (!$('cdD')) return; let s = Math.max(0, Math.floor((target - Date.now()) / 1000)); $('cdD').textContent = Math.floor(s / 86400); s %= 86400; $('cdH').textContent = Math.floor(s / 3600); s %= 3600; $('cdM').textContent = Math.floor(s / 60); $('cdS').textContent = s % 60; }; tick(); clearInterval(window._cd); window._cd = setInterval(tick, 1000); }
 
   // galeri
   const slide = d => { const el = $('gal'), w = el.firstElementChild.getBoundingClientRect().width + 14; el.scrollBy({ left: d * w, behavior: 'smooth' }); };

@@ -124,6 +124,7 @@ details summary{cursor:pointer;font-weight:500;min-height:32px}
 
     <fieldset>
       <legend>Mempelai pria</legend>
+      <p class="hint" id="kunciInfo" style="margin-top:0">Perhatian: nama panggilan kedua mempelai akan terkunci setelah undangan pertama kali disimpan.</p>
       <div class="g">
         <label>Nama panggilan<input data-k="pria.panggilan"></label>
         <label>Nama lengkap dan gelar<input data-k="pria.nama"></label>
@@ -374,6 +375,12 @@ const say = (m, id = 'msg') => { $(id).textContent = m; };
 async function copy(text, m) { try { await navigator.clipboard.writeText(text); say(m); } catch (e) { say('Tidak bisa menyalin otomatis di sini.'); } }
 async function sample(n) { try { const keep = { galeri: D.galeri, pria: { foto: D.pria?.foto }, wanita: { foto: D.wanita?.foto } }; D = await (await fetch('data/contoh-' + n + '.json')).json(); fill(); } catch (e) { say('Contoh tidak dapat dimuat.'); } }
 
+function kunciUI(r) {
+  const t = r.namaTerkunci;
+  document.querySelectorAll('[data-k="pria.panggilan"],[data-k="wanita.panggilan"]').forEach(i => { i.readOnly = !!t; i.title = t ? 'Terkunci' : ''; });
+  $('kunciInfo').textContent = (t ? 'Nama panggilan terkunci: ' + t + '. Hubungi penjual bila ada salah ketik.' : 'Perhatian: nama panggilan kedua mempelai akan terkunci setelah undangan pertama kali disimpan.')
+    + (r.editSampai ? ' Undangan bisa diedit sampai ' + r.editSampai + '.' : '');
+}
 async function masuk() {
   const k = $('kode').value.trim().toUpperCase();
   if (!k) return;
@@ -382,7 +389,7 @@ async function masuk() {
   try {
     const r = await (await fetch(API + '?kode=' + encodeURIComponent(k))).json();
     if (r.error) throw new Error(r.error);
-    kode = k;
+    kode = k; kunciUI(r);
     if (r.data) { D = r.data; savedId = r.id; dirty = false; fill(); say('Undangan Anda dimuat. Silakan lanjut mengedit.', 'kmsg'); }
     else { savedId = ''; say('Kode benar. Silakan mulai mengisi undangan.', 'kmsg'); update(); }
   } catch (err) { say('Kode tidak dapat dipakai: ' + err.message, 'kmsg'); }
@@ -392,7 +399,7 @@ async function simpan() {
   if (!API) { say('Mode demo: link undangan di bawah sudah berisi data (tanpa foto yang diunggah).', 'smsg'); return; }
   if (!kode) { say('Masukkan kode pembelian di bagian paling atas dulu.', 'smsg'); $('kode').focus(); return; }
   $('simpan').disabled = true; say('Menyimpan…', 'smsg');
-  try { const r = await post({ aksi: 'simpan', kode, undangan: noData(clean()) }); savedId = r.id; dirty = false; update(); say('Tersimpan. Link undangan siap dibagikan.', 'smsg'); }
+  try { const r = await post({ aksi: 'simpan', kode, undangan: noData(clean()) }); savedId = r.id; dirty = false; kunciUI(r); update(); say('Tersimpan. Link undangan siap dibagikan.' + (r.editSampai ? ' Bisa diedit sampai ' + r.editSampai + '.' : ''), 'smsg'); }
   catch (err) { say('Gagal menyimpan: ' + err.message, 'smsg'); }
   $('simpan').disabled = false;
 }
