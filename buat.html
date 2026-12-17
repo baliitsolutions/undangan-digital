@@ -30,9 +30,10 @@ button.x{background:transparent;color:#a33;min-height:36px;padding:4px 10px}
 .item{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px}
 .item:first-of-type{border-top:0;margin-top:0;padding-top:0}
 .bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.kathead{margin:6px 0 8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft,#7a6a5a)}.kathead~.kathead{margin-top:16px}
 .tema{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .tema label{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;color:var(--ink);font-size:16px}
-.tema input{width:20px;min-height:20px}
+.tema input{flex:none;width:20px;height:20px;min-height:20px;margin:0}.tema .sw{flex:none}
 .tema label:has(input:checked){border-color:var(--acc);background:#fbf5e8}
 .sw{width:36px;height:36px;border-radius:50%;flex:none}
 .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
@@ -89,14 +90,18 @@ details summary{cursor:pointer;font-weight:500;min-height:32px}
 
     <fieldset>
       <legend>Tema</legend>
+      <p class="kathead">Adat Nusantara</p>
       <div class="tema">
-        <label><input type="radio" name="tema" value="bali" checked><span class="sw" style="background:linear-gradient(135deg,#5c1726 50%,#d4a84b 50%)"></span>Adat Bali</label>
-        <label><input type="radio" name="tema" value="jawa"><span class="sw" style="background:linear-gradient(135deg,#3b2416 50%,#c9a04e 50%)"></span>Adat Jawa</label>
-        <label><input type="radio" name="tema" value="sunda"><span class="sw" style="background:linear-gradient(135deg,#1a4a3a 50%,#c9a24e 50%)"></span>Adat Sunda</label>
-        <label><input type="radio" name="tema" value="betawi"><span class="sw" style="background:linear-gradient(135deg,#7a1420 50%,#d4a84b 50%)"></span>Adat Betawi</label>
-        <label><input type="radio" name="tema" value="lampung"><span class="sw" style="background:linear-gradient(135deg,#6e1219 50%,#d4a84b 50%)"></span>Adat Lampung</label>
-        <label><input type="radio" name="tema" value="minang"><span class="sw" style="background:linear-gradient(135deg,#7a161a 50%,#d4a84b 50%)"></span>Adat Minang</label>
-        <label><input type="radio" name="tema" value="batak"><span class="sw" style="background:linear-gradient(135deg,#741418 50%,#d4a84b 50%)"></span>Adat Batak</label>
+        <label><input type="radio" name="tema" value="bali" checked><span class="sw" style="background:linear-gradient(135deg,#5c1726 50%,#d4a84b 50%)"></span>Bali</label>
+        <label><input type="radio" name="tema" value="jawa"><span class="sw" style="background:linear-gradient(135deg,#3b2416 50%,#c9a04e 50%)"></span>Jawa</label>
+        <label><input type="radio" name="tema" value="sunda"><span class="sw" style="background:linear-gradient(135deg,#1a4a3a 50%,#c9a24e 50%)"></span>Sunda</label>
+        <label><input type="radio" name="tema" value="betawi"><span class="sw" style="background:linear-gradient(135deg,#7a1420 50%,#d4a84b 50%)"></span>Betawi</label>
+        <label><input type="radio" name="tema" value="lampung"><span class="sw" style="background:linear-gradient(135deg,#6e1219 50%,#d4a84b 50%)"></span>Lampung</label>
+        <label><input type="radio" name="tema" value="minang"><span class="sw" style="background:linear-gradient(135deg,#7a161a 50%,#d4a84b 50%)"></span>Minang</label>
+        <label><input type="radio" name="tema" value="batak"><span class="sw" style="background:linear-gradient(135deg,#741418 50%,#d4a84b 50%)"></span>Batak</label>
+      </div>
+      <p class="kathead">Modern</p>
+      <div class="tema">
         <label><input type="radio" name="tema" value="modern"><span class="sw" style="background:linear-gradient(135deg,#1b2c48 50%,#c9a66b 50%)"></span>Modern</label>
         <label><input type="radio" name="tema" value="pastel"><span class="sw" style="background:linear-gradient(135deg,#f4ece6 50%,#b8893f 50%)"></span>Pastel</label>
       </div>

@@ -83,7 +83,12 @@ section{padding:96px 0}
 .ornament{display:block;width:120px;height:18px;margin:14px auto 0}
 
 /* Tema */
-.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}@media (max-width:980px){.themes{grid-template-columns:1fr 1fr}}
+.themes{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}.themes>.theme{flex:0 1 calc((100% - 48px)/3);min-width:0}@media (max-width:980px){.themes>.theme{flex-basis:calc((100% - 24px)/2)}}
+.kat{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:-8px 0 28px}
+.kat button{font:600 15px/1 inherit;font-family:inherit;padding:11px 20px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--gold,#b8893f) 55%,transparent);background:transparent;color:inherit;cursor:pointer}
+.kat button[aria-pressed=true]{background:var(--gold);border-color:transparent;color:var(--night)}
+.kat small{opacity:.7;font-weight:500;margin-left:4px}
+.theme[hidden]{display:none!important}
 .theme{position:relative;border-radius:var(--r);overflow:hidden;color:var(--ivory);display:flex;flex-direction:column;text-decoration:none;box-shadow:0 18px 40px #3b241633;background:var(--sogan)}
 .theme.bali{background:linear-gradient(160deg,#5c1726,#2b0d14)}
 .theme.jawa{background:linear-gradient(160deg,#3b2416,#1d120c)}
@@ -93,8 +98,6 @@ section{padding:96px 0}
 .theme.batak{background:linear-gradient(160deg,#741418,#1c0a0a)}
 .theme.minang{background:linear-gradient(160deg,#7a161a,#300709)}
 .theme.lampung{background:linear-gradient(160deg,#6e1219,#2e0709)}
-@media (min-width:981px){.themes{grid-template-columns:repeat(6,1fr)}.themes>.theme{grid-column:span 2}.themes>.theme:nth-child(3n+1):nth-last-child(2){grid-column:2/span 2}.themes>.theme:last-child:nth-child(3n+1){grid-column:3/span 2}}
-@media (min-width:641px) and (max-width:980px){.themes>.theme:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 12px)}}
 .theme.sunda{background:linear-gradient(160deg,#1a4a3a,#0e2a21)}
 .theme .pic{aspect-ratio:1200/630;overflow:hidden;border-bottom:1px solid #c59a4655}
 .theme img.bg{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
@@ -107,7 +110,7 @@ section{padding:96px 0}
 .theme .go{font-weight:600;color:var(--gold2)}
 .swatch{display:flex;gap:6px;margin-top:22px;justify-content:center;flex-wrap:wrap;align-items:center;color:var(--ink2);font-size:.92rem}
 .swatch i{width:22px;height:22px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 2px #fff,0 0 0 1px #0002}
-@media (max-width:640px){.themes{grid-template-columns:1fr}}
+@media (max-width:640px){.themes>.theme{flex-basis:100%}}
 
 .req{margin:34px auto 0;max-width:1120px;border-radius:var(--r);padding:26px 30px;background:linear-gradient(120deg,#3b2416,#1d120c);color:var(--ivory);display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;justify-content:space-between}
 .req h3{font-size:1.7rem;margin-bottom:.2em}
@@ -230,64 +233,65 @@ footer .logo{color:var(--ivory)}
       <p>Tujuh tema adat Nusantara dan dua tema modern, masing-masing dengan enam pilihan warna.</p>
       <svg class="ornament"><use href="#orn"/></svg>
     </div>
+    <div class="kat reveal" role="group" aria-label="Kategori tema"><button type="button" data-kat="" aria-pressed="true">Semua<small>9</small></button><button type="button" data-kat="adat" aria-pressed="false">Adat Nusantara<small>7</small></button><button type="button" data-kat="modern" aria-pressed="false">Modern<small>2</small></button></div>
     <div class="themes">
-      <a class="theme bali reveal" href="contoh-bali/?to=Bapak%2FIbu%20Tamu" target="_blank" rel="noopener">
+      <a class="theme bali reveal" data-kat="adat" href="contoh-bali/?to=Bapak%2FIbu%20Tamu" target="_blank" rel="noopener">
         <div class="pic"><img class="bg" src="og/contoh-bali.jpg" alt="" loading="lazy"></div>
         <div class="txt"><h3>Bali</h3>
         <p>Merah anggur dan emas, bingkai berhias barong, kori agung dengan penjor dan kamboja, serta salam Om Swastyastu.</p>
         <div class="chips"><span>Kori agung</span><span>Kamboja</span><span>Pawiwahan</span></div>
         <span class="go">Buka contoh Bali →</span></div>
       </a>
-      <a class="theme jawa reveal" href="contoh-jawa/?to=Bapak%2FIbu%20Tamu" target="_blank" rel="noopener">
+      <a class="theme jawa reveal" data-kat="adat" href="contoh-jawa/?to=Bapak%2FIbu%20Tamu" target="_blank" rel="noopener">
         <div class="pic"><img class="bg" src="og/contoh-jawa.jpg" alt="" loading="lazy"></div>
         <div class="txt"><h3>Jawa</h3>
         <p>Cokelat sogan dan emas, gunungan diapit foto kedua mempelai, bingkai ukir dan latar batik yang halus.</p>
         <div class="chips"><span>Gunungan</span><span>Batik</span><span>Foto di sampul</span></div>
         <span class="go">Buka contoh Jawa →</span></div>
       </a>
-      <a class="theme sunda reveal" href="contoh-sunda/?to=Bapak%2FIbu%20Tamu" target="_blank" rel="noopener">
+      <a class="theme sunda reveal" data-kat="adat" href="contoh-sunda/?to=Bapak%2FIbu%20Tamu" target="_blank" rel="noopener">
         <div class="pic"><img class="bg" src="og/contoh-sunda.jpg" alt="" loading="lazy"></div>
         <div class="txt"><h3>Sunda</h3>
         <p>Hijau dan emas, siger dengan kujang bersilang, gapura kayu berhias untaian melati, dan salam Sampurasun.</p>
         <div class="chips"><span>Siger</span><span>Kujang</span><span>Melati</span></div>
         <span class="go">Buka contoh Sunda →</span></div>
       </a>
-      <a class="theme betawi reveal" href="contoh-betawi/?to=Bapak%2FIbu%20Tamu" target="_blank" rel="noopener">
+      <a class="theme betawi reveal" data-kat="adat" href="contoh-betawi/?to=Bapak%2FIbu%20Tamu" target="_blank" rel="noopener">
         <div class="pic"><img class="bg" src="og/contoh-betawi.jpg" alt="" loading="lazy"></div>
         <div class="txt"><h3>Betawi</h3>
         <p>Merah dan emas, bingkai gigi balang, ornamen kembang kelapa, serta pantun Betawi sebagai pembuka.</p>
         <div class="chips"><span>Gigi balang</span><span>Kembang kelapa</span><span>Pantun</span></div>
         <span class="go">Buka contoh Betawi →</span></div>
       </a>
-      <a class="theme lampung reveal" href="contoh-lampung/?to=Bapak%2FIbu%20Tamu" target="_blank" rel="noopener">
+      <a class="theme lampung reveal" data-kat="adat" href="contoh-lampung/?to=Bapak%2FIbu%20Tamu" target="_blank" rel="noopener">
         <div class="pic"><img class="bg" src="og/contoh-lampung.jpg" alt="" loading="lazy"></div>
         <div class="txt"><h3>Lampung</h3>
         <p>Merah tapis dan emas, siger dengan payung dan tombak, bingkai motif tapis, serta salam Tabik pun.</p>
         <div class="chips"><span>Siger</span><span>Tapis</span><span>Payung agung</span></div>
         <span class="go">Buka contoh Lampung →</span></div>
       </a>
-      <a class="theme minang reveal" href="contoh-minang/?to=Bapak%2FIbu%20Tamu" target="_blank" rel="noopener">
+      <a class="theme minang reveal" data-kat="adat" href="contoh-minang/?to=Bapak%2FIbu%20Tamu" target="_blank" rel="noopener">
         <div class="pic"><img class="bg" src="og/contoh-minang.jpg" alt="" loading="lazy"></div>
         <div class="txt"><h3>Minang</h3>
         <p>Merah dan emas, suntiang berlatar rumah gadang, bingkai pucuak rabuang, serta sebutan anak daro dan marapulai.</p>
         <div class="chips"><span>Suntiang</span><span>Rumah gadang</span><span>Carano</span></div>
         <span class="go">Buka contoh Minang →</span></div>
       </a>
-      <a class="theme batak reveal" href="contoh-batak/?to=Bapak%2FIbu%20Tamu" target="_blank" rel="noopener">
+      <a class="theme batak reveal" data-kat="adat" href="contoh-batak/?to=Bapak%2FIbu%20Tamu" target="_blank" rel="noopener">
         <div class="pic"><img class="bg" src="og/contoh-batak.jpg" alt="" loading="lazy"></div>
         <div class="txt"><h3>Batak</h3>
         <p>Merah ulos dan emas, rumah bolon bergaris gorga, kepala kerbau, bingkai motif tenun, serta salam Horas.</p>
         <div class="chips"><span>Rumah bolon</span><span>Gorga</span><span>Ulos</span></div>
         <span class="go">Buka contoh Batak →</span></div>
       </a>
-      <a class="theme modern reveal" href="contoh-modern/?to=Bapak%2FIbu%20Tamu" target="_blank" rel="noopener">
+      <a class="theme modern reveal" data-kat="modern" href="contoh-modern/?to=Bapak%2FIbu%20Tamu" target="_blank" rel="noopener">
         <div class="pic"><img class="bg" src="og/contoh-modern.jpg" alt="" loading="lazy"></div>
         <div class="txt"><h3>Modern</h3>
         <p>Biru navy dan emas, lengkung bergaris halus berhias anggrek dan daun tropis, monogram inisial mempelai.</p>
         <div class="chips"><span>Monogram</span><span>Anggrek</span><span>Garis emas</span></div>
         <span class="go">Buka contoh Modern →</span></div>
       </a>
-      <a class="theme pastel reveal" href="contoh-pastel/?to=Bapak%2FIbu%20Tamu" target="_blank" rel="noopener">
+      <a class="theme pastel reveal" data-kat="modern" href="contoh-pastel/?to=Bapak%2FIbu%20Tamu" target="_blank" rel="noopener">
         <div class="pic"><img class="bg" src="og/contoh-pastel.jpg" alt="" loading="lazy"></div>
         <div class="txt"><h3>Pastel</h3>
         <p>Krem lembut dengan sapuan cat air merah muda, kuas emas, dan daun bergaris tipis.</p>
@@ -481,6 +485,13 @@ footer .logo{color:var(--ivory)}
   }, { threshold: .12 });
   document.querySelectorAll('.reveal').forEach(function (el) { io ? io.observe(el) : el.classList.add('in'); });
 })();
+</script>
+<script>
+document.querySelectorAll('.kat button').forEach(b => b.addEventListener('click', () => {
+  const k = b.dataset.kat;
+  document.querySelectorAll('.kat button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.querySelectorAll('.themes .theme').forEach(c => c.hidden = !!k && c.dataset.kat !== k);
+}));
 </script>
 </body>
 </html>
