@@ -1,0 +1,86 @@
+{
+  "tema": "batak",
+  "catatan": "Semua nama, tanggal, alamat dan rekening di halaman ini adalah data contoh.",
+  "pria": {
+    "panggilan": "Samuel",
+    "nama": "Samuel Maruli Simanjuntak, S.T.",
+    "anak": "Pangoli, putra dari",
+    "ortu": "Bapak H. Simanjuntak & Ibu R. br. Hutapea",
+    "foto": ""
+  },
+  "wanita": {
+    "panggilan": "Grace",
+    "nama": "Grace Martha br. Siahaan, S.Ak.",
+    "anak": "Oroan, putri dari",
+    "ortu": "Bapak M. Siahaan & Ibu L. br. Nababan",
+    "foto": ""
+  },
+  "pembuka": "Horas! Dengan sukacita kami akan menikah",
+  "kutipan": {
+    "teks": "Demikianlah mereka bukan lagi dua, melainkan satu. Karena itu, apa yang telah dipersatukan Allah, tidak boleh diceraikan manusia.",
+    "sumber": "Matius 19:6"
+  },
+  "salam": "Horas! Dengan kasih karunia Tuhan, kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada pemberkatan dan pesta adat (ulaon unjuk) putra-putri kami:",
+  "zona": "WIB",
+  "acara": [
+    {
+      "judul": "Pemberkatan pernikahan",
+      "tanggal": "2027-07-24",
+      "mulai": "08:00",
+      "selesai": "10:00",
+      "tempat": "Gereja HKBP",
+      "alamat": "Cakung, Jakarta Timur"
+    },
+    {
+      "judul": "Pesta adat (ulaon unjuk)",
+      "tanggal": "2027-07-24",
+      "mulai": "10:30",
+      "selesai": "16:00",
+      "tempat": "Sopo Marpingkir HKBP",
+      "alamat": "Sopo Marpingkir HKBP, Cakung, Jakarta Timur"
+    }
+  ],
+  "lokasi": {
+    "nama": "Sopo Marpingkir HKBP",
+    "alamat": "Sopo Marpingkir HKBP, Cakung, Jakarta Timur",
+    "maps": "",
+    "info": "Parkir tersedia di halaman gedung."
+  },
+  "cerita": [
+    {
+      "judul": "2021, pertama bertemu",
+      "teks": "Kami bertemu saat pelayanan naposo bulung di gereja."
+    },
+    {
+      "judul": "2024, menjalin hubungan",
+      "teks": "Dari latihan koor setiap minggu, tumbuh rasa yang ingin kami jaga."
+    },
+    {
+      "judul": "2027, marhusip",
+      "teks": "Kedua keluarga bertemu dalam marhusip dan sepakat melanjutkan ke pesta adat."
+    }
+  ],
+  "galeri": [],
+  "hadiah": [
+    {
+      "bank": "Bank BNI",
+      "no": "0123456789",
+      "nama": "Samuel Maruli Simanjuntak"
+    }
+  ],
+  "penutup": "Merupakan suatu kehormatan dan sukacita bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir memberikan doa restu. Horas! Horas! Horas!",
+  "musik": "",
+  "rsvp": "",
+  "contohUcapan": [
+    {
+      "nama": "Keluarga Tulang",
+      "hadir": "Hadir",
+      "ucapan": "Horas! Selamat menempuh hidup baru, Tuhan memberkati."
+    },
+    {
+      "nama": "Teman naposo",
+      "hadir": "Ragu",
+      "ucapan": "Lancar sampai hari H!"
+    }
+  ]
+}
