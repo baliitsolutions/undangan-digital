@@ -124,7 +124,7 @@ body[data-tema=pastel] #hero{background:linear-gradient(color-mix(in srgb,var(--
 .duo .mini{width:min(22vw,112px,10.5svh);margin:0}
 .duo i{font:italic 400 clamp(26px,7vw,40px)/1 var(--sf,serif);color:var(--acc2)}
 .berdua{width:min(52vw,230px,24svh);aspect-ratio:4/5;margin:4px auto 10px;border-radius:999px 999px 14px 14px;border:2px solid var(--acc);box-shadow:0 0 0 5px color-mix(in srgb,var(--d) 70%,transparent),0 0 0 6.5px color-mix(in srgb,var(--acc) 70%,transparent),0 14px 30px #0006;overflow:hidden;background:var(--d2)}
-.berdua img{width:100%;height:100%;object-fit:cover;display:block}
+.berdua img{width:100%;height:100%;object-fit:cover;display:block}.berdua.kosong{display:grid;place-items:end center;background:linear-gradient(160deg,var(--d2),var(--d))}.berdua.kosong svg{width:86%;opacity:.4}body.terang .berdua.kosong svg{opacity:.3;filter:brightness(.45)}
 #cover.ada-berdua img.art{max-height:min(13svh,20vw);margin-bottom:10px}
 #cover.ada-duo img.art{max-height:min(15svh,22vw);margin-bottom:8px}
 body[data-tema=modern] .trio,body[data-tema=pastel] .trio{max-width:76vw}body[data-tema=modern] .trio .mini,body[data-tema=pastel] .trio .mini{width:min(18vw,110px,11svh)}
@@ -351,7 +351,8 @@ function render(D) {
   $('cover').setAttribute('style', latar);
   const mini = p => `<div class="mini">${url(p.foto) ? `<img src="${url(p.foto)}" alt="Foto ${esc(p.panggilan)}">` : '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sosok"/></svg>'}</div>`;
   const fotoS = D.fotoSampul !== false;
-  const fb = fotoS && url(D.fotoBerdua) ? `<div class="berdua"><img src="${url(D.fotoBerdua)}" alt="Foto ${esc(pr.panggilan)} dan ${esc(wn.panggilan)}"></div>` : '';
+  const adaSendiri = url(pr.foto) || url(wn.foto);
+  const fb = !fotoS ? '' : url(D.fotoBerdua) ? `<div class="berdua"><img src="${url(D.fotoBerdua)}" alt="Foto ${esc(pr.panggilan)} dan ${esc(wn.panggilan)}"></div>` : adaSendiri ? '' : '<div class="berdua kosong"><svg viewBox="0 0 140 100" aria-hidden="true"><use href="#sosok" x="2" y="8" width="76" height="92"/><use href="#sosok" x="62" y="8" width="76" height="92"/></svg></div>';
   $('cover').classList.toggle('ada-berdua', !!fb);
   const trio = fotoS && !fb && ['jawa', 'modern', 'pastel'].includes(tema);
   const duo = fotoS && !fb && !trio ? `<div class="duo">${mini(pr)}<i>&amp;</i>${mini(wn)}</div>` : '';
