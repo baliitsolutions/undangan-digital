@@ -174,6 +174,13 @@ function ujiToken() {
   console.log(r.getResponseCode() === 200 ? 'Token OK. Izin tulis: ' + !!(j.permissions && j.permissions.push) : 'Token ditolak: ' + r.getResponseCode() + ' ' + (j.message || ''));
 }
 
+// Ucapan & RSVP milik satu undangan (terbaru dulu), untuk halaman tamu.html
+function rsvp_(id) {
+  const key = 'ucapan-' + id;
+  return sheet_('Ucapan').getDataRange().getValues().slice(1).filter(r => r[1] === key).reverse().slice(0, 1000)
+    .map(r => ({ waktu: r[0] instanceof Date ? Utilities.formatDate(r[0], Session.getScriptTimeZone(), 'dd/MM/yyyy HH:mm') : String(r[0]), nama: r[2], hadir: r[3], jumlah: Number(r[4]) || 1, ucapan: r[5] }));
+}
+
 function doGet(e) {
   const q = e.parameter || {};
   if (q.id) {
@@ -275,8 +282,8 @@ function doPost(e) {
     try {
       const k = cariKode_(d.kode);
       if (!k) return json_({ error: 'Kode tidak dikenal' });
-      if (!k.scan) return json_({ error: 'Fitur daftar tamu & scan QR belum aktif untuk kode ini. Hubungi penjual untuk mengaktifkan.', nonaktif: true });
-      if (!k.id) return json_({ error: 'Simpan undangan Anda dulu di halaman editor, baru isi daftar tamu.' });
+      if (!k.id) return json_({ error: 'Simpan undangan Anda dulu di halaman editor, baru buka halaman ini.' });
+      if (!k.scan && d.op && d.op !== 'daftar') return json_({ error: 'Fitur daftar tamu & scan QR belum aktif untuk kode ini. Hubungi penjual untuk mengaktifkan.', nonaktif: true });
       const sh = sheetTamu_();
       if (d.op === 'tambah') {
         const v = sh.getDataRange().getValues();
@@ -294,11 +301,11 @@ function doPost(e) {
           break;
         }
       }
-      const list = daftarTamu_(k.id);
+      const list = k.scan ? daftarTamu_(k.id) : [];
       let tema = 'bali', judul = k.nama;
       const uv = sheet_('Undangan').getDataRange().getValues();
       for (let i = 1; i < uv.length; i++) if (uv[i][0] === k.id) { try { const u = JSON.parse(uv[i][2]); tema = u.tema || tema; judul = tampilNama_(u); } catch (e) {} break; }
-      return json_({ ok: true, id: k.id, tema, judul, og: ogAktif_(), pin: pinUntuk_(k), tamu: list, rekap: rekap_(list) });
+      return json_({ ok: true, id: k.id, tema, judul, og: ogAktif_(), scan: !!k.scan, pin: k.scan ? pinUntuk_(k) : '', tamu: list, rekap: rekap_(list), rsvp: rsvp_(k.id) });
     } finally { lock.releaseLock(); }
   }
 

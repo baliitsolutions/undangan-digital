@@ -65,7 +65,7 @@ GitHub Pages gratis untuk repositori publik. Untuk repositori privat perlu paket
 ## Daftar tamu & scan QR
 
 - Aktifkan per kode: isi `ya` di kolom `fitur_scan` (tab Kode). Untuk semua kode: ubah `SCAN_SEMUA = true` di `tools/apps-script.gs` lalu deploy versi baru.
-- Pembeli: `tamu.html` (masuk dengan kode) untuk menambah tamu. Tiap tamu dapat link pribadi `/<tema>/?id=..&to=Nama&g=KODETAMU` yang menampilkan kartu masuk ber-QR.
+- Pembeli: `tamu.html` (masuk dengan kode). Tab RSVP & ucapan terbuka untuk semua kode (rekap hadir/tidak/ragu, CSV). Tab daftar tamu & scan QR hanya bila fitur_scan aktif; di situ pembeli menambah tamu. Tiap tamu dapat link pribadi `/<tema>/?id=..&to=Nama&g=KODETAMU` yang menampilkan kartu masuk ber-QR.
 - Penerima tamu: `scan.html?id=..` dengan PIN (kolom `pin_penerima`, dibuat otomatis). Bisa scan QR, cari nama, dan mencatat tamu tanpa QR.
 - Data ada di tab `Tamu` (kolom hadir_pada dan jumlah_datang).
 - Pustaka: `js/qrcode.min.js` (MIT) dan `js/jsqr.min.js` (Apache-2.0), lisensi di `js/LISENSI.txt`.

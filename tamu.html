@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daftar tamu · Ruang Sakral</title>
+<title>Tamu &amp; RSVP · Ruang Sakral</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
@@ -42,23 +42,59 @@ button:disabled{opacity:.5;cursor:wait}
 .t .bar{grid-column:1/-1;margin-top:2px;gap:8px}.t .bar button,.t .bar a{min-height:36px;padding:4px 14px;font-size:14px}
 .hint{font-size:14px;color:var(--soft);margin:6px 0 0}
 [hidden]{display:none!important}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px;border-bottom:1.5px solid var(--line)}
+.tabs button{background:transparent;color:var(--soft);border-radius:10px 10px 0 0;padding:8px 16px;border-bottom:3px solid transparent;margin-bottom:-1.5px}
+.tabs button[aria-selected=true]{color:var(--d);border-bottom-color:var(--acc);font-weight:600}
+select{font:15px Jost,sans-serif;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fffdfa;color:var(--ink)}
+.r{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fffdfa}
+.r .h{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.r b{font-weight:600}.r small{color:var(--soft)}.r p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.r .st{font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap;background:#f0ebe3;color:var(--soft)}
+.r .st.Hadir{background:#e3f3e9;color:var(--ok)}.r .st.Tidak{background:#f8e5e3;color:#a33}
+.info{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px}
+.info b{color:var(--d)}
 </style>
 </head>
 <body>
 <header>
-  <h1>Daftar tamu &amp; kartu masuk</h1>
-  <p>Masukkan nama tamu, kirim link undangan pribadi berisi QR code, lalu penerima tamu memindai QR saat tamu datang. <a href="buat.html">Kembali ke editor</a></p>
+  <h1>Tamu &amp; RSVP</h1>
+  <p>Lihat konfirmasi kehadiran dan ucapan dari tamu. Dengan fitur scan QR, Anda juga bisa membuat undangan pribadi berisi kartu masuk dan memantau tamu yang datang. <a href="buat.html">Kembali ke editor</a></p>
 </header>
 <main>
   <fieldset id="login">
     <legend>Masuk</legend>
     <label>Kode undangan<input id="kode" autocomplete="off" placeholder="UND-XXXXX" style="text-transform:uppercase"></label>
-    <div class="bar"><button id="masuk" type="button">Buka daftar tamu</button></div>
+    <div class="bar"><button id="masuk" type="button">Buka</button></div>
     <p id="lmsg" class="msg" role="status"></p>
   </fieldset>
 
   <div id="isi" hidden>
     <h2 id="judul" style="font:400 30px Italiana,Georgia,serif;margin:0 0 14px"></h2>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tabR" aria-selected="true">RSVP &amp; ucapan</button>
+      <button type="button" role="tab" id="tabS" aria-selected="false">Daftar tamu &amp; scan QR</button>
+    </div>
+
+    <section id="pRsvp">
+      <div class="stats">
+        <div><b id="rHadir">0</b><span id="rHadirO">akan hadir</span></div>
+        <div><b id="rTidak">0</b><span>tidak bisa hadir</span></div>
+        <div><b id="rRagu">0</b><span>masih ragu</span></div>
+        <div><b id="rTotal">0</b><span>total jawaban</span></div>
+      </div>
+      <fieldset>
+        <legend>Jawaban tamu</legend>
+        <div class="bar" style="margin-top:0"><input id="rcari" type="search" placeholder="Cari nama atau ucapan" style="flex:1 1 220px">
+          <select id="rfil"><option value="">Semua</option><option>Hadir</option><option>Tidak hadir</option><option>Ragu</option></select>
+          <button type="button" class="sec muat">Muat ulang</button><button id="rcsv" type="button" class="sec">Unduh CSV</button></div>
+        <div id="rlist" class="list"></div>
+        <p class="hint">Jawaban masuk dari formulir RSVP di undangan. Angka "orang" adalah jumlah yang tamu tulis sendiri.</p>
+      </fieldset>
+    </section>
+
+    <section id="pScan" hidden>
+    <div id="nonaktif" class="info" hidden></div>
+    <div id="scanIsi">
     <div class="stats">
       <div><b id="sTamu">0</b><span>undangan pribadi</span></div>
       <div><b id="sOrang">0</b><span>orang diundang</span></div>
@@ -84,9 +120,11 @@ button:disabled{opacity:.5;cursor:wait}
 
     <fieldset>
       <legend>Daftar tamu</legend>
-      <div class="bar" style="margin-top:0"><input id="cari" type="search" placeholder="Cari nama atau grup" style="flex:1 1 220px"><button id="muat" type="button" class="sec">Muat ulang</button><button id="csv" type="button" class="sec">Unduh CSV</button></div>
+      <div class="bar" style="margin-top:0"><input id="cari" type="search" placeholder="Cari nama atau grup" style="flex:1 1 220px"><button type="button" class="sec muat">Muat ulang</button><button id="csv" type="button" class="sec">Unduh CSV</button></div>
       <div id="list" class="list"></div>
     </fieldset>
+    </div>
+    </section>
   </div>
 </main>
 <script src="config.js"></script>
@@ -101,10 +139,45 @@ const linkTamu = t => new URL((S.og ? 'u/' + S.id + '/?' : S.tema + '/?id=' + S.
 const linkScan = () => new URL('scan.html?id=' + S.id, base()).href;
 const pesan = t => `Kepada Yth.\n*${t.nama}*\n\nTanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami. Detail acara ada di link berikut:\n\n${linkTamu(t)}\n\nMohon tunjukkan *QR code kartu masuk* di undangan kepada penerima tamu saat tiba di lokasi. Undangan berlaku untuk ${t.jumlah} orang.\n\nTerima kasih.`;
 
+const waAktif = () => { const wa = (window.WA || '').replace(/\D/g, ''); return wa ? `https://wa.me/${wa}?text=${encodeURIComponent('Halo Ruang Sakral, saya ingin mengaktifkan fitur daftar tamu & scan QR untuk kode ' + kode + '.')}` : ''; };
+function tab(scan) {
+  $('tabR').setAttribute('aria-selected', !scan); $('tabS').setAttribute('aria-selected', !!scan);
+  $('pRsvp').hidden = !!scan; $('pScan').hidden = !scan;
+}
+$('tabR').addEventListener('click', () => tab(false));
+$('tabS').addEventListener('click', () => tab(true));
+function rsvp() {
+  const R = S.rsvp || [], n = k => R.filter(x => x.hadir === k);
+  const h = n('Hadir');
+  $('rHadir').textContent = h.length; $('rHadirO').textContent = 'akan hadir · ' + h.reduce((a, x) => a + (x.jumlah || 1), 0) + ' orang';
+  $('rTidak').textContent = n('Tidak hadir').length; $('rRagu').textContent = n('Ragu').length; $('rTotal').textContent = R.length;
+  const q = $('rcari').value.trim().toLowerCase(), f = $('rfil').value;
+  const L = R.filter(x => (!f || x.hadir === f) && (!q || (x.nama + ' ' + x.ucapan).toLowerCase().includes(q)));
+  $('rlist').innerHTML = L.length ? L.map(x => `<div class="r"><div class="h"><div><b>${esc(x.nama)}</b><br><small>${esc(x.waktu)}${x.hadir === 'Hadir' ? ' · ' + x.jumlah + ' orang' : ''}</small></div><span class="st ${esc(String(x.hadir).split(' ')[0])}">${esc(x.hadir)}</span></div>${x.ucapan ? `<p>${esc(x.ucapan)}</p>` : ''}</div>`).join('')
+    : `<p class="hint">${R.length ? 'Tidak ada yang cocok.' : 'Belum ada jawaban RSVP. Jawaban muncul di sini setelah tamu mengisi formulir di undangan.'}</p>`;
+}
+$('rcari').addEventListener('input', rsvp);
+$('rfil').addEventListener('change', rsvp);
+$('rcsv').addEventListener('click', () => {
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const rows = [['Waktu', 'Nama', 'Kehadiran', 'Jumlah', 'Ucapan']].concat((S.rsvp || []).map(x => [x.waktu, x.nama, x.hadir, x.jumlah, x.ucapan]));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(q).join(',')).join('\n')], { type: 'text/csv' }));
+  a.download = 'rsvp-ucapan.csv'; a.click();
+});
+let pertama = true;
 function tampil(r) {
   S = r;
   $('login').hidden = true; $('isi').hidden = false;
-  $('judul').textContent = r.judul || 'Daftar tamu';
+  $('judul').textContent = r.judul || 'Tamu & RSVP';
+  rsvp();
+  $('scanIsi').hidden = !r.scan; $('nonaktif').hidden = !!r.scan;
+  if (!r.scan) {
+    const wa = waAktif();
+    $('nonaktif').innerHTML = `<b>Fitur daftar tamu &amp; scan QR belum aktif untuk kode ini.</b><p class="hint">Dengan fitur ini Anda bisa membuat undangan pribadi per tamu berisi QR kartu masuk, mengirimnya lewat WhatsApp, dan memantau siapa saja yang sudah datang saat acara.</p>${wa ? `<div class="bar"><a class="btn wa" target="_blank" rel="noopener" href="${wa}">Aktifkan lewat WhatsApp</a></div>` : ''}`;
+  }
+  if (pertama) { pertama = false; tab(false); }
+  if (!r.scan) return;
   $('sTamu').textContent = r.rekap.tamu; $('sOrang').textContent = r.rekap.orang;
   $('sHadir').textContent = r.rekap.hadir; $('sOrangHadir').textContent = r.rekap.orangHadir;
   $('pin').textContent = r.pin;
@@ -124,8 +197,8 @@ async function aksi(body, msgEl, okText) {
     const r = await post(Object.assign({ aksi: 'tamu', kode }, body));
     if (r.error) {
       if (msgEl) { msgEl.textContent = r.error; msgEl.className = 'msg err';
-        const wa = (window.WA || '').replace(/\D/g, '');
-        if (r.nonaktif && wa) msgEl.insertAdjacentHTML('beforeend', ` <a href="https://wa.me/${wa}?text=${encodeURIComponent('Halo Ruang Sakral, saya ingin mengaktifkan fitur daftar tamu & scan QR untuk kode ' + kode + '.')}" target="_blank" rel="noopener" style="color:var(--d);font-weight:600">Aktifkan lewat WhatsApp →</a>`);
+        const wa = waAktif();
+        if (r.nonaktif && wa) msgEl.insertAdjacentHTML('beforeend', ` <a href="${wa}" target="_blank" rel="noopener" style="color:var(--d);font-weight:600">Aktifkan lewat WhatsApp →</a>`);
       }
       return false;
     }
@@ -160,7 +233,7 @@ $('list').addEventListener('click', async e => {
   if (b.dataset.a === 'hapus' && confirm('Hapus ' + t.nama + ' dari daftar? Link undangannya tidak bisa dipakai untuk masuk lagi.')) { b.disabled = true; await aksi({ op: 'hapus', kt }); }
 });
 $('cari').addEventListener('input', daftar);
-$('muat').addEventListener('click', () => aksi({ op: 'daftar' }));
+document.querySelectorAll('.muat').forEach(b => b.addEventListener('click', () => aksi({ op: 'daftar' })));
 $('salinScan').addEventListener('click', async () => { await navigator.clipboard.writeText(linkScan() + '\nPIN: ' + S.pin); $('salinScan').textContent = 'Tersalin ✓'; setTimeout(() => $('salinScan').textContent = 'Salin link scan', 1500); });
 $('csv').addEventListener('click', () => {
   const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
