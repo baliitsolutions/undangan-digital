@@ -280,7 +280,7 @@ const UKURAN = { 'pria.foto': [600, 800], 'wanita.foto': [600, 800], fotoBerdua:
 
 $('teks').innerHTML = Object.entries(TEKS).map(([k, [lab, def]]) => `<label>${esc(lab)}${def.length > 60 ? `<textarea data-k="teks.${k}" placeholder="${esc(def)}"></textarea>` : `<input data-k="teks.${k}" placeholder="${esc(def)}">`}</label>`).join('');
 
-let D = {}, kode = '', savedId = '', dirty = false;
+let D = {}, kode = '', savedId = '', savedOg = false, dirty = false;
 const get = (o, k) => k.split('.').reduce((a, b) => a?.[b], o);
 const set = (o, k, v) => { const p = k.split('.'); let a = o; p.slice(0, -1).forEach(x => a = a[x] = a[x] || {}); a[p.at(-1)] = v; };
 
@@ -372,11 +372,11 @@ function state() {
 }
 function update(changed) {
   if (changed) dirty = true;
-  try { localStorage.setItem('draf-undangan', JSON.stringify({ D, kode, savedId })); } catch (e) {}
+  try { localStorage.setItem('draf-undangan', JSON.stringify({ D, kode, savedId, savedOg })); } catch (e) {}
   clearTimeout(t);
   t = setTimeout(async () => {
     $('pv').contentWindow?.postMessage({ preview: D }, '*');
-    link = savedId ? new URL((TM()) + '/?id=' + savedId, base()).href : API ? '' : base() + '?d=' + await encode(noData(clean()));
+    link = savedId ? new URL(savedOg ? 'u/' + savedId + '/' : TM() + '/?id=' + savedId, base()).href : API ? '' : base() + '?d=' + await encode(noData(clean()));
     $('link').textContent = link ? (link.length > 160 ? link.slice(0, 160) + '…' : link) : 'Klik Simpan undangan untuk mendapat link.';
     $('openLink').href = link || '#';
     state(); guests();
@@ -409,7 +409,7 @@ async function masuk() {
     const r = await (await fetch(API + '?kode=' + encodeURIComponent(k))).json();
     if (r.error) throw new Error(r.error);
     kode = k; kunciUI(r);
-    if (r.data) { D = r.data; savedId = r.id; dirty = false; fill(); say('Undangan Anda dimuat. Silakan lanjut mengedit.', 'kmsg'); }
+    if (r.data) { D = r.data; savedId = r.id; savedOg = !!r.og; dirty = false; fill(); say('Undangan Anda dimuat. Silakan lanjut mengedit.', 'kmsg'); }
     else { savedId = ''; say('Kode benar. Silakan mulai mengisi undangan.', 'kmsg'); update(); }
   } catch (err) { say('Kode tidak dapat dipakai: ' + err.message, 'kmsg'); }
   $('masuk').disabled = false;
@@ -418,7 +418,7 @@ async function simpan() {
   if (!API) { say('Mode demo: link undangan di bawah sudah berisi data (tanpa foto yang diunggah).', 'smsg'); return; }
   if (!kode) { say('Masukkan kode pembelian di bagian paling atas dulu.', 'smsg'); $('kode').focus(); return; }
   $('simpan').disabled = true; say('Menyimpan…', 'smsg');
-  try { const r = await post({ aksi: 'simpan', kode, undangan: noData(clean()) }); savedId = r.id; dirty = false; kunciUI(r); update(); say('Tersimpan. Link undangan siap dibagikan.' + (r.editSampai ? ' Bisa diedit sampai ' + r.editSampai + '.' : ''), 'smsg'); }
+  try { const r = await post({ aksi: 'simpan', kode, undangan: noData(clean()) }); savedId = r.id; savedOg = !!r.og; dirty = false; kunciUI(r); update(); say('Tersimpan. Link undangan siap dibagikan.' + (r.editSampai ? ' Bisa diedit sampai ' + r.editSampai + '.' : ''), 'smsg'); }
   catch (err) { say('Gagal menyimpan: ' + err.message, 'smsg'); }
   $('simpan').disabled = false;
 }
@@ -469,7 +469,7 @@ $('demo').hidden = !!API;
 
 let saved = null;
 try { saved = JSON.parse(localStorage.getItem('draf-undangan')); } catch (e) {}
-if (saved?.D) { D = saved.D; kode = saved.kode || ''; savedId = saved.savedId || ''; $('kode').value = kode; fill(); } else sample('bali');
+if (saved?.D) { D = saved.D; kode = saved.kode || ''; savedId = saved.savedId || ''; savedOg = !!saved.savedOg; $('kode').value = kode; fill(); } else sample('bali');
 }
 </script>
 </body>

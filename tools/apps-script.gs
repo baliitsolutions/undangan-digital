@@ -27,6 +27,12 @@
 // - Pembeli mengelola daftar tamu di ruangsakral.id/tamu.html dengan kodenya. Tiap tamu mendapat link pribadi berisi QR.
 // - Penerima tamu membuka halaman scan dengan PIN (kolom pin_penerima, dibuat otomatis). PIN hanya bisa check-in,
 //   tidak bisa mengubah undangan. Data tamu dan jam kedatangan ada di sheet "Tamu".
+//
+// GAMBAR PRATINJAU WHATSAPP (foto mempelai)
+// - Setiap kali undangan disimpan, server menulis halaman kecil ruangsakral.id/u/<id>/ ke GitHub berisi judul dan foto
+//   mempelai, sehingga link yang dibagikan menampilkan foto mereka di WhatsApp.
+// - Perlu token GitHub: Project Settings > Script Properties > tambah GITHUB_TOKEN (fine-grained token, hanya repo
+//   undangan-digital, izin Contents: Read and write). Tanpa token, link tetap jalan dengan gambar tema umum.
 
 const BATAS_FOTO = 40;            // jumlah foto maksimal per kode
 const BATAS_UKURAN = 1.5e6;       // ukuran maksimal per foto (byte), setelah dikompres oleh editor
@@ -35,6 +41,8 @@ const BATAS_HARI = 365;           // masa edit paling lama sekian hari sejak per
 const KOLOM = ['kode', 'id', 'status', 'catatan', 'jumlah_foto', 'dibuat', 'diubah', 'nama_terkunci', 'edit_sampai', 'perpanjang_sampai', 'fitur_scan', 'pin_penerima'];
 const SCAN_SEMUA = false;         // true = fitur daftar tamu & scan QR aktif untuk semua kode
 const BATAS_TAMU = 1500;          // jumlah tamu maksimal per undangan
+const REPO = 'baliitsolutions/undangan-digital';
+const SITUS = 'https://ruangsakral.id';
 const KOLOM_TAMU = ['undangan', 'kode_tamu', 'nama', 'jumlah', 'grup', 'dibuat', 'hadir_pada', 'jumlah_datang', 'catatan'];
 
 function siapkan() {
@@ -117,6 +125,55 @@ function rekap_(list) {
   return { tamu: list.length, orang: undang, hadir: datang.length, orangHadir: datang.reduce((a, t) => a + (t.datang || t.jumlah), 0) };
 }
 
+// ===== Halaman pratinjau WhatsApp per undangan =====
+const ogAktif_ = () => !!PropertiesService.getScriptProperties().getProperty('GITHUB_TOKEN');
+const urlFoto_ = v => /^https:\/\/[^\s"'<>]+$/.test(String(v || '')) ? String(v) : '';
+function htmlOG_(id, u) {
+  const e = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const tema = /^[a-z]+$/.test(u.tema || '') ? u.tema : 'bali';
+  const foto = urlFoto_(u.fotoBerdua) || urlFoto_(u.sampul) || urlFoto_(u.pria && u.pria.foto) || urlFoto_(u.wanita && u.wanita.foto) || urlFoto_((u.galeri || [])[0]);
+  const judul = 'Undangan Pernikahan ' + tampilNama_(u);
+  const a = (u.acara || []).find(x => /^\d{4}-\d{2}-\d{2}$/.test(x && x.tanggal || ''));
+  let ket = 'Dengan hormat, kami mengundang Anda. Buka untuk melihat detail acara.';
+  if (a) { const t = new Date(a.tanggal + 'T12:00:00'); const bln = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    ket = t.getDate() + ' ' + bln[t.getMonth()] + ' ' + t.getFullYear() + (a.tempat ? ' · ' + a.tempat : '') + '. Buka untuk melihat detail acara.'; }
+  const img = foto || SITUS + '/og/' + tema + '.jpg';
+  return '<!DOCTYPE html>\n<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+    '<title>' + e(judul) + '</title><meta name="robots" content="noindex">\n' +
+    '<meta property="og:type" content="website"><meta property="og:site_name" content="Ruang Sakral">\n' +
+    '<meta property="og:title" content="' + e(judul) + '"><meta property="og:description" content="' + e(ket) + '">\n' +
+    '<meta property="og:image" content="' + e(img) + '"><meta name="twitter:card" content="summary_large_image">\n' +
+    '<script>location.replace("/' + tema + '/" + (location.search ? location.search + "&" : "?") + "id=' + id + '" + location.hash)</script>\n' +
+    '</head><body style="font-family:sans-serif;text-align:center;padding:40px"><a href="/' + tema + '/?id=' + id + '">Buka undangan</a></body></html>\n';
+}
+// Menulis u/<id>/index.html ke GitHub bila isinya berubah. Gagal tidak menghentikan penyimpanan.
+function terbitOG_(id, u) {
+  const props = PropertiesService.getScriptProperties(), token = props.getProperty('GITHUB_TOKEN');
+  if (!token) return false;
+  try {
+    const html = htmlOG_(id, u);
+    const hash = Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, html, Utilities.Charset.UTF_8));
+    if (props.getProperty('og_' + id) === hash) return true;
+    const url = 'https://api.github.com/repos/' + REPO + '/contents/u/' + id + '/index.html';
+    const h = { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' };
+    const ada = UrlFetchApp.fetch(url, { headers: h, muteHttpExceptions: true });
+    const body = { message: 'Pratinjau undangan ' + id, content: Utilities.base64Encode(html, Utilities.Charset.UTF_8) };
+    if (ada.getResponseCode() === 200) body.sha = JSON.parse(ada.getContentText()).sha;
+    const r = UrlFetchApp.fetch(url, { method: 'put', headers: h, contentType: 'application/json', payload: JSON.stringify(body), muteHttpExceptions: true });
+    if (r.getResponseCode() < 300) { props.setProperty('og_' + id, hash); return true; }
+    console.warn('Gagal menulis pratinjau: ' + r.getResponseCode() + ' ' + r.getContentText().slice(0, 300));
+  } catch (err) { console.warn('Gagal menulis pratinjau: ' + err); }
+  return false;
+}
+// Jalankan sekali dari editor (pilih ujiToken, klik Run) untuk memeriksa token GitHub.
+function ujiToken() {
+  const token = PropertiesService.getScriptProperties().getProperty('GITHUB_TOKEN');
+  if (!token) { console.log('GITHUB_TOKEN belum diisi di Script Properties.'); return; }
+  const r = UrlFetchApp.fetch('https://api.github.com/repos/' + REPO, { headers: { Authorization: 'Bearer ' + token }, muteHttpExceptions: true });
+  const j = JSON.parse(r.getContentText());
+  console.log(r.getResponseCode() === 200 ? 'Token OK. Izin tulis: ' + !!(j.permissions && j.permissions.push) : 'Token ditolak: ' + r.getResponseCode() + ' ' + (j.message || ''));
+}
+
 function doGet(e) {
   const q = e.parameter || {};
   if (q.id) {
@@ -129,7 +186,7 @@ function doGet(e) {
     const k = cariKode_(q.kode);
     if (!k) return json_({ error: 'Kode tidak dikenal' });
     const h = habis_(k); if (h) return json_({ error: h });
-    const info = { ok: true, namaTerkunci: k.nama, editSampai: k.sampai ? tgl_(k.sampai) : '' };
+    const info = { ok: true, og: ogAktif_(), namaTerkunci: k.nama, editSampai: k.sampai ? tgl_(k.sampai) : '' };
     if (!k.id) return json_(Object.assign(info, { baru: true }));
     const v = sheet_('Undangan').getDataRange().getValues();
     for (let i = 1; i < v.length; i++) if (v[i][0] === k.id) return json_(Object.assign(info, { id: k.id, data: JSON.parse(v[i][2]) }));
@@ -203,9 +260,12 @@ function doPost(e) {
       if (sampai > batas) sampai = batas;
       kode.getRange(k.row, 9).setValue(sampai);
       const v = und.getDataRange().getValues();
-      for (let i = 1; i < v.length; i++) if (v[i][0] === id) { und.getRange(i + 1, 3, 1, 2).setValues([[data, new Date()]]); return json_({ ok: true, id, namaTerkunci: k.nama || tampilNama_(u), editSampai: tgl_(k.manual ? k.sampai : sampai) }); }
-      und.appendRow([id, clip(d.kode, 20), data, new Date()]);
-      return json_({ ok: true, id, namaTerkunci: k.nama || tampilNama_(u), editSampai: tgl_(k.manual ? k.sampai : sampai) });
+      let baris = 0;
+      for (let i = 1; i < v.length; i++) if (v[i][0] === id) { baris = i + 1; break; }
+      if (baris) und.getRange(baris, 3, 1, 2).setValues([[data, new Date()]]);
+      else und.appendRow([id, clip(d.kode, 20), data, new Date()]);
+      const og = terbitOG_(id, u);
+      return json_({ ok: true, id, og, namaTerkunci: k.nama || tampilNama_(u), editSampai: tgl_(k.manual ? k.sampai : sampai) });
     } finally { lock.releaseLock(); }
   }
 
@@ -238,7 +298,7 @@ function doPost(e) {
       let tema = 'bali', judul = k.nama;
       const uv = sheet_('Undangan').getDataRange().getValues();
       for (let i = 1; i < uv.length; i++) if (uv[i][0] === k.id) { try { const u = JSON.parse(uv[i][2]); tema = u.tema || tema; judul = tampilNama_(u); } catch (e) {} break; }
-      return json_({ ok: true, id: k.id, tema, judul, pin: pinUntuk_(k), tamu: list, rekap: rekap_(list) });
+      return json_({ ok: true, id: k.id, tema, judul, og: ogAktif_(), pin: pinUntuk_(k), tamu: list, rekap: rekap_(list) });
     } finally { lock.releaseLock(); }
   }
 

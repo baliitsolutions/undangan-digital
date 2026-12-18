@@ -76,7 +76,7 @@ button:disabled{opacity:.5;cursor:wait}
     <fieldset>
       <legend>Tambah tamu</legend>
       <label>Nama tamu, satu per baris<textarea id="baru" placeholder="Bapak Made Wirawan, 2&#10;Keluarga Ibu Sari, 4&#10;Rina"></textarea></label>
-      <p class="hint">Tambahkan koma dan angka untuk jumlah orang. Tanpa angka berarti 1 orang.</p>
+      <p class="hint">Tambahkan angka di akhir untuk jumlah orang, misalnya "Bapak Made, 2" atau "Bapak Made 2". Tanpa angka berarti 1 orang.</p>
       <label style="margin-top:10px">Grup (boleh dikosongkan)<input id="grup" placeholder="Keluarga, Teman kantor, VIP…"></label>
       <div class="bar"><button id="tambah" type="button">Tambah ke daftar</button></div>
       <p id="tmsg" class="msg" role="status"></p>
@@ -97,7 +97,7 @@ let kode = '', S = null;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const base = () => new URL('.', location.href).href;
 const post = async body => { const r = await fetch(API, { method: 'POST', body: JSON.stringify(body) }); return r.json(); };
-const linkTamu = t => new URL(S.tema + '/?id=' + S.id + '&to=' + encodeURIComponent(t.nama) + '&g=' + t.kt, base()).href;
+const linkTamu = t => new URL((S.og ? 'u/' + S.id + '/?' : S.tema + '/?id=' + S.id + '&') + 'to=' + encodeURIComponent(t.nama) + '&g=' + t.kt, base()).href;
 const linkScan = () => new URL('scan.html?id=' + S.id, base()).href;
 const pesan = t => `Kepada Yth.\n*${t.nama}*\n\nTanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami. Detail acara ada di link berikut:\n\n${linkTamu(t)}\n\nMohon tunjukkan *QR code kartu masuk* di undangan kepada penerima tamu saat tiba di lokasi. Undangan berlaku untuk ${t.jumlah} orang.\n\nTerima kasih.`;
 
@@ -145,7 +145,7 @@ $('kode').addEventListener('keydown', e => { if (e.key === 'Enter') $('masuk').c
 $('tambah').addEventListener('click', async () => {
   const grup = $('grup').value.trim();
   const tamu = $('baru').value.split('\n').map(s => s.trim()).filter(Boolean).map(s => {
-    const m = s.match(/^(.*?)[,;]\s*(\d{1,2})\s*(orang|org)?$/i);
+    const m = s.match(/^(.*?)(?:[,;]\s*|\s+)(\d{1,2})\s*(orang|org)?$/i);
     return m ? { nama: m[1].trim(), jumlah: +m[2], grup } : { nama: s, jumlah: 1, grup };
   });
   if (!tamu.length) return;
