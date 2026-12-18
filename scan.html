@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scan tamu · Ruang Sakral</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f140d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1f140d;--card:#2b1d14;--acc:#d4a84b;--ink:#fbf3ec;--soft:#c9b6a3;--line:#4a3527;--ok:#2fa36a;--warn:#d68a1e;--bad:#c2413a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Jost,system-ui,sans-serif;min-height:100svh}
+header{padding:16px 16px 8px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+header h1{font:400 26px/1.1 Italiana,Georgia,serif;margin:0;color:#ecd18f}
+header small{display:block;color:var(--soft);font-size:13px}
+main{max-width:560px;margin:0 auto;padding:0 16px 40px}
+input{font:16px Jost,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#140d08;color:var(--ink);min-height:48px;width:100%}
+input:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button{font:600 16px Jost,sans-serif;min-height:48px;padding:8px 18px;border-radius:999px;border:0;background:var(--acc);color:#1f140d;cursor:pointer}
+button.sec{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button:disabled{opacity:.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.stats b{display:block;font:600 26px/1.1 Jost,sans-serif;color:#ecd18f}.stats span{font-size:13px;color:var(--soft)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px;background:var(--card);border-radius:999px;padding:4px;border:1px solid var(--line)}
+.tabs button{background:transparent;color:var(--soft);min-height:42px;font-size:15px;padding:4px}
+.tabs button[aria-selected=true]{background:var(--acc);color:#1f140d}
+.cam{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:1}
+.cam video{width:100%;height:100%;object-fit:cover;display:block}
+.cam .frame{position:absolute;inset:16%;border:3px solid #fff9;border-radius:18px;box-shadow:0 0 0 999px #0006}
+.cam .info{position:absolute;inset:auto 0 0;padding:10px;text-align:center;font-size:14px;color:#fff;background:linear-gradient(transparent,#000a)}
+.hasil{position:fixed;inset:auto 12px calc(12px + env(safe-area-inset-bottom));z-index:9;border-radius:20px;padding:18px 18px 16px;color:#fff;box-shadow:0 14px 40px #000a;transform:translateY(140%);transition:transform .25s}
+.hasil.on{transform:none}
+.hasil.baru{background:var(--ok)}.hasil.sudah{background:var(--warn)}.hasil.salah{background:var(--bad)}
+.hasil small{display:block;opacity:.9;font-weight:500}.hasil b{display:block;font:600 24px/1.25 Jost,sans-serif;margin:2px 0}
+.hasil .bar{display:flex;gap:8px;margin-top:10px}.hasil button{background:#fff;color:#1f140d;min-height:42px;font-size:15px}
+.t{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+.t small{display:block;color:var(--soft);font-size:13px}.t .on{color:#6fd39e;font-size:14px;font-weight:600}
+.t button{min-height:40px;font-size:14px;padding:4px 14px}
+.msg{margin:10px 0 0;font-size:15px;color:var(--soft)}.msg.err{color:#ff8f87}
+label{display:grid;gap:6px;font-size:14px;color:var(--soft);margin-bottom:12px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div><h1>Penerima tamu</h1><small id="judul">Ruang Sakral</small></div><button id="keluar" class="sec" type="button" hidden style="min-height:40px;font-size:14px">Keluar</button></header>
+<main>
+  <div id="login" class="card">
+    <label>PIN penerima tamu<input id="pin" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="6 angka"></label>
+    <button id="masuk" type="button" style="width:100%">Masuk</button>
+    <p id="lmsg" class="msg" role="status">PIN ada di halaman daftar tamu milik mempelai.</p>
+  </div>
+
+  <div id="isi" hidden>
+    <div class="stats">
+      <div><b id="sHadir">0</b><span>dari <span id="sTamu">0</span> undangan datang</span></div>
+      <div><b id="sOrang">0</b><span>orang sudah datang</span></div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="tScan">Scan QR</button>
+      <button role="tab" aria-selected="false" data-tab="tCari">Cari nama</button>
+      <button role="tab" aria-selected="false" data-tab="tBaru">Tanpa QR</button>
+    </div>
+    <section id="tScan">
+      <div class="cam"><video id="vid" playsinline muted></video><div class="frame"></div><div class="info" id="cinfo">Mengaktifkan kamera…</div></div>
+      <p class="msg">Arahkan kamera ke QR code di undangan tamu. Kehadiran langsung tercatat.</p>
+    </section>
+    <section id="tCari" hidden class="card">
+      <input id="cari" type="search" placeholder="Ketik nama tamu">
+      <div id="list"></div>
+    </section>
+    <section id="tBaru" hidden class="card">
+      <p class="msg" style="margin-top:0">Untuk tamu yang datang tanpa undangan pribadi atau lupa membawa QR dan namanya tidak ada di daftar.</p>
+      <label>Nama tamu<input id="bNama"></label>
+      <label>Jumlah orang<input id="bJml" type="number" min="1" max="20" value="1"></label>
+      <button id="bSimpan" type="button" style="width:100%">Catat kehadiran</button>
+    </section>
+  </div>
+</main>
+<div id="hasil" class="hasil" role="alert"><small id="hJudul"></small><b id="hNama"></b><small id="hKet"></small><div class="bar"><button id="hTutup" type="button">Lanjut scan</button></div></div>
+
+<script src="config.js"></script>
+<script>
+const API = window.API || '';
+const $ = id => document.getElementById(id);
+const P = new URLSearchParams(location.search);
+const ID = (P.get('id') || '').replace(/[^a-z0-9]/gi, '');
+let PIN = '', S = { tamu: [], rekap: {} }, stream = null, sibuk = false, terakhir = '', terakhirT = 0, det = null, cv = null, tutupT = null;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const post = async body => (await fetch(API, { method: 'POST', body: JSON.stringify(Object.assign({ id: ID, pin: PIN }, body)) })).json();
+
+function rekap(r) {
+  if (!r) return;
+  $('sHadir').textContent = r.hadir; $('sTamu').textContent = r.tamu; $('sOrang').textContent = r.orangHadir;
+}
+async function masuk() {
+  PIN = $('pin').value.trim();
+  if (!ID) { $('lmsg').textContent = 'Link scan tidak lengkap. Minta link baru dari mempelai.'; $('lmsg').className = 'msg err'; return; }
+  if (!PIN) return;
+  $('masuk').disabled = true; $('lmsg').textContent = 'Memeriksa…'; $('lmsg').className = 'msg';
+  try {
+    const r = await post({ aksi: 'penerima' });
+    if (r.error) { $('lmsg').textContent = r.error; $('lmsg').className = 'msg err'; $('masuk').disabled = false; return; }
+    try { localStorage.setItem('pin-' + ID, PIN); } catch (e) {}
+    S = r; rekap(r.rekap); $('judul').textContent = r.judul ? 'Pernikahan ' + r.judul : 'Ruang Sakral';
+    $('login').hidden = true; $('isi').hidden = false; $('keluar').hidden = false;
+    kamera();
+  } catch (e) { $('lmsg').textContent = 'Gagal terhubung. Periksa internet.'; $('lmsg').className = 'msg err'; }
+  $('masuk').disabled = false;
+}
+function tampilHasil(kelas, judul, nama, ket) {
+  const h = $('hasil'); h.className = 'hasil on ' + kelas;
+  $('hJudul').textContent = judul; $('hNama').textContent = nama; $('hKet').textContent = ket;
+  if (navigator.vibrate) navigator.vibrate(kelas === 'baru' ? 120 : [80, 60, 80]);
+  clearTimeout(tutupT); tutupT = setTimeout(tutup, kelas === 'baru' ? 3500 : 6000);
+}
+function tutup() { $('hasil').className = 'hasil'; sibuk = false; }
+async function checkin(body) {
+  sibuk = true;
+  try {
+    const r = await post(Object.assign({ aksi: 'checkin' }, body));
+    if (r.error && !r.status) { tampilHasil('salah', 'Gagal', r.error, ''); return r; }
+    if (r.rekap) rekap(r.rekap);
+    if (r.status === 'baru') tampilHasil('baru', 'Selamat datang', r.tamu.nama, r.tamu.jumlah + ' orang' + (r.tamu.grup ? ' · ' + r.tamu.grup : ''));
+    else if (r.status === 'sudah') tampilHasil('sudah', 'Sudah tercatat hadir', r.tamu.nama, 'Masuk pukul ' + r.tamu.hadir.split(' ')[1] + ' (' + r.tamu.hadir.split(' ')[0] + '). QR ini sudah dipakai.');
+    else tampilHasil('salah', 'Tidak dikenal', r.error || 'QR tidak dikenal', 'Cari nama tamu secara manual atau catat di tab Tanpa QR.');
+    if (r.tamu) { const i = S.tamu.findIndex(t => t.kt === r.tamu.kt); if (i >= 0) S.tamu[i] = r.tamu; else S.tamu.push(r.tamu); daftar(); }
+    return r;
+  } catch (e) { tampilHasil('salah', 'Gagal terhubung', 'Periksa internet', 'Coba scan lagi.'); }
+}
+function baca(teks) {
+  const m = String(teks || '').trim().match(/^RSK-([A-Z0-9]{6,12})$/i);
+  const now = Date.now();
+  if (sibuk || (teks === terakhir && now - terakhirT < 5000)) return;
+  terakhir = teks; terakhirT = now;
+  if (!m) { sibuk = true; tampilHasil('salah', 'Bukan kartu masuk', 'QR ini bukan undangan Ruang Sakral', ''); return; }
+  checkin({ kt: m[1].toUpperCase() });
+}
+async function kamera() {
+  if (stream) return;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 } }, audio: false });
+    $('vid').srcObject = stream; await $('vid').play();
+    $('cinfo').textContent = 'Siap memindai';
+  } catch (e) { $('cinfo').textContent = 'Kamera tidak bisa dibuka. Izinkan akses kamera di browser, atau pakai tab Cari nama.'; return; }
+  if ('BarcodeDetector' in window) { try { if ((await BarcodeDetector.getSupportedFormats()).includes('qr_code')) det = new BarcodeDetector({ formats: ['qr_code'] }); } catch (e) {} }
+  if (!det && !window.jsQR) await new Promise(ok => { const s = document.createElement('script'); s.src = 'js/jsqr.min.js'; s.onload = ok; s.onerror = ok; document.head.appendChild(s); });
+  cv = document.createElement('canvas');
+  loop();
+}
+async function loop() {
+  if (!stream) return;
+  const v = $('vid');
+  if (!sibuk && v.readyState >= 2 && !$('tScan').hidden) {
+    try {
+      if (det) { const c = await det.detect(v); if (c[0]) baca(c[0].rawValue); }
+      else if (window.jsQR) {
+        const w = 480, h = Math.round(w * v.videoHeight / v.videoWidth) || 480;
+        cv.width = w; cv.height = h; const x = cv.getContext('2d', { willReadFrequently: true }); x.drawImage(v, 0, 0, w, h);
+        const c = jsQR(x.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'dontInvert' }); if (c) baca(c.data);
+      }
+    } catch (e) {}
+  }
+  setTimeout(loop, 180);
+}
+function daftar() {
+  const q = $('cari').value.trim().toLowerCase();
+  const L = q ? S.tamu.filter(t => (t.nama + ' ' + t.grup).toLowerCase().includes(q)).slice(0, 50) : [];
+  $('list').innerHTML = q ? (L.length ? L.map(t => `<div class="t"><div>${esc(t.nama)}<small>${t.jumlah} orang${t.grup ? ' · ' + esc(t.grup) : ''}</small></div>${t.hadir ? `<span class="on">Hadir ${esc(t.hadir.split(' ')[1])}</span>` : `<button type="button" data-kt="${esc(t.kt)}">Hadir</button>`}</div>`).join('') : '<p class="msg">Nama tidak ditemukan. Catat lewat tab Tanpa QR.</p>') : '<p class="msg">Ketik sebagian nama tamu.</p>';
+}
+$('list').addEventListener('click', async e => { const b = e.target.closest('button[data-kt]'); if (!b) return; b.disabled = true; await checkin({ kt: b.dataset.kt }); });
+$('cari').addEventListener('input', daftar);
+document.querySelector('.tabs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-tab]'); if (!b) return;
+  document.querySelectorAll('.tabs button').forEach(x => { x.setAttribute('aria-selected', x === b); $(x.dataset.tab).hidden = x !== b; });
+  if (b.dataset.tab === 'tCari') { daftar(); $('cari').focus(); }
+});
+$('bSimpan').addEventListener('click', async () => {
+  const nama = $('bNama').value.trim(); if (!nama) return;
+  $('bSimpan').disabled = true;
+  const r = await checkin({ baru: true, nama, jumlah: $('bJml').value });
+  if (r && r.ok) { $('bNama').value = ''; $('bJml').value = 1; }
+  $('bSimpan').disabled = false;
+});
+$('hTutup').addEventListener('click', tutup);
+$('masuk').addEventListener('click', masuk);
+$('pin').addEventListener('keydown', e => { if (e.key === 'Enter') masuk(); });
+$('keluar').addEventListener('click', () => { try { localStorage.removeItem('pin-' + ID); } catch (e) {} location.reload(); });
+// muat ulang rekap tiap 30 detik (bila ada beberapa penerima tamu)
+setInterval(async () => { if (!PIN || $('isi').hidden) return; try { const r = await post({ aksi: 'penerima' }); if (r.ok) { S.tamu = r.tamu; rekap(r.rekap); if (!$('tCari').hidden) daftar(); } } catch (e) {} }, 30000);
+try { const p = localStorage.getItem('pin-' + ID); if (p) { $('pin').value = p; masuk(); } } catch (e) {}
+</script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daftar tamu · Ruang Sakral</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--d:#3b2416;--acc:#c9a04e;--l:#f6f1ea;--ink:#24150c;--soft:#6b5444;--line:#e2d6c4;--ok:#1f7a4a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--l);color:var(--ink);font:16px/1.5 Jost,system-ui,sans-serif}
+header{background:var(--d);color:#fbf3ec;padding:22px max(4vw,16px)}
+header h1{font:400 clamp(30px,5vw,44px)/1.1 Italiana,Georgia,serif;margin:0;color:#ecd18f}
+header p{margin:6px 0 0;opacity:.85;max-width:70ch}
+header a{color:#ecd18f}
+main{max-width:980px;margin:0 auto;padding:24px max(4vw,16px) 60px}
+fieldset{border:1px solid var(--line);border-radius:16px;background:#fff;padding:18px;margin:0 0 18px}
+legend{font:400 24px Italiana,Georgia,serif;padding:0 6px;color:var(--d)}
+label{display:grid;gap:4px;font-size:14px;font-weight:500;color:var(--soft)}
+input,textarea{font:16px Jost,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fffdfa;color:var(--ink);min-height:44px;width:100%}
+textarea{min-height:130px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button,.btn{font:500 15px Jost,sans-serif;min-height:44px;padding:8px 18px;border-radius:999px;border:0;background:var(--d);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:disabled{opacity:.5;cursor:wait}
+.sec{background:transparent;color:var(--d);border:1.5px solid var(--d)}
+.wa{background:#1f8a4c}
+.x{background:transparent;color:#a33;min-height:36px;padding:4px 10px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.msg{margin:10px 0 0;font-size:15px}.msg.err{color:#a33}.msg.ok{color:var(--ok)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.stats div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stats b{display:block;font:600 28px/1.1 Jost,sans-serif;color:var(--d)}.stats span{font-size:14px;color:var(--soft)}
+.pin{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.pin code{font:600 26px/1 ui-monospace,monospace;letter-spacing:.2em;background:#fbf5e8;border:1.5px dashed var(--acc);border-radius:10px;padding:10px 14px}
+.list{display:grid;gap:10px;margin-top:14px}
+.t{display:grid;grid-template-columns:1fr auto;gap:6px 12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fffdfa}
+.t b{font-weight:600}.t small{color:var(--soft);display:block}
+.t .st{font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;align-self:start;background:#f0ebe3;color:var(--soft);white-space:nowrap}
+.t .st.on{background:#e3f3e9;color:var(--ok)}
+.t .bar{grid-column:1/-1;margin-top:2px;gap:8px}.t .bar button,.t .bar a{min-height:36px;padding:4px 14px;font-size:14px}
+.hint{font-size:14px;color:var(--soft);margin:6px 0 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>Daftar tamu &amp; kartu masuk</h1>
+  <p>Masukkan nama tamu, kirim link undangan pribadi berisi QR code, lalu penerima tamu memindai QR saat tamu datang. <a href="buat.html">Kembali ke editor</a></p>
+</header>
+<main>
+  <fieldset id="login">
+    <legend>Masuk</legend>
+    <label>Kode undangan<input id="kode" autocomplete="off" placeholder="UND-XXXXX" style="text-transform:uppercase"></label>
+    <div class="bar"><button id="masuk" type="button">Buka daftar tamu</button></div>
+    <p id="lmsg" class="msg" role="status"></p>
+  </fieldset>
+
+  <div id="isi" hidden>
+    <h2 id="judul" style="font:400 30px Italiana,Georgia,serif;margin:0 0 14px"></h2>
+    <div class="stats">
+      <div><b id="sTamu">0</b><span>undangan pribadi</span></div>
+      <div><b id="sOrang">0</b><span>orang diundang</span></div>
+      <div><b id="sHadir">0</b><span>undangan sudah datang</span></div>
+      <div><b id="sOrangHadir">0</b><span>orang sudah datang</span></div>
+    </div>
+
+    <fieldset>
+      <legend>Untuk penerima tamu</legend>
+      <div class="pin"><div><small style="color:var(--soft);display:block;margin-bottom:8px">PIN halaman scan</small><code id="pin"></code></div>
+        <div class="bar" style="margin:0"><button id="salinScan" type="button" class="sec">Salin link scan</button><a id="waScan" class="btn wa" target="_blank" rel="noopener">Kirim ke penerima tamu</a></div></div>
+      <p class="hint">Penerima tamu membuka link scan di HP, memasukkan PIN, lalu memindai QR di undangan tamu. PIN hanya bisa mencatat kehadiran, tidak bisa mengubah undangan.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Tambah tamu</legend>
+      <label>Nama tamu, satu per baris<textarea id="baru" placeholder="Bapak Made Wirawan, 2&#10;Keluarga Ibu Sari, 4&#10;Rina"></textarea></label>
+      <p class="hint">Tambahkan koma dan angka untuk jumlah orang. Tanpa angka berarti 1 orang.</p>
+      <label style="margin-top:10px">Grup (boleh dikosongkan)<input id="grup" placeholder="Keluarga, Teman kantor, VIP…"></label>
+      <div class="bar"><button id="tambah" type="button">Tambah ke daftar</button></div>
+      <p id="tmsg" class="msg" role="status"></p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Daftar tamu</legend>
+      <div class="bar" style="margin-top:0"><input id="cari" type="search" placeholder="Cari nama atau grup" style="flex:1 1 220px"><button id="muat" type="button" class="sec">Muat ulang</button><button id="csv" type="button" class="sec">Unduh CSV</button></div>
+      <div id="list" class="list"></div>
+    </fieldset>
+  </div>
+</main>
+<script src="config.js"></script>
+<script>
+const API = window.API || '';
+const $ = id => document.getElementById(id);
+let kode = '', S = null;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const base = () => new URL('.', location.href).href;
+const post = async body => { const r = await fetch(API, { method: 'POST', body: JSON.stringify(body) }); return r.json(); };
+const linkTamu = t => new URL(S.tema + '/?id=' + S.id + '&to=' + encodeURIComponent(t.nama) + '&g=' + t.kt, base()).href;
+const linkScan = () => new URL('scan.html?id=' + S.id, base()).href;
+const pesan = t => `Kepada Yth.\n*${t.nama}*\n\nTanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami. Detail acara ada di link berikut:\n\n${linkTamu(t)}\n\nMohon tunjukkan *QR code kartu masuk* di undangan kepada penerima tamu saat tiba di lokasi. Undangan berlaku untuk ${t.jumlah} orang.\n\nTerima kasih.`;
+
+function tampil(r) {
+  S = r;
+  $('login').hidden = true; $('isi').hidden = false;
+  $('judul').textContent = r.judul || 'Daftar tamu';
+  $('sTamu').textContent = r.rekap.tamu; $('sOrang').textContent = r.rekap.orang;
+  $('sHadir').textContent = r.rekap.hadir; $('sOrangHadir').textContent = r.rekap.orangHadir;
+  $('pin').textContent = r.pin;
+  $('waScan').href = 'https://wa.me/?text=' + encodeURIComponent(`Link scan tamu undangan ${r.judul}:\n${linkScan()}\n\nPIN: ${r.pin}\n\nBuka di HP, izinkan kamera, lalu arahkan ke QR code di undangan tamu.`);
+  daftar();
+}
+function daftar() {
+  const q = $('cari').value.trim().toLowerCase();
+  const L = S.tamu.filter(t => !q || (t.nama + ' ' + t.grup).toLowerCase().includes(q));
+  $('list').innerHTML = L.length ? L.map(t => `<div class="t" data-kt="${esc(t.kt)}"><div><b>${esc(t.nama)}</b><small>${t.jumlah} orang${t.grup ? ' · ' + esc(t.grup) : ''} · kode ${esc(t.kt)}</small></div>
+    <span class="st${t.hadir ? ' on' : ''}">${t.hadir ? 'Hadir ' + esc(t.hadir) + (t.datang && t.datang !== t.jumlah ? ' (' + t.datang + ' org)' : '') : 'Belum datang'}</span>
+    <div class="bar"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(pesan(t))}">WhatsApp</a><button type="button" class="sec" data-a="salin">Salin link</button><a class="btn sec" target="_blank" rel="noopener" href="${esc(linkTamu(t))}">Lihat</a><button type="button" class="x" data-a="hapus">Hapus</button></div></div>`).join('')
+    : `<p class="hint">${S.tamu.length ? 'Tidak ada yang cocok.' : 'Belum ada tamu. Tambahkan di atas.'}</p>`;
+}
+async function aksi(body, msgEl, okText) {
+  try {
+    const r = await post(Object.assign({ aksi: 'tamu', kode }, body));
+    if (r.error) { if (msgEl) { msgEl.textContent = r.error; msgEl.className = 'msg err'; } return false; }
+    tampil(r); if (msgEl && okText) { msgEl.textContent = okText; msgEl.className = 'msg ok'; }
+    return true;
+  } catch (e) { if (msgEl) { msgEl.textContent = 'Gagal terhubung. Periksa internet lalu coba lagi.'; msgEl.className = 'msg err'; } return false; }
+}
+$('masuk').addEventListener('click', async () => {
+  kode = $('kode').value.trim().toUpperCase();
+  if (!kode) return;
+  if (!API) { $('lmsg').textContent = 'Alamat server belum diatur.'; $('lmsg').className = 'msg err'; return; }
+  $('masuk').disabled = true; $('lmsg').textContent = 'Memuat…'; $('lmsg').className = 'msg';
+  if (await aksi({ op: 'daftar' }, $('lmsg'))) try { localStorage.setItem('kode-tamu', kode); } catch (e) {}
+  $('masuk').disabled = false;
+});
+$('kode').addEventListener('keydown', e => { if (e.key === 'Enter') $('masuk').click(); });
+$('tambah').addEventListener('click', async () => {
+  const grup = $('grup').value.trim();
+  const tamu = $('baru').value.split('\n').map(s => s.trim()).filter(Boolean).map(s => {
+    const m = s.match(/^(.*?)[,;]\s*(\d{1,2})\s*(orang|org)?$/i);
+    return m ? { nama: m[1].trim(), jumlah: +m[2], grup } : { nama: s, jumlah: 1, grup };
+  });
+  if (!tamu.length) return;
+  $('tambah').disabled = true; $('tmsg').textContent = 'Menyimpan…'; $('tmsg').className = 'msg';
+  if (await aksi({ op: 'tambah', tamu }, $('tmsg'), tamu.length + ' tamu ditambahkan.')) $('baru').value = '';
+  $('tambah').disabled = false;
+});
+$('list').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const kt = b.closest('.t').dataset.kt, t = S.tamu.find(x => x.kt === kt);
+  if (b.dataset.a === 'salin') { await navigator.clipboard.writeText(linkTamu(t)); b.textContent = 'Tersalin ✓'; setTimeout(() => b.textContent = 'Salin link', 1500); }
+  if (b.dataset.a === 'hapus' && confirm('Hapus ' + t.nama + ' dari daftar? Link undangannya tidak bisa dipakai untuk masuk lagi.')) { b.disabled = true; await aksi({ op: 'hapus', kt }); }
+});
+$('cari').addEventListener('input', daftar);
+$('muat').addEventListener('click', () => aksi({ op: 'daftar' }));
+$('salinScan').addEventListener('click', async () => { await navigator.clipboard.writeText(linkScan() + '\nPIN: ' + S.pin); $('salinScan').textContent = 'Tersalin ✓'; setTimeout(() => $('salinScan').textContent = 'Salin link scan', 1500); });
+$('csv').addEventListener('click', () => {
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const rows = [['Nama', 'Jumlah', 'Grup', 'Kode', 'Hadir', 'Jumlah datang', 'Link']].concat(S.tamu.map(t => [t.nama, t.jumlah, t.grup, t.kt, t.hadir, t.datang || '', linkTamu(t)]));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(q).join(',')).join('\n')], { type: 'text/csv' }));
+  a.download = 'daftar-tamu.csv'; a.click();
+});
+let awal = '';
+try { awal = localStorage.getItem('kode-tamu') || JSON.parse(localStorage.getItem('draf-undangan') || '{}').kode || ''; } catch (e) {}
+const qk = new URLSearchParams(location.search).get('kode');
+if (qk || awal) { $('kode').value = qk || awal; }
+</script>
+</body>
+</html>

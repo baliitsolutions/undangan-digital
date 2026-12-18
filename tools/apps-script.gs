@@ -20,12 +20,22 @@
 // - edit_sampai: diisi otomatis = tanggal acara terakhir + HARI_SETELAH_ACARA, paling lama BATAS_HARI sejak pertama disimpan.
 //   Setelah lewat, kode tidak bisa dipakai mengedit, tetapi link undangan tetap bisa dibuka tamu.
 // - perpanjang_sampai: isi tanggal di sini untuk memperpanjang masa edit seorang pembeli (mengalahkan edit_sampai).
+//
+// MANAJEMEN TAMU & SCAN QR
+// - Kolom fitur_scan di sheet "Kode": isi "ya" untuk mengaktifkan daftar tamu + scan QR bagi kode itu
+//   (atau ubah SCAN_SEMUA menjadi true agar aktif untuk semua kode).
+// - Pembeli mengelola daftar tamu di ruangsakral.id/tamu.html dengan kodenya. Tiap tamu mendapat link pribadi berisi QR.
+// - Penerima tamu membuka halaman scan dengan PIN (kolom pin_penerima, dibuat otomatis). PIN hanya bisa check-in,
+//   tidak bisa mengubah undangan. Data tamu dan jam kedatangan ada di sheet "Tamu".
 
 const BATAS_FOTO = 40;            // jumlah foto maksimal per kode
 const BATAS_UKURAN = 1.5e6;       // ukuran maksimal per foto (byte), setelah dikompres oleh editor
 const HARI_SETELAH_ACARA = 30;    // masa edit berakhir sekian hari setelah tanggal acara terakhir
 const BATAS_HARI = 365;           // masa edit paling lama sekian hari sejak pertama disimpan
-const KOLOM = ['kode', 'id', 'status', 'catatan', 'jumlah_foto', 'dibuat', 'diubah', 'nama_terkunci', 'edit_sampai', 'perpanjang_sampai'];
+const KOLOM = ['kode', 'id', 'status', 'catatan', 'jumlah_foto', 'dibuat', 'diubah', 'nama_terkunci', 'edit_sampai', 'perpanjang_sampai', 'fitur_scan', 'pin_penerima'];
+const SCAN_SEMUA = false;         // true = fitur daftar tamu & scan QR aktif untuk semua kode
+const BATAS_TAMU = 1500;          // jumlah tamu maksimal per undangan
+const KOLOM_TAMU = ['undangan', 'kode_tamu', 'nama', 'jumlah', 'grup', 'dibuat', 'hadir_pada', 'jumlah_datang', 'catatan'];
 
 function siapkan() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -34,6 +44,7 @@ function siapkan() {
   k.getRange(1, 1, 1, KOLOM.length).setValues([KOLOM]);   // menambah kolom baru pada sheet lama
   buat('Undangan', ['id', 'kode', 'data', 'diubah']);
   buat('Ucapan', ['waktu', 'undangan', 'nama', 'hadir', 'jumlah', 'ucapan']);
+  buat('Tamu', KOLOM_TAMU);
   folder_();
 }
 
@@ -57,7 +68,8 @@ function cariKode_(kode) {
       if (String(v[i][2]).toLowerCase() === 'nonaktif') return null;
       const sampai = v[i][9] instanceof Date ? v[i][9] : v[i][8] instanceof Date ? v[i][8] : null;
       return { row: i + 1, id: v[i][1], foto: Number(v[i][4]) || 0, dibuat: v[i][5] instanceof Date ? v[i][5] : null,
-        nama: String(v[i][7] || ''), sampai, manual: v[i][9] instanceof Date };
+        nama: String(v[i][7] || ''), sampai, manual: v[i][9] instanceof Date,
+        scan: SCAN_SEMUA || /^(ya|y|aktif|1|true)$/i.test(String(v[i][10] || '').trim()), pin: String(v[i][11] || '').replace(/^'/, '') };
     }
   }
   return null;
@@ -77,6 +89,34 @@ function idBaru_() {
   return s;
 }
 
+// ===== Tamu =====
+function sheetTamu_() { const ss = SpreadsheetApp.getActiveSpreadsheet(); let sh = ss.getSheetByName('Tamu'); if (!sh) { sh = ss.insertSheet('Tamu'); sh.appendRow(KOLOM_TAMU); } return sh; }
+function kodeTamu_(ada) {
+  const huruf = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  for (;;) { let s = ''; for (let i = 0; i < 8; i++) s += huruf[Math.floor(Math.random() * huruf.length)]; if (!ada.has(s)) { ada.add(s); return s; } }
+}
+const jam_ = d => d instanceof Date ? Utilities.formatDate(d, Session.getScriptTimeZone(), 'dd/MM HH:mm') : '';
+const barisTamu_ = r => ({ kt: r[1], nama: r[2], jumlah: Number(r[3]) || 1, grup: r[4], hadir: jam_(r[6]), datang: Number(r[7]) || 0 });
+function daftarTamu_(id) { return sheetTamu_().getDataRange().getValues().slice(1).filter(r => r[0] === id).map(barisTamu_); }
+function pinUntuk_(k) {
+  if (k.pin) return k.pin;
+  const pin = String(Math.floor(100000 + Math.random() * 900000));
+  sheet_('Kode').getRange(k.row, 12).setValue("'" + pin);
+  return pin;
+}
+// Cari undangan dari id + PIN penerima tamu
+function cariPin_(id, pin) {
+  id = String(id || ''); pin = String(pin || '').trim();
+  if (!id || !pin) return null;
+  const v = sheet_('Kode').getDataRange().getValues();
+  for (let i = 1; i < v.length; i++) if (v[i][1] === id && String(v[i][11]).replace(/^'/, '') === pin && String(v[i][2]).toLowerCase() !== 'nonaktif') return { row: i + 1, id };
+  return null;
+}
+function rekap_(list) {
+  const undang = list.reduce((a, t) => a + t.jumlah, 0), datang = list.filter(t => t.hadir);
+  return { tamu: list.length, orang: undang, hadir: datang.length, orangHadir: datang.reduce((a, t) => a + (t.datang || t.jumlah), 0) };
+}
+
 function doGet(e) {
   const q = e.parameter || {};
   if (q.id) {
@@ -94,6 +134,11 @@ function doGet(e) {
     const v = sheet_('Undangan').getDataRange().getValues();
     for (let i = 1; i < v.length; i++) if (v[i][0] === k.id) return json_(Object.assign(info, { id: k.id, data: JSON.parse(v[i][2]) }));
     return json_(Object.assign(info, { baru: true }));
+  }
+  if (q.tamu && q.u) {
+    // Kartu masuk tamu: hanya nama & jumlah untuk kode tamu ini
+    const r = sheetTamu_().getDataRange().getValues().find(r => r[0] === q.u && r[1] === String(q.tamu).toUpperCase());
+    return json_(r ? { ok: true, nama: r[2], jumlah: Number(r[3]) || 1 } : { error: 'Tamu tidak ditemukan' });
   }
   if (q.undangan) {
     const rows = sheet_('Ucapan').getDataRange().getValues().slice(1)
@@ -164,6 +209,80 @@ function doPost(e) {
     } finally { lock.releaseLock(); }
   }
 
+  if (d.aksi === 'tamu') {
+    // Pembeli mengelola daftar tamu dengan kode pembeliannya
+    const lock = LockService.getScriptLock(); lock.waitLock(20000);
+    try {
+      const k = cariKode_(d.kode);
+      if (!k) return json_({ error: 'Kode tidak dikenal' });
+      if (!k.scan) return json_({ error: 'Fitur daftar tamu & scan QR belum aktif untuk kode ini. Hubungi penjual untuk mengaktifkan.', nonaktif: true });
+      if (!k.id) return json_({ error: 'Simpan undangan Anda dulu di halaman editor, baru isi daftar tamu.' });
+      const sh = sheetTamu_();
+      if (d.op === 'tambah') {
+        const v = sh.getDataRange().getValues();
+        const punya = v.filter(r => r[0] === k.id).length;
+        const baru = (d.tamu || []).map(t => ({ nama: clip(t.nama, 80).trim(), jumlah: Math.max(1, Math.min(20, parseInt(t.jumlah, 10) || 1)), grup: clip(t.grup, 40) })).filter(t => t.nama);
+        if (punya + baru.length > BATAS_TAMU) return json_({ error: 'Batas ' + BATAS_TAMU + ' tamu per undangan.' });
+        const ada = new Set(v.map(r => String(r[1])));
+        const rows = baru.map(t => [k.id, kodeTamu_(ada), t.nama, t.jumlah, t.grup, new Date(), '', '', '']);
+        if (rows.length) sh.getRange(sh.getLastRow() + 1, 1, rows.length, KOLOM_TAMU.length).setValues(rows);
+      } else if (d.op === 'hapus' || d.op === 'ubah') {
+        const v = sh.getDataRange().getValues();
+        for (let i = v.length - 1; i >= 1; i--) if (v[i][0] === k.id && v[i][1] === d.kt) {
+          if (d.op === 'hapus') sh.deleteRow(i + 1);
+          else sh.getRange(i + 1, 3, 1, 3).setValues([[clip(d.nama, 80) || v[i][2], Math.max(1, Math.min(20, parseInt(d.jumlah, 10) || 1)), clip(d.grup, 40)]]);
+          break;
+        }
+      }
+      const list = daftarTamu_(k.id);
+      let tema = 'bali', judul = k.nama;
+      const uv = sheet_('Undangan').getDataRange().getValues();
+      for (let i = 1; i < uv.length; i++) if (uv[i][0] === k.id) { try { const u = JSON.parse(uv[i][2]); tema = u.tema || tema; judul = tampilNama_(u); } catch (e) {} break; }
+      return json_({ ok: true, id: k.id, tema, judul, pin: pinUntuk_(k), tamu: list, rekap: rekap_(list) });
+    } finally { lock.releaseLock(); }
+  }
+
+  if (d.aksi === 'penerima') {
+    // Halaman scan: masuk dengan PIN, lihat daftar & rekap
+    const u = cariPin_(d.id, d.pin);
+    if (!u) return json_({ error: 'PIN salah' });
+    const list = daftarTamu_(u.id);
+    const kv = sheet_('Kode').getRange(u.row, 8).getValue();
+    return json_({ ok: true, judul: String(kv || ''), tamu: list, rekap: rekap_(list) });
+  }
+
+  if (d.aksi === 'checkin') {
+    const lock = LockService.getScriptLock(); lock.waitLock(20000);
+    try {
+      const u = cariPin_(d.id, d.pin);
+      if (!u) return json_({ error: 'PIN salah' });
+      const sh = sheetTamu_();
+      if (d.baru) {
+        // Tamu datang tanpa undangan pribadi: dicatat langsung sebagai hadir
+        const ada = new Set(sh.getDataRange().getValues().map(r => String(r[1])));
+        const n = Math.max(1, Math.min(20, parseInt(d.jumlah, 10) || 1));
+        const row = [u.id, kodeTamu_(ada), clip(d.nama, 80) || 'Tamu', n, 'Datang langsung', new Date(), new Date(), n, 'tanpa undangan pribadi'];
+        sh.appendRow(row);
+        const list = daftarTamu_(u.id);
+        return json_({ ok: true, status: 'baru', tamu: barisTamu_(row), rekap: rekap_(list) });
+      }
+      const kt = String(d.kt || '').toUpperCase().replace(/^RSK-/, '').trim();
+      const v = sh.getDataRange().getValues();
+      for (let i = 1; i < v.length; i++) if (v[i][0] === u.id && v[i][1] === kt) {
+        let status = 'sudah';
+        if (!(v[i][6] instanceof Date)) {
+          status = 'baru';
+          v[i][6] = new Date(); v[i][7] = Math.max(1, Math.min(20, parseInt(d.jumlah, 10) || Number(v[i][3]) || 1));
+          sh.getRange(i + 1, 7, 1, 2).setValues([[v[i][6], v[i][7]]]);
+        }
+        const list = daftarTamu_(u.id);
+        return json_({ ok: true, status, tamu: barisTamu_(v[i]), rekap: rekap_(list) });
+      }
+      const lain = v.some(r => r[1] === kt);
+      return json_({ ok: false, status: lain ? 'lain' : 'tidak', error: lain ? 'QR ini untuk undangan lain.' : 'QR tidak dikenal.' });
+    } finally { lock.releaseLock(); }
+  }
+
   // Ucapan & RSVP dari tamu
   sheet_('Ucapan').appendRow([new Date(), clip(d.undangan, 80), clip(d.nama, 80), clip(d.hadir, 20), clip(d.jumlah, 3), clip(d.ucapan, 1000)]);
   return json_({ ok: true });
@@ -203,9 +322,9 @@ function buatKode_(n) {
     for (let i = 0; i < 5; i++) k += huruf[Math.floor(Math.random() * huruf.length)];
     if (ada.has(k)) continue;
     ada.add(k);
-    baris.push([k, '', 'tersedia', '', 0, '', '', '', '', '']);
+    baris.push([k, '', 'tersedia', '', 0, '', '', '', '', '', SCAN_SEMUA ? 'ya' : '', '']);
   }
-  if (sh.getRange(1, 8).getValue() !== 'nama_terkunci') sh.getRange(1, 1, 1, KOLOM.length).setValues([KOLOM]);
+  if (sh.getRange(1, 11).getValue() !== 'fitur_scan') sh.getRange(1, 1, 1, KOLOM.length).setValues([KOLOM]);
   sh.getRange(sh.getLastRow() + 1, 1, baris.length, KOLOM.length).setValues(baris);
   SpreadsheetApp.getUi().alert(n + ' kode baru ditambahkan dengan status "tersedia".');
 }

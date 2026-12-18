@@ -222,6 +222,11 @@ footer{text-align:center}
 footer .names{font-size:clamp(48px,9vw,80px)}
 
 #music{position:fixed;right:16px;bottom:16px;z-index:40;width:52px;height:52px;padding:0;border-radius:50%;background:var(--acc);box-shadow:0 6px 18px #0005;display:none}
+#qrfab{position:fixed;left:16px;bottom:16px;z-index:40;height:52px;padding:0 16px 0 12px;border-radius:999px;background:var(--acc);color:#24150c;font:600 14px Jost,sans-serif;box-shadow:0 6px 18px #0005;display:none;align-items:center;gap:8px;text-decoration:none}
+#masuk .kartu{text-align:center;background:#fff;color:#24150c;border-radius:20px;padding:22px 20px 18px;max-width:330px;margin:0 auto;box-shadow:0 14px 34px #0003;border:1.5px solid var(--acc)}
+#masuk .kartu b{display:block;font:600 20px/1.3 Jost,sans-serif;margin-top:10px}#masuk .kartu small{display:block;color:#6b5444;font-size:14px}
+#masuk #qr{width:min(64vw,230px);aspect-ratio:1;margin:0 auto;display:grid;place-items:center}#masuk #qr svg{width:100%;height:100%}
+#masuk .kode{font:500 13px/1 ui-monospace,monospace;letter-spacing:.18em;color:#6b5444;margin-top:8px}
 #music.on svg{animation:spin 4s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -393,6 +398,9 @@ function render(D) {
     <div><address><b>${esc(D.lokasi.nama)}</b>${esc(D.lokasi.alamat)}</address>
     ${D.lokasi.info ? `<p style="color:var(--soft)">${esc(D.lokasi.info)}</p>` : ''}
     <a class="btn alt" target="_blank" rel="noopener" href="${url(D.lokasi.maps) || 'https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(D.lokasi.alamat || D.lokasi.nama)}">Buka di Google Maps</a></div></div></div></section>`);
+  const gk = (P.get('g') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+  if (gk && P.get('id')) sec.push(`<section id="masuk" class="light band"><div class="in"><h2>${T('judulMasuk', 'Kartu masuk')}</h2><p class="lead">Tunjukkan QR code ini kepada penerima tamu saat tiba di lokasi acara.</p>
+    <div class="kartu"><div id="qr" role="img" aria-label="QR code kartu masuk"></div><div class="kode">${gk}</div><b id="qnama">${esc(guestName() || 'Tamu undangan')}</b><small id="qjml"></small></div></div></section>`);
   if (D.cerita?.length) sec.push(`<section id="cerita" class="dark band"><div class="in"><h2>${T('judulCerita', 'Kisah kami')}</h2><ol class="story">${D.cerita.map(c => `<li><b>${esc(c.judul)}</b>${esc(c.teks)}</li>`).join('')}</ol></div></section>`);
   const foto = (D.galeri || []).filter(Boolean);
   const tiles = foto.length ? foto.map((f, i) => `<figure>${url(f) ? `<img src="${url(f)}" alt="Foto ${i + 1}" loading="lazy">` : ''}</figure>`)
@@ -420,7 +428,8 @@ function render(D) {
 
   // buka
   if (opened) { $('cover').classList.add('gone'); document.body.classList.remove('locked'); }
-  $('open').addEventListener('click', () => { opened = true; $('cover').classList.add('gone'); document.body.classList.remove('locked'); $('music').style.display = 'grid'; play(); });
+  $('open').addEventListener('click', () => { opened = true; $('cover').classList.add('gone'); document.body.classList.remove('locked'); $('music').style.display = 'grid'; if ($('qrfab')) $('qrfab').style.display = 'inline-flex'; play(); });
+  if ($('masuk')) kartuMasuk(gk);
 
   // hitung mundur
   clearInterval(window._cd);
@@ -457,6 +466,17 @@ function render(D) {
 
   // musik
   musik = D.musik && url(D.musik) ? D.musik : '';
+}
+
+// Kartu masuk tamu: QR berisi kode tamu, dipindai penerima tamu di halaman scan
+function kartuMasuk(gk) {
+  const tulis = () => { const q = qrcode(0, 'M'); q.addData('RSK-' + gk); q.make(); $('qr').innerHTML = q.createSvgTag({ cellSize: 6, margin: 2, scalable: true }); };
+  if (window.qrcode) tulis(); else { const sc = document.createElement('script'); sc.src = new URL('js/qrcode.min.js', document.baseURI).href; sc.onload = tulis; document.head.appendChild(sc); }
+  if (!$('qrfab')) document.body.insertAdjacentHTML('beforeend', '<a id="qrfab" href="#masuk"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="#24150c"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h2v2h-2zm2 2h2v2h-2zm-2 2h2v2h-2zm4 0h2v4h-4v-2h2zm2-4h2v2h-2z"/></svg>QR masuk</a>');
+  if (opened) $('qrfab').style.display = 'inline-flex';
+  if (window.API) fetch(window.API + '?u=' + encodeURIComponent(P.get('id')) + '&tamu=' + gk).then(r => r.json()).then(j => {
+    if (j && j.ok) { $('qnama').textContent = j.nama; $('qjml').textContent = 'Untuk ' + j.jumlah + ' orang'; }
+  }).catch(() => {});
 }
 
 // musik: file lagu jika ada, jika tidak denting lembut
