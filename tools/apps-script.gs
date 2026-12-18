@@ -293,6 +293,7 @@ function doPost(e) {
 // Menu ini tidak perlu Deploy ulang.
 
 const LINK_EDITOR = 'https://ruangsakral.id/buat.html';
+const LINK_TAMU = 'https://ruangsakral.id/tamu.html';
 
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('Undangan')
@@ -301,6 +302,7 @@ function onOpen() {
     .addSeparator()
     .addItem('Ambil kode untuk pembeli baru', 'ambilKode')
     .addItem('Pesan untuk pembeli (baris terpilih)', 'pesanBarisIni')
+    .addItem('Aktifkan scan QR (baris terpilih)', 'aktifkanScan')
     .addToUi();
 }
 
@@ -338,9 +340,11 @@ function ambilKode() {
   if (row < 0) { ui.alert('Stok kode habis. Pakai menu "Buat 20 kode baru" dulu.'); return; }
   const r = ui.prompt('Pembeli baru', 'Nama pembeli (untuk catatan):', ui.ButtonSet.OK_CANCEL);
   if (r.getSelectedButton() !== ui.Button.OK) return;
+  const scan = SCAN_SEMUA || ui.alert('Fitur scan QR', 'Apakah pembeli ini juga membeli fitur daftar tamu & scan QR?', ui.ButtonSet.YES_NO) === ui.Button.YES;
   sh.getRange(row, 3, 1, 2).setValues([['terjual', r.getResponseText() + ' · ' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'dd/MM/yyyy')]]);
+  sh.getRange(row, 11).setValue(scan ? 'ya' : '');
   sh.setActiveRange(sh.getRange(row, 1));
-  tampilkanPesan_(String(v[row - 1][0]));
+  tampilkanPesan_(String(v[row - 1][0]), scan);
 }
 
 // Menampilkan pesan untuk kode di baris yang sedang dipilih (misalnya untuk mengirim ulang).
@@ -349,10 +353,20 @@ function pesanBarisIni() {
   if (sh.getName() !== 'Kode') { SpreadsheetApp.getUi().alert('Buka tab "Kode" lalu klik baris kode yang dimaksud.'); return; }
   const kode = String(sh.getRange(sh.getActiveRange().getRow(), 1).getValue());
   if (!/^UND-/i.test(kode)) { SpreadsheetApp.getUi().alert('Baris yang dipilih tidak berisi kode.'); return; }
-  tampilkanPesan_(kode);
+  tampilkanPesan_(kode, SCAN_SEMUA || /^(ya|y|aktif|1|true)$/i.test(String(sh.getRange(sh.getActiveRange().getRow(), 11).getValue()).trim()));
 }
 
-function tampilkanPesan_(kode) {
+// Mengaktifkan fitur scan untuk kode di baris terpilih (misalnya pembeli menambah fitur belakangan).
+function aktifkanScan() {
+  const sh = SpreadsheetApp.getActiveSheet(), ui = SpreadsheetApp.getUi();
+  if (sh.getName() !== 'Kode') { ui.alert('Buka tab "Kode" lalu klik baris kode yang dimaksud.'); return; }
+  const row = sh.getActiveRange().getRow(), kode = String(sh.getRange(row, 1).getValue());
+  if (!/^UND-/i.test(kode)) { ui.alert('Baris yang dipilih tidak berisi kode.'); return; }
+  sh.getRange(row, 11).setValue('ya');
+  tampilkanPesan_(kode, true);
+}
+
+function tampilkanPesan_(kode, scan) {
   const pesan = 'Terima kasih sudah memesan undangan digital Ruang Sakral 🙏\n\n' +
     'Kode undangan Anda: *' + kode + '*\n\n' +
     'Cara membuat undangan:\n' +
@@ -360,6 +374,10 @@ function tampilkanPesan_(kode) {
     '2. Masukkan kode di atas, klik Masuk\n' +
     '3. Pilih tema, unggah foto, isi data dan kata-kata\n' +
     '4. Klik Simpan undangan, lalu bagikan link ke tamu lewat tombol WhatsApp\n\n' +
+    (scan ? 'Fitur daftar tamu & scan QR sudah aktif:\n' +
+      '5. Setelah undangan disimpan, buka ' + LINK_TAMU + ' dengan kode yang sama\n' +
+      '6. Masukkan nama tamu, lalu kirim link pribadi tiap tamu (berisi QR kartu masuk) lewat tombol WhatsApp\n' +
+      '7. Di hari acara, kirim link scan + PIN ke penerima tamu untuk memindai QR tamu\n\n' : '') +
     'Kode ini juga dipakai jika ingin mengubah undangan nanti. Simpan baik-baik ya.\n\n' +
     'Catatan: nama panggilan mempelai terkunci setelah pertama kali disimpan, dan undangan bisa diedit sampai ' + HARI_SETELAH_ACARA + ' hari setelah acara. Link undangan tetap aktif untuk tamu.';
   const html = HtmlService.createHtmlOutput(
