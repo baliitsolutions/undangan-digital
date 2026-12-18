@@ -158,6 +158,10 @@ section{padding:96px 0}
 .plan li{padding:.45em 0 .45em 1.8em;position:relative;border-bottom:1px solid #ffffff12;font-size:.96rem}
 .plan li::before{content:"";position:absolute;left:2px;top:.95em;width:12px;height:7px;border:solid var(--gold2);border-width:0 0 2px 2px;transform:rotate(-45deg)}
 .plan .btn{justify-content:center}
+.addon{max-width:1120px;margin:24px auto 0;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;border-radius:var(--r);padding:26px 30px;background:#2a1a12;border:1px dashed var(--gold)}
+.addon .ai svg{width:54px;height:54px;fill:var(--gold2)}.addon small{color:var(--gold2);letter-spacing:.08em;text-transform:uppercase;font-size:.75rem}
+.addon h3{font-size:1.6rem;margin:.1em 0 .3em}.addon p{margin:0;opacity:.8;font-size:.95rem;max-width:62ch}.addon .ap{display:grid;gap:12px;justify-items:center;text-align:center}.addon .btn{justify-content:center}
+@media(max-width:760px){.addon{grid-template-columns:1fr;text-align:left}.addon .ap{justify-items:stretch}}
 @media (max-width:980px){.plans{grid-template-columns:1fr;max-width:520px}}
 
 .pay{max-width:1120px;margin:30px auto 0;border:1px dashed #c59a4680;border-radius:var(--r);padding:22px 26px;display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;justify-content:space-between}
@@ -448,6 +452,12 @@ footer .logo{color:var(--ivory)}
         <a class="btn line" style="color:var(--gold2);border-color:var(--gold)" data-wa="Halo Ruang Sakral, saya dari WO/vendor, ingin pesan paket 10 kode undangan." href="#cara">Pesan paket WO</a>
       </div>
     </div>
+    <div class="addon reveal" id="tambahan">
+      <div class="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h2v2h-2zm2 2h2v2h-2zm-2 2h2v2h-2zm4 0h2v4h-4v-2h2zm2-4h2v2h-2z"/></svg></div>
+      <div class="at"><small>Tambahan untuk semua paket</small><h3>Daftar tamu &amp; scan QR</h3>
+        <p>Setiap tamu mendapat kartu masuk ber-QR di undangannya. Penerima tamu cukup memindai dengan kamera HP: kehadiran, jam datang, dan jumlah orang tercatat otomatis, dan QR yang sama tidak bisa dipakai dua kali.</p></div>
+      <div class="ap"><div class="price" id="harga-scan">Tanya harga</div><a class="btn gold" data-wa="Halo Ruang Sakral, saya ingin menambahkan fitur daftar tamu &amp; scan QR." href="#cara">Tambahkan</a></div>
+    </div>
     <div class="pay reveal" id="pay" hidden>
       <div><small>Pembayaran melalui transfer</small><span id="payBank"></span> <b id="payNo"></b><small id="payNama"></small></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" id="payCopy">Salin nomor rekening</button><a class="btn gold" data-wa="Halo Ruang Sakral, saya sudah transfer untuk pemesanan undangan. Berikut bukti transfernya." href="#cara" style="padding:.6em 1.2em;font-size:.9rem">Kirim bukti transfer</a></div>
@@ -465,6 +475,7 @@ footer .logo{color:var(--ivory)}
     <div class="faq reveal">
       <details><summary>Berapa lama undangan bisa jadi?</summary><p>Paket Isi Sendiri bisa langsung dibagikan setelah Anda menyimpan, biasanya sekitar 15 menit. Paket Dibuatkan selesai setelah data dan foto lengkap kami terima.</p></details>
       <details><summary>Apakah bisa diubah setelah disebar?</summary><p>Bisa. Masuk lagi dengan kode yang sama, ubah isinya, lalu simpan. Tautan yang sudah dibagikan tetap sama dan langsung menampilkan isi terbaru. Undangan bisa diedit sampai 30 hari setelah tanggal acara.</p></details>
+      <details><summary>Bagaimana cara kerja scan QR tamu?</summary><p>Fitur tambahan ini bisa diambil untuk paket apa saja. Setelah undangan disimpan, Anda memasukkan daftar nama tamu, lalu setiap tamu mendapat link undangan pribadi berisi kartu masuk ber-QR. Di hari acara, penerima tamu membuka halaman scan di HP dengan PIN, lalu memindai QR tamu. Kehadiran dan jam datang tercatat otomatis, dan bisa juga mencari nama atau mencatat tamu tanpa QR.</p></details>
       <details><summary>Bisakah satu kode dipakai untuk beberapa pasangan?</summary><p>Tidak. Satu kode untuk satu pasangan: nama panggilan mempelai terkunci setelah pertama kali disimpan. Untuk WO atau vendor yang butuh banyak undangan, tersedia paket WO &amp; Vendor berisi 10 kode dengan harga lebih hemat.</p></details>
       <details><summary>Foto seperti apa yang sebaiknya diunggah?</summary><p>Foto potret mempelai (tegak) dan beberapa foto prewedding terbaik. Ukuran berapa pun boleh, karena halaman pembuat akan memotong dan mengecilkannya secara otomatis.</p></details>
       <details><summary>Bagaimana cara mengirim ke tamu?</summary><p>Tempel daftar nama tamu di halaman pembuat. Setiap nama mendapat tautan sendiri dan tombol kirim ke WhatsApp dengan pesan yang sudah tersusun.</p></details>
@@ -508,6 +519,7 @@ footer .logo{color:var(--ivory)}
   harga('harga-mandiri', H.mandiri, H.mandiriCoret, H.mandiriKet);
   harga('harga-admin', H.admin, H.adminCoret, H.adminKet);
   harga('harga-wo', H.wo, H.woCoret, H.woKet);
+  harga('harga-scan', H.scan, H.scanCoret, H.scanKet);
   var R = window.REKENING || {};
   if (R.no) {
     document.getElementById('pay').hidden = false;

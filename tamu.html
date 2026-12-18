@@ -122,7 +122,13 @@ function daftar() {
 async function aksi(body, msgEl, okText) {
   try {
     const r = await post(Object.assign({ aksi: 'tamu', kode }, body));
-    if (r.error) { if (msgEl) { msgEl.textContent = r.error; msgEl.className = 'msg err'; } return false; }
+    if (r.error) {
+      if (msgEl) { msgEl.textContent = r.error; msgEl.className = 'msg err';
+        const wa = (window.WA || '').replace(/\D/g, '');
+        if (r.nonaktif && wa) msgEl.insertAdjacentHTML('beforeend', ` <a href="https://wa.me/${wa}?text=${encodeURIComponent('Halo Ruang Sakral, saya ingin mengaktifkan fitur daftar tamu & scan QR untuk kode ' + kode + '.')}" target="_blank" rel="noopener" style="color:var(--d);font-weight:600">Aktifkan lewat WhatsApp →</a>`);
+      }
+      return false;
+    }
     tampil(r); if (msgEl && okText) { msgEl.textContent = okText; msgEl.className = 'msg ok'; }
     return true;
   } catch (e) { if (msgEl) { msgEl.textContent = 'Gagal terhubung. Periksa internet lalu coba lagi.'; msgEl.className = 'msg err'; } return false; }
