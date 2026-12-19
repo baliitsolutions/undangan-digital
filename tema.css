@@ -1,0 +1,63 @@
+/* Gaya halaman landing tema (/undangan-pernikahan-*). Warna aksen per tema: --a1, --a2. */
+:root{--ink:#2a1a12;--ink2:#5b4636;--ivory:#f8f2e8;--sand:#efe3d0;--gold:#c59a46;--gold2:#e6c57f;--night:#1d120c;--r:18px;--a1:#3b2416;--a2:#1d120c}
+*{box-sizing:border-box}
+body{margin:0;font:400 17px/1.7 Jost,system-ui,sans-serif;color:var(--ink);background:var(--ivory)}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+h2{font-size:clamp(2rem,4vw,2.7rem);margin-bottom:.6em}
+h3{font-size:1.5rem;margin-bottom:.3em}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+.narrow{max-width:760px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.7em 1.4em;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--gold);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--night);border-color:transparent}
+.btn.line{color:var(--gold2)}
+.btn.sm{min-height:40px;padding:.45em 1.1em;font-size:.92rem}
+.eyebrow{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold2);font-weight:600;margin:14px 0 10px}
+.top{background:var(--night);color:var(--ivory)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0}
+.top nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.top nav a:not(.btn){text-decoration:none;opacity:.85}
+.top nav a:not(.btn):hover{opacity:1}
+.logo{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.6rem;font-weight:600;text-decoration:none;color:var(--gold2)}
+.hero{background:linear-gradient(160deg,var(--a1),var(--a2));color:var(--ivory);padding:40px 0 56px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.crumb{font-size:.88rem;opacity:.8}
+.crumb a{text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.hero h1{font-size:clamp(2.4rem,5.4vw,3.8rem)}
+.lead{font-size:1.1rem;opacity:.92;margin:.8em 0 1em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid #e6c57f66;border-radius:999px;padding:.2em .8em;font-size:.88rem;color:var(--gold2)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.from{margin:16px 0 0;font-size:.95rem;opacity:.85}
+.shot{border-radius:var(--r);overflow:hidden;box-shadow:0 24px 50px #0006;border:1px solid #e6c57f55}
+.sec{padding:56px 0}
+.sec.alt{background:var(--sand)}
+.sec p{color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:#fff;border-radius:var(--r);padding:22px 24px;box-shadow:0 10px 26px #3b24161a}
+.card p{margin:0}
+.price .rp{font-family:"Cormorant Garamond",Georgia,serif;font-size:2rem;font-weight:600;color:var(--ink);margin:.1em 0 .3em}
+.note{margin-top:18px}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
+.steps li{counter-increment:s;background:#fff;border-radius:var(--r);padding:22px 24px}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--night);font-weight:600;margin-bottom:10px}
+.steps p{margin:0}
+.faq details{border-bottom:1px solid #c59a4655;padding:14px 0}
+.faq summary{cursor:pointer;font-weight:600}
+.faq p{margin:.6em 0 0}
+.others{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.others a{display:inline-block;padding:.5em 1em;border-radius:999px;background:#fff;text-decoration:none;color:var(--ink);box-shadow:0 4px 12px #3b241614}
+.others a:hover{background:var(--gold2)}
+.closing{background:var(--night);color:var(--ivory);padding:56px 0;text-align:center}
+.closing .cta{justify-content:center}
+footer{background:#120b07;color:#f8f2e8aa;padding:32px 0;font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}

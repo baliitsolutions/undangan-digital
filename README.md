@@ -13,6 +13,7 @@ Satu template, dua tema adat: **Bali** (merah anggur dan emas, gapura terbelah, 
 | `config.js` | Alamat server Google Apps Script |
 | `tools/apps-script.gs` | Server gratis: kode pembelian, simpan undangan, foto ke Google Drive, ucapan & RSVP |
 | `tools/terbitkan.js`, `tools/og.js` | Membuat halaman per pasangan dan gambar thumbnail (per pesanan admin) |
+| `tools/halaman-tema.js`, `tema.css` | Halaman tema untuk Google (`/undangan-pernikahan-adat-bali/` dan seterusnya) dan `sitemap.xml`. Jalankan ulang `node tools/halaman-tema.js` setelah mengubah harga di `config.js` |
 
 ## Dua cara jual
 
