@@ -55,6 +55,33 @@ h3{font-size:1.5rem;margin-bottom:.3em}
 .closing .cta{justify-content:center}
 footer{background:#120b07;color:#f8f2e8aa;padding:32px 0;font-size:.9rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+/* Artikel */
+.artikel{padding:32px 0 56px}
+.artikel .crumb{color:var(--ink2)}
+.artikel h1,.h1-gelap{font-size:clamp(2.2rem,5vw,3.2rem);margin:.3em 0 .2em}
+.meta{color:var(--ink2);font-size:.92rem;margin:0 0 1.6em}
+.isi{font-size:1.06rem}
+.isi h2{font-size:clamp(1.7rem,3.4vw,2.2rem);margin:1.6em 0 .5em}
+.isi h3{font-size:1.4rem;margin:1.3em 0 .4em}
+.isi p,.isi li{color:var(--ink2)}
+.isi ul,.isi ol{padding-left:1.3em}
+.isi li{margin:.3em 0}
+.isi a{color:#8a5a1a}
+.isi blockquote{margin:1.2em 0;padding:18px 22px;background:#fff;border-radius:14px;box-shadow:0 6px 18px #3b24161a;color:var(--ink);white-space:pre-line;font-size:1rem;line-height:1.75}
+.isi .ajak{margin:2em 0;padding:22px 24px;border-radius:var(--r);background:linear-gradient(160deg,#3b2416,#1d120c);color:var(--ivory)}
+.isi .ajak p{color:var(--ivory);margin:0 0 12px}
+.isi .ajak a.btn{color:var(--night)}
+.isi table{width:100%;border-collapse:collapse;margin:1em 0;font-size:.98rem}
+.isi th,.isi td{border-bottom:1px solid #c59a4655;padding:8px 10px;text-align:left;vertical-align:top}
+.isi .tabel{overflow-x:auto}
+.terkait{margin-top:40px}
+.terkait h2{font-size:1.8rem}
+.daftar{padding-left:1.2em}
+.daftar li{margin:.4em 0}
+.list-artikel{display:grid;gap:16px;margin-top:24px}
+.list-artikel .card{text-decoration:none;display:block}
+.list-artikel h2{font-size:1.7rem;margin:0 0 .3em}
+.list-artikel small{color:var(--ink2)}
 @media (max-width:860px){
   .hero-grid{grid-template-columns:1fr}
   .grid{grid-template-columns:1fr}

@@ -156,7 +156,7 @@ function halaman(t) {
 <style>:root{--a1:${t.warna[0]};--a2:${t.warna[1]}}</style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="logo" href="/">Ruang Sakral</a><nav aria-label="Menu"><a href="/#tema">Semua tema</a><a href="/#harga">Harga</a><a class="btn gold sm" href="${esc(waLink(pesanWA))}" target="_blank" rel="noopener">Pesan</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/">Ruang Sakral</a><nav aria-label="Menu"><a href="/#tema">Semua tema</a><a href="/artikel/">Artikel</a><a href="/#harga">Harga</a><a class="btn gold sm" href="${esc(waLink(pesanWA))}" target="_blank" rel="noopener">Pesan</a></nav></div></header>
 
 <main>
 <section class="hero">
@@ -246,10 +246,4 @@ for (const t of TEMA) {
   console.log(`${SITUS}/${slugOf(t)}/`);
 }
 
-// Sitemap: beranda, halaman tema, dan contoh undangan.
-const hari = new Date().toISOString().slice(0, 10);
-const urls = [`${SITUS}/`, ...TEMA.map(t => `${SITUS}/${slugOf(t)}/`), ...TEMA.map(t => `${SITUS}/contoh-${t.id}/`)];
-fs.writeFileSync(path.join(root, 'sitemap.xml'),
-  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  urls.map(u => `  <url><loc>${u}</loc><lastmod>${hari}</lastmod></url>`).join('\n') + '\n</urlset>\n');
-console.log(`sitemap.xml: ${urls.length} URL`);
+require('./sitemap')();

@@ -14,6 +14,8 @@ Satu template, dua tema adat: **Bali** (merah anggur dan emas, gapura terbelah, 
 | `tools/apps-script.gs` | Server gratis: kode pembelian, simpan undangan, foto ke Google Drive, ucapan & RSVP |
 | `tools/terbitkan.js`, `tools/og.js` | Membuat halaman per pasangan dan gambar thumbnail (per pesanan admin) |
 | `tools/halaman-tema.js`, `tema.css` | Halaman tema untuk Google (`/undangan-pernikahan-adat-bali/` dan seterusnya) dan `sitemap.xml`. Jalankan ulang `node tools/halaman-tema.js` setelah mengubah harga di `config.js` |
+| `artikel-src/*.html`, `tools/artikel.js` | Artikel blog di `/artikel/`. Tulis artikel baru di `artikel-src/<slug>.html` (baris pertama metadata JSON, lihat contoh), lalu jalankan `node tools/artikel.js` |
+| `tools/sitemap.js` | Menulis `sitemap.xml` dari folder yang ada (dipanggil otomatis oleh dua script di atas) |
 
 ## Dua cara jual
 
