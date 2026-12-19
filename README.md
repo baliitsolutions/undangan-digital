@@ -46,6 +46,10 @@ WhatsApp membaca tag Open Graph dari halaman per pasangan yang dibuat `tools/ter
 Link buatan pembeli (`/bali/?id=...` atau `/jawa/?id=...`) memakai thumbnail tema umum, karena WhatsApp tidak menjalankan JavaScript dan GitHub Pages tidak bisa membuat halaman per pembeli secara otomatis. Thumbnail berisi foto pembeli butuh hosting dengan server (misalnya Cloudflare Pages atau Vercel) saat pindah ke domain sendiri.
 WhatsApp menyimpan cache thumbnail. Jika gambar diganti, tambahkan sesuatu di link (misalnya `&v=2`) agar dibaca ulang.
 
+## Tautan "Dibuat dengan Ruang Sakral"
+
+Setiap undangan menampilkan tautan kecil ke ruangsakral.id di bagian paling bawah (dilacak sebagai `utm_source=undangan`). Untuk menyembunyikannya, misalnya bagi paket WO, tambahkan `"sembunyikanKredit": true` di data undangan.
+
 ## Nama tamu
 
 Tambahkan `&to=Nama%20Tamu` di akhir link (atau `?to=` bila belum ada parameter lain). Halaman `buat.html` membuatnya otomatis.

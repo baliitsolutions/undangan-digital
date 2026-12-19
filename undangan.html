@@ -221,6 +221,9 @@ textarea{min-height:96px;resize:vertical}
 .card button{margin-top:14px;min-height:44px;padding:8px 18px;font-size:15px}
 footer{text-align:center}
 footer .names{font-size:clamp(48px,9vw,80px)}
+footer .kredit{margin:28px 0 0;font:500 13px/1.4 Jost,sans-serif;letter-spacing:.08em;opacity:.6}
+footer .kredit a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
+footer .kredit a:hover{opacity:1}
 
 #music{position:fixed;right:16px;bottom:16px;z-index:40;width:52px;height:52px;padding:0;border-radius:50%;background:var(--acc);box-shadow:0 6px 18px #0005;display:none}
 #qrfab{position:fixed;left:16px;bottom:16px;z-index:40;height:52px;padding:0 16px 0 12px;border-radius:999px;background:var(--acc);color:#24150c;font:600 14px Jost,sans-serif;box-shadow:0 6px 18px #0005;display:none;align-items:center;gap:8px;text-decoration:none}
@@ -424,7 +427,7 @@ function render(D) {
     <div class="gifts" id="gifts">${D.hadiah.map((h, i) => `<div class="card"><div class="bank">${esc(h.bank)}</div><div class="chip"></div><div class="no">${esc(h.no)}</div><div>a.n. ${esc(h.nama)}</div><button type="button" data-i="${i}">Salin nomor</button></div>`).join('')}</div>
     <p class="ok" id="copied" role="status" style="color:var(--dt,var(--d));text-align:center;margin-top:14px"></p></div></section>`);
   sec.push(`<footer class="dark band">${{ jawa: '<img class="sayap" src="img/jawa/sayap.webp" alt="" style="width:min(56vw,260px)">', sunda: '<img class="siger" src="img/sunda/siger-atas.webp" alt="" style="width:min(24vw,96px)">', modern: '', pastel: '', betawi: '<img class="sulur" src="img/betawi/sulur.webp" alt="" style="width:min(50vw,220px)">', lampung: '<img class="sigerl" src="img/lampung/siger-kecil.webp" alt="" style="width:min(34vw,140px)">', minang: '<img class="sigerl" src="img/minang/suntiang.webp" alt="" style="width:min(34vw,140px)">', batak: '<img class="mahkota" src="img/batak/kerbau.webp" alt="" style="width:min(48vw,210px)">', hindu: '<img class="lambang" src="img/hindu/lambang.webp" alt="">', islam: '<img class="lambang lebar" src="img/islam/lambang.webp" alt="">', katolik: '<img class="lambang" src="img/katolik/lambang.webp" alt="">', kristen: '<img class="lambang" src="img/kristen/lambang.webp" alt="" style="width:min(18vw,70px)">', khonghucu: '<img class="lambang" src="img/khonghucu/lambang.webp" alt="">', buddha: '<img class="lambang lebar" src="img/buddha/lambang.webp" alt="">' }[tema] ?? '<img class="barong" src="img/bali/barong.webp" alt="" style="width:min(56vw,260px)">'}<p class="lead" style="margin-top:0">${esc(D.penutup || 'Merupakan suatu kebahagiaan bagi kami apabila Anda berkenan hadir. Atas kehadiran dan doa restunya, kami ucapkan terima kasih.')}</p>
-    <p class="names script">${dua}</p></footer>`);
+    <p class="names script">${dua}</p>${D.sembunyikanKredit ? '' : '<p class="kredit"><a href="https://ruangsakral.id/?utm_source=undangan&amp;utm_medium=kredit" target="_blank" rel="noopener">Dibuat dengan Ruang Sakral</a></p>'}</footer>`);
   $('main').innerHTML = sec.join('');
 
   // buka
