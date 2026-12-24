@@ -87,6 +87,8 @@ const TEMA = [
     konteks: 'Tema paling ringan dan cerah: krem lembut dengan sapuan cat air merah muda, goresan kuas emas, dan daun bergaris tipis. Cocok untuk pernikahan intim, garden party, atau resepsi siang hari.' },
 ];
 
+const NON_MUSLIM = ['kristen', 'katolik', 'hindu', 'buddha', 'khonghucu'];
+const HUB_SLUG = 'undangan-pernikahan-non-muslim';
 const slugOf = t => `undangan-pernikahan-${t.kat === 'adat' ? 'adat-' : ''}${t.id}`;
 const frasa = t => KAT[t.kat].judul(t.nama); // "adat Bali" / "Islam" / "tema Modern"
 
@@ -221,7 +223,7 @@ function halaman(t) {
 <section class="sec alt">
   <div class="wrap">
     <h2>Tema lainnya</h2>
-    <ul class="others">${lain.map(x => `<li><a href="/${slugOf(x)}/">Undangan ${esc(frasa(x))}</a></li>`).join('')}</ul>
+    <ul class="others">${NON_MUSLIM.includes(t.id) ? `<li><a href="/${HUB_SLUG}/">Semua tema pernikahan non muslim</a></li>` : ''}${lain.map(x => `<li><a href="/${slugOf(x)}/">Undangan ${esc(frasa(x))}</a></li>`).join('')}</ul>
   </div>
 </section>
 
@@ -239,11 +241,163 @@ function halaman(t) {
 `;
 }
 
+// ---------------------------------------------------------------------------
+// Halaman ringkasan: undangan pernikahan non muslim (kata kunci dari data Search Console)
+// ---------------------------------------------------------------------------
+function halamanNonMuslim() {
+  const url = `${SITUS}/${HUB_SLUG}/`;
+  const title = 'Undangan Pernikahan Digital Non Muslim | Ruang Sakral';
+  const harga = H.mandiri ? `Mulai ${H.mandiri}.` : '';
+  const desc = `Undangan pernikahan digital untuk pasangan Kristen, Katolik, Hindu, Buddha, dan Khonghucu. Nama tamu di sampul, RSVP, peta, amplop digital. ${harga}`.trim();
+  const pesanWA = 'Halo Ruang Sakral, saya tertarik undangan digital untuk pernikahan non muslim.';
+  const ACARA = {
+    kristen: ['Ibadah pemberkatan nikah di gereja', 'Ayat Alkitab pilihan Anda'],
+    katolik: ['Misa atau ibadat Sakramen Perkawinan', 'Ayat Kitab Suci pilihan Anda'],
+    hindu: ['Upacara pawiwahan', 'Salam Om Swastyastu dan Om Shanti'],
+    buddha: ['Pemberkahan pernikahan (Vivaha Mangala)', 'Salam Namo Buddhaya'],
+    khonghucu: ['Peneguhan pernikahan (Li Yuan)', 'Salam Wei De Dong Tian'],
+  };
+  const tema = NON_MUSLIM.map(id => TEMA.find(t => t.id === id));
+  const itemList = {
+    '@context': 'https://schema.org', '@type': 'ItemList', name: 'Tema undangan pernikahan non muslim',
+    itemListElement: tema.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: `Undangan pernikahan ${t.nama}`, url: `${SITUS}/${slugOf(t)}/` })),
+  };
+  const breadcrumb = {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Ruang Sakral', item: `${SITUS}/` },
+      { '@type': 'ListItem', position: 2, name: 'Undangan pernikahan non muslim', item: url },
+    ],
+  };
+  const faq = [
+    ['Tema apa saja yang tersedia untuk pernikahan non muslim?', 'Ada lima tema agama: Kristen, Katolik, Hindu, Buddha, dan Khonghucu, masing-masing dengan enam pilihan warna. Anda juga bisa memakai tema adat atau tema modern.'],
+    ['Bisakah memadukan tema agama dengan adat?', 'Bisa. Misalnya pasangan Kristen Batak bisa memilih tema adat Batak lalu mencantumkan pemberkatan di gereja dan pesta adat sebagai dua acara. Pasangan Hindu Bali bisa memakai tema adat Bali untuk upacara pawiwahan.'],
+    ['Apakah ayat atau kutipan bisa diganti sendiri?', 'Bisa. Kalimat pembuka, salam, kutipan atau ayat, serta sumbernya bisa Anda isi sendiri di halaman pembuat, dan hasilnya langsung terlihat di pratinjau.'],
+    ['Bagaimana jika pemberkatan dan resepsi di tempat berbeda?', 'Cantumkan sebagai dua acara terpisah. Setiap acara punya jam dan lokasinya sendiri, sehingga tamu tidak salah alamat.'],
+    ['Apakah undangan bisa diubah setelah disebar?', 'Bisa. Masuk lagi dengan kode yang sama, ubah isinya, lalu simpan. Tautan yang sudah dibagikan tetap sama. Undangan bisa diedit sampai 30 hari setelah tanggal acara.'],
+  ];
+  return `<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ruang Sakral">
+<meta property="og:locale" content="id_ID">
+<meta property="og:url" content="${url}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:image" content="${SITUS}/og/contoh-kristen.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${JSON.stringify(breadcrumb).replace(/</g, '\\u003c')}</script>
+<script type="application/ld+json">${JSON.stringify(itemList).replace(/</g, '\\u003c')}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tema.css">
+<style>:root{--a1:#6e6247;--a2:#2c2618}
+.tema-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.tema-card{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 10px 26px #3b24161a;display:flex;flex-direction:column}
+.tema-card img{aspect-ratio:1200/630;object-fit:cover;width:100%}
+.tema-card .in{padding:18px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tema-card ul{margin:0;padding-left:1.1em;color:var(--ink2);font-size:.96rem}
+.tema-card .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
+.tema-card .links a{font-weight:600;color:#8a5a1a}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="/">Ruang Sakral</a><nav aria-label="Menu"><a href="/#tema">Semua tema</a><a href="/artikel/">Artikel</a><a href="/#harga">Harga</a><a class="btn gold sm" href="${esc(waLink(pesanWA))}" target="_blank" rel="noopener">Pesan</a></nav></div></header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="/">Beranda</a> / <a href="/#tema">Tema</a> / <span>Non muslim</span></nav>
+    <div class="eyebrow">Tema agama</div>
+    <h1>Undangan pernikahan digital non muslim</h1>
+    <p class="lead" style="max-width:720px">Tema khusus untuk pasangan Kristen, Katolik, Hindu, Buddha, dan Khonghucu. Setiap tema membawa simbol, salam, dan ayat atau kutipan yang sesuai, dengan susunan acara yang bisa Anda atur sendiri, mulai dari pemberkatan sampai resepsi.</p>
+    <div class="cta">
+      <a class="btn gold" href="#tema">Lihat kelima tema</a>
+      <a class="btn line" href="${esc(waLink(pesanWA))}" target="_blank" rel="noopener">Pesan lewat WhatsApp</a>
+    </div>
+    ${harga ? `<p class="from">${esc(harga.replace(/\.$/, ''))} per undangan, bisa langsung dibagikan setelah disimpan.</p>` : ''}
+  </div>
+</section>
+
+<section class="sec" id="tema">
+  <div class="wrap">
+    <h2>Pilih tema sesuai agama</h2>
+    <div class="tema-grid">${tema.map(t => `
+      <article class="tema-card">
+        <a href="/${slugOf(t)}/"><img src="/og/contoh-${t.id}.jpg" alt="Contoh undangan pernikahan digital ${esc(t.nama)} dari Ruang Sakral" width="1200" height="630" loading="lazy"></a>
+        <div class="in">
+          <h3>Undangan pernikahan ${esc(t.nama)}</h3>
+          <p style="margin:0">${esc(t.visual)}</p>
+          <ul>${ACARA[t.id].map(a => `<li>${esc(a)}</li>`).join('')}<li>Resepsi, lengkap dengan jam dan peta</li></ul>
+          <div class="links"><a href="/${slugOf(t)}/">Detail tema ${esc(t.nama)}</a><a href="/contoh-${t.id}/?to=Bapak%2FIbu%20Tamu" target="_blank" rel="noopener">Lihat contoh</a></div>
+        </div>
+      </article>`).join('')}
+    </div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap narrow">
+    <h2>Menyesuaikan dengan adat keluarga</h2>
+    <p>Banyak pasangan merayakan pernikahan dengan dua rangkaian: upacara keagamaan dan acara adat. Anda bisa mencantumkan keduanya sebagai acara terpisah di satu undangan. Pasangan Kristen Batak, misalnya, bisa memakai <a href="/undangan-pernikahan-adat-batak/">tema adat Batak</a> untuk pemberkatan di gereja sekaligus pesta adat. Pasangan Hindu Bali bisa memilih <a href="/undangan-pernikahan-adat-bali/">tema adat Bali</a> untuk upacara pawiwahan.</p>
+    <p>Butuh inspirasi kalimat? Lihat <a href="/artikel/contoh-kata-kata-undangan-pernikahan/">contoh kata-kata undangan pernikahan</a> untuk Kristen, Katolik, Hindu, Buddha, dan berbagai adat.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>Isi undangan</h2>
+    <div class="grid">${FITUR.map(([h, p]) => `<div class="card"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap">
+    <h2>Harga</h2>
+    <div class="grid price">
+      <div class="card"><h3>Isi Sendiri</h3><p class="rp">${esc(H.mandiri || 'Tanya harga')}</p><p>${esc(H.mandiriKet || 'Isi sendiri lewat halaman pembuat.')}</p></div>
+      <div class="card"><h3>Dibuatkan</h3><p class="rp">${esc(H.admin || 'Tanya harga')}</p><p>${esc(H.adminKet || 'Kami yang menyusun undangan Anda.')}</p></div>
+      <div class="card"><h3>WO &amp; Vendor</h3><p class="rp">${esc(H.wo || 'Tanya harga')}</p><p>${esc(H.woKet || 'Paket untuk banyak pasangan.')}</p></div>
+    </div>
+    <p class="note">Detail paket dan cara pembayaran ada di <a href="/#harga">halaman harga</a>.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap narrow">
+    <h2>Pertanyaan umum</h2>
+    <div class="faq">${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <h2>Hari sakral Anda layak diumumkan dengan indah.</h2>
+    <div class="cta"><a class="btn gold" href="${esc(waLink(pesanWA))}" target="_blank" rel="noopener">Pesan undangan</a><a class="btn line" href="/buat.html">Sudah punya kode? Mulai isi</a></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><a class="logo" href="/">Ruang Sakral</a><div>Undangan pernikahan digital adat, agama, dan modern · ruangsakral.id</div></div></footer>
+</body>
+</html>
+`;
+}
+
 for (const t of TEMA) {
   const dir = path.join(root, slugOf(t));
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), halaman(t));
   console.log(`${SITUS}/${slugOf(t)}/`);
 }
+fs.mkdirSync(path.join(root, HUB_SLUG), { recursive: true });
+fs.writeFileSync(path.join(root, HUB_SLUG, 'index.html'), halamanNonMuslim());
+console.log(`${SITUS}/${HUB_SLUG}/`);
 
 require('./sitemap')();
