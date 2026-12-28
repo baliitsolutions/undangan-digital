@@ -1,4 +1,5 @@
-// Menulis sitemap.xml dari folder yang ada: beranda, halaman tema, artikel, dan contoh undangan.
+// Menulis sitemap.xml dari folder yang ada: beranda, halaman tema, dan artikel.
+// Halaman contoh undangan sengaja tidak dimasukkan (noindex, isinya dirender JavaScript).
 // Dipanggil otomatis oleh halaman-tema.js dan artikel.js, atau langsung:  node tools/sitemap.js
 const fs = require('fs');
 const path = require('path');
@@ -11,7 +12,6 @@ function tulisSitemap() {
   const dirs = fs.readdirSync(root, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name);
   const ada = d => fs.existsSync(path.join(root, d, 'index.html'));
   const tema = dirs.filter(d => d.startsWith('undangan-pernikahan-') && ada(d)).sort();
-  const contoh = dirs.filter(d => d.startsWith('contoh-') && ada(d)).sort();
   const artikelDir = path.join(root, 'artikel');
   const artikel = fs.existsSync(artikelDir)
     ? fs.readdirSync(artikelDir, { withFileTypes: true }).filter(d => d.isDirectory() && ada('artikel/' + d.name)).map(d => 'artikel/' + d.name).sort()
@@ -21,7 +21,6 @@ function tulisSitemap() {
     ...tema,
     ...(ada('artikel') ? ['artikel'] : []),
     ...artikel,
-    ...contoh,
   ].map(p => `${SITUS}/${p ? p + '/' : ''}`);
   fs.writeFileSync(path.join(root, 'sitemap.xml'),
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

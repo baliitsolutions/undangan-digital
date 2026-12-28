@@ -52,9 +52,9 @@ for (const f of fs.readdirSync(path.join(root, 'data')).filter(f => f.endsWith('
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <!--/OG-->`;
-  // Undangan pelanggan tidak diindeks Google (privasi); halaman contoh-* tetap boleh diindeks sebagai etalase tema.
-  const tplSlug = slug.startsWith('contoh-') ? tpl.replace('<meta name="robots" content="noindex">\n', '') : tpl;
-  const html = tplSlug
+  // Semua halaman undangan (termasuk contoh-*) memakai noindex dari template: isinya dirender JavaScript
+  // dan tipis bagi Google. Untuk pencarian, yang diindeks adalah halaman tema /undangan-pernikahan-*/.
+  const html = tpl
     .replace(/<!--OG-->[\s\S]*?<!--\/OG-->/, og)
     .replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="../">')
     .replace(/<title>.*?<\/title>/, `<title>${esc(judul)}</title>`)
