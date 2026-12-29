@@ -156,6 +156,12 @@ function halaman(t) {
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/tema.css">
 <style>:root{--a1:${t.warna[0]};--a2:${t.warna[1]}}</style>
+<!--GA-->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3VKJK5EKMC"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
+(function(){var u=new URL(location.href);Array.from(u.searchParams.keys()).forEach(function(k){if(!/^utm_/.test(k))u.searchParams.delete(k)});
+gtag('config','G-3VKJK5EKMC',{page_location:u.href});})();</script>
+<!--/GA-->
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="logo" href="/">Ruang Sakral</a><nav aria-label="Menu"><a href="/#tema">Semua tema</a><a href="/artikel/">Artikel</a><a href="/#harga">Harga</a><a class="btn gold sm" href="${esc(waLink(pesanWA))}" target="_blank" rel="noopener">Pesan</a></nav></div></header>
@@ -306,6 +312,12 @@ function halamanNonMuslim() {
 .tema-card .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
 .tema-card .links a{font-weight:600;color:#8a5a1a}
 </style>
+<!--GA-->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3VKJK5EKMC"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
+(function(){var u=new URL(location.href);Array.from(u.searchParams.keys()).forEach(function(k){if(!/^utm_/.test(k))u.searchParams.delete(k)});
+gtag('config','G-3VKJK5EKMC',{page_location:u.href});})();</script>
+<!--/GA-->
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="logo" href="/">Ruang Sakral</a><nav aria-label="Menu"><a href="/#tema">Semua tema</a><a href="/artikel/">Artikel</a><a href="/#harga">Harga</a><a class="btn gold sm" href="${esc(waLink(pesanWA))}" target="_blank" rel="noopener">Pesan</a></nav></div></header>
